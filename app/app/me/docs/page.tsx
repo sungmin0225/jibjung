@@ -26,7 +26,7 @@ export default function DocsPage() {
               <label className="flex items-start gap-2">
                 <input
                   type="checkbox"
-                  className="mt-1 h-4 w-4 accent-[#1a3766]"
+                  className="mt-1 h-4 w-4 accent-amber-500"
                   checked={Boolean(entry?.has)}
                   onChange={(e) => setVaultEntry(doc.docId, { has: e.target.checked, issuedAt: entry?.issuedAt })}
                 />

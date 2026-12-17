@@ -135,8 +135,8 @@ export default function HomePage() {
 
   return (
     <div className="px-4 py-4 lg:px-0">
-      <div className="rounded-2xl bg-navy-900 p-4 text-white">
-        <p className="text-[11px] font-semibold text-navy-200">
+      <div className="brand-glow rounded-2xl bg-navy-900 p-4 text-white">
+        <p className="text-[11px] font-semibold text-amber-300">
           {persona ? `${persona.label}으로 체험 중` : "내 조건으로 체험 중"}
         </p>
         <h1 className="mt-1 text-xl font-extrabold">{greeting}</h1>
@@ -150,10 +150,10 @@ export default function HomePage() {
           <span className="rounded-full bg-white/10 px-2 py-1">찜 {savedListings.length}건</span>
         </div>
         <div className="mt-3 flex gap-2">
-          <Link href="/app/explore" className="btn btn-sm border-white/20 bg-white/10 text-white hover:bg-white/20">
+          <Link href="/app/explore" className="btn btn-accent btn-sm">
             탐색 열기
           </Link>
-          <Link href="/app/me" className="btn btn-sm border-white/20 bg-transparent text-white hover:bg-white/10">
+          <Link href="/app/me" className="btn btn-sm border-white/25 bg-transparent text-white hover:bg-white/10">
             조건 수정
           </Link>
         </div>
@@ -172,7 +172,7 @@ export default function HomePage() {
           {(actions ?? []).map((action, index) => (
             <article key={action.candidateId} className="card p-3.5">
               <div className="flex items-start gap-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy-700 text-[13px] font-bold text-white">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-500 text-[13px] font-bold text-navy-900">
                   {index + 1}
                 </span>
                 <div className="min-w-0 flex-1">

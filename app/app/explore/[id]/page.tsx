@@ -135,7 +135,7 @@ export default function ListingDetailPage() {
             <div className="mt-4 flex gap-2">
               <button
                 type="button"
-                className={`btn btn-sm ${saved ? "btn-primary" : "btn-secondary"}`}
+                className={`btn btn-sm ${saved ? "btn-selected" : "btn-secondary"}`}
                 aria-pressed={saved}
                 onClick={() => toggleSavedListing(listing.id)}
               >

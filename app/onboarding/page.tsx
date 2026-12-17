@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
+import { Logo } from "@/components/common/Logo";
 import { ASSET_BANDS, CAR_BANDS, HOUSEHOLD_LABELS, INCOME_BANDS, SPECIAL_FLAGS } from "@/lib/data/bands";
 import { useAppData } from "@/lib/hooks/useAppData";
 import { PERSONAS } from "@/lib/demo/personas";
@@ -59,9 +59,7 @@ export default function OnboardingPage() {
     <div className="min-h-dvh bg-surface">
       <header className="border-b border-line bg-white">
         <div className="mx-auto flex h-14 max-w-2xl items-center justify-between px-4">
-          <Link href="/" className="text-base font-extrabold text-navy-800">
-            집중
-          </Link>
+          <Logo href="/" size="sm" />
           <span className="text-[12px] text-slate-500">내 조건으로 시작</span>
         </div>
       </header>
@@ -72,12 +70,12 @@ export default function OnboardingPage() {
             <div key={n} className="flex flex-1 items-center gap-2">
               <div
                 className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[12px] font-bold ${
-                  step >= n ? "bg-navy-700 text-white" : "bg-white text-slate-400 border border-line"
+                  step >= n ? "bg-amber-500 text-navy-900" : "bg-white text-slate-400 border border-line"
                 }`}
               >
                 {n}
               </div>
-              {n < 3 ? <div className={`h-0.5 flex-1 ${step > n ? "bg-navy-700" : "bg-line"}`} /> : null}
+              {n < 3 ? <div className={`h-0.5 flex-1 ${step > n ? "bg-amber-400" : "bg-line"}`} /> : null}
             </div>
           ))}
         </div>
@@ -104,7 +102,7 @@ export default function OnboardingPage() {
                             : [...conditions.anchors, station.id].slice(0, 3),
                         })
                       }
-                      className={`btn btn-sm ${active ? "btn-primary" : "btn-secondary"}`}
+                      className={`btn btn-sm ${active ? "btn-selected" : "btn-secondary"}`}
                     >
                       {station.name}
                     </button>
@@ -125,7 +123,7 @@ export default function OnboardingPage() {
                 step={0.5}
                 value={conditions.radiusKm}
                 onChange={(e) => updateConditions({ radiusKm: Number(e.target.value) })}
-                className="w-full accent-[#1a3766]"
+                className="w-full accent-amber-500"
               />
               <div className="flex justify-between text-[11px] text-slate-400">
                 <span>0.5km</span>
@@ -142,7 +140,7 @@ export default function OnboardingPage() {
                     type="button"
                     aria-pressed={conditions.dealType === deal}
                     onClick={() => updateConditions({ dealType: deal })}
-                    className={`btn btn-sm ${conditions.dealType === deal ? "btn-primary" : "btn-secondary"}`}
+                    className={`btn btn-sm ${conditions.dealType === deal ? "btn-selected" : "btn-secondary"}`}
                   >
                     {{ jeonse: "전세", monthly: "월세", sale: "매매" }[deal]}
                   </button>
@@ -206,7 +204,7 @@ export default function OnboardingPage() {
                         type="button"
                         aria-pressed={conditions.rooms === item.code}
                         onClick={() => updateConditions({ rooms: item.code as Conditions["rooms"] })}
-                        className={`btn btn-sm ${conditions.rooms === item.code ? "btn-primary" : "btn-secondary"}`}
+                        className={`btn btn-sm ${conditions.rooms === item.code ? "btn-selected" : "btn-secondary"}`}
                       >
                         {item.label}
                       </button>
@@ -240,7 +238,7 @@ export default function OnboardingPage() {
                             : [...conditions.buildingTypes, item.code],
                         })
                       }
-                      className={`btn btn-sm ${active ? "btn-primary" : "btn-secondary"}`}
+                      className={`btn btn-sm ${active ? "btn-selected" : "btn-secondary"}`}
                     >
                       {item.label}
                     </button>
@@ -474,7 +472,7 @@ export default function OnboardingPage() {
                             : [...profile.specialFlags, flag.code],
                         })
                       }
-                      className={`btn btn-sm ${active ? "btn-primary" : "btn-secondary"}`}
+                      className={`btn btn-sm ${active ? "btn-selected" : "btn-secondary"}`}
                     >
                       {flag.label}
                     </button>

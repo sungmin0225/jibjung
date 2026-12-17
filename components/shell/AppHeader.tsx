@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Logo } from "@/components/common/Logo";
 import { useAppStore } from "@/lib/store/useAppStore";
 import { PERSONAS } from "@/lib/demo/personas";
 
@@ -13,18 +14,15 @@ export function AppHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
-        <Link href="/app" className="flex items-baseline gap-2">
-          <span className="text-lg font-extrabold tracking-tight text-navy-800">집중</span>
-          <span className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">JibJung</span>
-        </Link>
+        <Logo href="/app" size="sm" />
         <div className="flex items-center gap-2">
-          <span className="badge badge-neutral hidden sm:inline-flex">
+          <span className="badge badge-brand hidden sm:inline-flex">
             {persona ? `${persona.label}으로 체험 중` : "내 조건으로 체험 중"}
           </span>
-          <span className="badge badge-info sm:hidden">데모</span>
+          <span className="badge badge-brand sm:hidden">데모</span>
           <Link
             href="/app/notifications"
-            className="relative rounded-lg p-2 text-slate-600 hover:bg-slate-100"
+            className="relative rounded-lg p-2 text-slate-600 hover:bg-amber-50 hover:text-amber-700"
             aria-label={`알림 센터${unread > 0 ? `, 읽지 않은 알림 ${unread}건` : ""}`}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>

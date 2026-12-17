@@ -51,9 +51,11 @@ def nav(page, href):
     raise AssertionError(f"보이는 내비게이션 링크가 없습니다: {href}")
 
 
-def shot(page, name):
+def shot(page, name, alias=None):
     path = os.path.join(OUT, f"jibjung-preview-{name}.png")
     page.screenshot(path=path, full_page=False)
+    if alias:
+        page.screenshot(path=os.path.join(OUT, f"{alias}.png"), full_page=False)
     return path
 
 
@@ -78,7 +80,12 @@ def run_mobile(browser, results):
     page.goto(f"{BASE}/", wait_until="networkidle")
     check("집중" in page.content(), "랜딩에 서비스명이 없습니다")
     check(page.get_by_text("나에게 맞는지").count() > 0, "랜딩 차별점 문구가 없습니다")
-    results["screens"].append(shot(page, "01-landing"))
+    results["brand"] = {
+        "cta_bg": page.get_by_role("link", name="30초 체험 시작").evaluate("el => getComputedStyle(el).backgroundColor"),
+        "cta_color": page.get_by_role("link", name="30초 체험 시작").evaluate("el => getComputedStyle(el).color"),
+        "hero_bg": page.locator("section").first.evaluate("el => getComputedStyle(el).backgroundColor"),
+    }
+    results["screens"].append(shot(page, "01-landing", alias="jibjung-v2-landing"))
 
     # 2) 30초 체험: 샘플 페르소나 선택 → 홈
     page.get_by_role("link", name="30초 체험 시작").click()
@@ -90,7 +97,7 @@ def run_mobile(browser, results):
     actions = page.locator("article").filter(has_text="").count()
     results["home_actions_articles"] = actions
     check(page.get_by_text("반경 2km").count() > 0, "홈에 조건 요약이 없습니다")
-    results["screens"].append(shot(page, "02-home"))
+    results["screens"].append(shot(page, "02-home", alias="jibjung-v2-home"))
     results["home_action_texts"] = page.locator("section", has_text="이번 주 할 일 3가지").first.inner_text()[:400]
 
     # 3) 탐색
@@ -109,7 +116,42 @@ def run_mobile(browser, results):
     markers = page.locator(".map-pin").count()
     results["map_markers"] = markers
     check(markers > 0, "지도에 매물 마커가 없습니다")
-    results["screens"].append(shot(page, "03-explore"))
+    results["map_brand"] = {
+        "pin_bg": page.locator(".map-pin").first.evaluate("el => getComputedStyle(el).backgroundColor"),
+        "pin_color": page.locator(".map-pin").first.evaluate("el => getComputedStyle(el).color"),
+        "anchor_shadow": page.locator(".map-anchor").first.evaluate("el => getComputedStyle(el).boxShadow"),
+    }
+    results["screens"].append(shot(page, "03-explore", alias="jibjung-v2-explore"))
+
+    # 중심역 즉시 변경: 칩 클릭 -> 당산역 선택
+    page.locator('[data-testid="center-station"]').click()
+    page.wait_for_selector('[data-testid="station-picker-panel"]', timeout=5000)
+    results["station_options"] = page.locator('[data-testid^="station-option-"]').count()
+    results["screens"].append(shot(page, "03a-station-picker"))
+    page.locator('[data-testid="station-option-st-dangsan"]').click()
+    time.sleep(1.5)
+    center_label = page.locator('[data-testid="center-station"]').inner_text()
+    check("당산역" in center_label, f"중심역이 바뀌지 않았습니다: {center_label}")
+    check(page.get_by_text("당산역 반경").count() > 0, "시세 카드 제목이 중심역으로 갱신되지 않았습니다")
+    results["explore_center"] = center_label
+    results["explore_counts_after_center"] = page.get_by_test_id("listing-count").inner_text()
+    results["screens"].append(shot(page, "03c-explore-center-dangsan"))
+
+    # 지도에서 중심 고르기: 안내를 띄우고, 지도를 눌러 기준역을 바꾼다
+    page.locator('[data-testid="center-station"]').click()
+    page.get_by_role("button", name="지도에서 중심 고르기").click()
+    page.wait_for_selector("text=가장 가까운 역으로 기준역이 바뀝니다", timeout=5000)
+    results["screens"].append(shot(page, "03d-explore-map-pick"))
+    page.locator(".leaflet-container").click(position={"x": 30, "y": 250})
+    time.sleep(1.5)
+    check(
+        page.locator("text=가장 가까운 역으로 기준역이 바뀝니다").count() == 0,
+        "지도에서 고른 뒤 안내가 닫히지 않았습니다",
+    )
+    center_after_pick = page.locator('[data-testid="center-station"]').inner_text()
+    results["explore_center_after_map_pick"] = center_after_pick
+    check("당산역" not in center_after_pick, f"지도에서 고른 뒤 중심역이 바뀌지 않았습니다: {center_after_pick}")
+    results["screens"].append(shot(page, "03e-explore-map-picked"))
 
     # 매물 상세
     page.locator("a", has_text="자세히").first.click()
@@ -123,7 +165,7 @@ def run_mobile(browser, results):
     page.wait_for_selector("text=자격 미달", timeout=15000)
     time.sleep(1)
     results["program_cards"] = page.locator("article").count()
-    results["screens"].append(shot(page, "04-programs"))
+    results["screens"].append(shot(page, "04-programs", alias="jibjung-v2-programs"))
 
     page.locator("h3").first.click()
     page.wait_for_selector("text=자격 판정 표", timeout=15000)
@@ -145,7 +187,11 @@ def run_mobile(browser, results):
     results["risk_items"] = page.locator("text=확인 방법:").count()
     page.evaluate("window.scrollTo(0, 0)")
     time.sleep(0.6)
-    results["screens"].append(shot(page, "05-analyze"))
+    summary = page.locator("p", has_text="예산 범위에 들어오").first.inner_text()
+    results["one_line"] = summary
+    check("못했 항목" not in page.content(), "분석 요약에 어색한 어미가 남아 있습니다")
+    check(summary.rstrip().endswith("."), f"요약이 문장으로 끝나지 않습니다: {summary}")
+    results["screens"].append(shot(page, "05-analyze", alias="jibjung-v2-analyze"))
     page.locator("text=3. 주의할 점").first.scroll_into_view_if_needed()
     time.sleep(0.6)
     results["screens"].append(shot(page, "05b-analyze-risks"))

@@ -153,7 +153,7 @@ export default function MePage() {
                   key={station.id}
                   type="button"
                   aria-pressed={active}
-                  className={`btn btn-sm ${active ? "btn-primary" : "btn-secondary"}`}
+                  className={`btn btn-sm ${active ? "btn-selected" : "btn-secondary"}`}
                   onClick={() =>
                     setConditions({
                       anchors: active
@@ -181,7 +181,7 @@ export default function MePage() {
             step={0.5}
             value={conditions.radiusKm}
             onChange={(e) => setConditions({ radiusKm: Number(e.target.value) })}
-            className="w-full accent-[#1a3766]"
+            className="w-full accent-amber-500"
           />
         </div>
       </section>
@@ -372,7 +372,7 @@ export default function MePage() {
                   key={flag.code}
                   type="button"
                   aria-pressed={active}
-                  className={`btn btn-sm ${active ? "btn-primary" : "btn-secondary"}`}
+                  className={`btn btn-sm ${active ? "btn-selected" : "btn-secondary"}`}
                   onClick={() =>
                     updateProfile({
                       specialFlags: active

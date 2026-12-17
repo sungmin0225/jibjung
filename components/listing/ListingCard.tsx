@@ -68,7 +68,7 @@ export function ListingCard({
           type="button"
           onClick={() => onToggleSave(listing.id)}
           aria-pressed={saved}
-          className={`btn btn-sm ml-auto ${saved ? "btn-primary" : "btn-secondary"}`}
+          className={`btn btn-sm ml-auto ${saved ? "btn-selected" : "btn-secondary"}`}
         >
           {saved ? "찜함" : "찜"}
         </button>

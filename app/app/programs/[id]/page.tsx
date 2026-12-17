@@ -153,7 +153,7 @@ export default function ProgramDetailPage() {
                   type="button"
                   aria-pressed={entry?.status === status.code}
                   onClick={() => setProgramStatus(program.id, status.code)}
-                  className={`btn btn-sm ${entry?.status === status.code ? "btn-primary" : "btn-secondary"}`}
+                  className={`btn btn-sm ${entry?.status === status.code ? "btn-selected" : "btn-secondary"}`}
                 >
                   {status.label}
                 </button>
@@ -261,7 +261,7 @@ export default function ProgramDetailPage() {
                     <label className="flex cursor-pointer items-start gap-2 rounded-lg px-1 py-1.5 hover:bg-[#f8fafc]">
                       <input
                         type="checkbox"
-                        className="mt-0.5 h-4 w-4 accent-[#1a3766]"
+                        className="mt-0.5 h-4 w-4 accent-amber-500"
                         checked={checked}
                         onChange={() => toggleDoc(program.id, doc.docId)}
                       />

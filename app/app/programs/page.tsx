@@ -49,7 +49,7 @@ export default function ProgramsPage() {
           type="button"
           aria-pressed={tab === "recommend"}
           onClick={() => setTab("recommend")}
-          className={`flex-1 rounded-lg py-2 text-[13px] font-semibold ${tab === "recommend" ? "bg-white text-navy-800 shadow-sm" : "text-slate-500"}`}
+          className={`flex-1 rounded-lg py-2 text-[13px] font-semibold ${tab === "recommend" ? "bg-white font-bold text-navy-900 shadow-sm ring-1 ring-amber-300" : "text-slate-500"}`}
         >
           추천
         </button>
@@ -57,7 +57,7 @@ export default function ProgramsPage() {
           type="button"
           aria-pressed={tab === "board"}
           onClick={() => setTab("board")}
-          className={`flex-1 rounded-lg py-2 text-[13px] font-semibold ${tab === "board" ? "bg-white text-navy-800 shadow-sm" : "text-slate-500"}`}
+          className={`flex-1 rounded-lg py-2 text-[13px] font-semibold ${tab === "board" ? "bg-white font-bold text-navy-900 shadow-sm ring-1 ring-amber-300" : "text-slate-500"}`}
         >
           내 공고 보드 ({Object.keys(board).length})
         </button>
@@ -72,7 +72,7 @@ export default function ProgramsPage() {
                 type="button"
                 aria-pressed={category === code}
                 onClick={() => setCategory(code)}
-                className={`btn btn-sm ${category === code ? "btn-primary" : "btn-secondary"}`}
+                className={`btn btn-sm ${category === code ? "btn-selected" : "btn-secondary"}`}
               >
                 {code === "all" ? "전체" : CATEGORY_LABELS[code]}
               </button>

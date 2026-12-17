@@ -1,6 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#132a4f"/>
-  <path d="M14 32 32 16l18 16" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M20 30v18h24V30" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="32" cy="38" r="4" fill="#8fd6bc"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="집중">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="58%" r="55%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.55"/>
+      <stop offset="70%" stop-color="#FBBF24" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0F172A"/>
+  <circle cx="32" cy="38" r="18" fill="url(#glow)"/>
+  <path d="M32 13.4 12.6 31.1l3.9 3.5L32 20.2l15.5 14.4 3.9-3.5z" fill="#FBBF24"/>
+  <path d="M19.8 28.2 32 17.0l12.2 11.2v21.2h-4.7V34.3H24.5v15.1h-4.7z" fill="#1E293B" stroke="#E2E8F0" stroke-width="1.8" stroke-linejoin="round"/>
+  <circle cx="32" cy="40" r="8" fill="none" stroke="#F59E0B" stroke-width="2.9"/>
+  <circle cx="32" cy="40" r="3" fill="#FBBF24"/>
 </svg>

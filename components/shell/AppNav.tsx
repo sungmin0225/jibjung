@@ -73,9 +73,17 @@ export function BottomNav() {
               <Link
                 href={tab.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-1 py-2.5 text-[11px] ${active ? "text-navy-700 font-bold" : "text-slate-500"}`}
+                className={`relative flex flex-col items-center gap-1 py-2.5 text-[11px] ${
+                  active ? "font-bold text-navy-900" : "text-slate-500"
+                }`}
               >
-                <Icon name={tab.icon} />
+                <span
+                  className={`absolute top-0 h-0.5 w-9 rounded-full ${active ? "bg-amber-500" : "bg-transparent"}`}
+                  aria-hidden
+                />
+                <span className={active ? "text-amber-600" : ""}>
+                  <Icon name={tab.icon} />
+                </span>
                 {tab.label}
               </Link>
             </li>
@@ -98,11 +106,17 @@ export function SideNav() {
               <Link
                 href={tab.href}
                 aria-current={active ? "page" : undefined}
-                className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm ${
-                  active ? "bg-white font-bold text-navy-800 shadow-sm" : "text-slate-600 hover:bg-white/70"
+                className={`relative flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm ${
+                  active ? "bg-white font-bold text-navy-900 shadow-sm" : "text-slate-600 hover:bg-white/70"
                 }`}
               >
-                <Icon name={tab.icon} />
+                <span
+                  className={`absolute left-0 h-5 w-1 rounded-full ${active ? "bg-amber-500" : "bg-transparent"}`}
+                  aria-hidden
+                />
+                <span className={active ? "text-amber-600" : ""}>
+                  <Icon name={tab.icon} />
+                </span>
                 {tab.label}
               </Link>
             </li>

@@ -1,21 +1,19 @@
 import Link from "next/link";
 import { PersonaChoices } from "@/components/landing/PersonaChoices";
+import { Logo } from "@/components/common/Logo";
 import { DISCLAIMER_TEXT } from "@/lib/constants";
 
 export default function LandingPage() {
   return (
     <div className="min-h-dvh bg-white">
-      <header className="border-b border-line">
+      <header className="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-5">
-          <div className="flex items-baseline gap-2">
-            <span className="text-lg font-extrabold text-navy-800">집중</span>
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">JibJung</span>
-          </div>
+          <Logo href="/" size="sm" />
           <nav className="flex items-center gap-3 text-[13px] text-slate-600">
-            <Link href="/about" className="hover:text-navy-700">
+            <Link href="/about" className="hover:text-amber-700">
               서비스 소개
             </Link>
-            <Link href="/app" className="btn btn-secondary btn-sm">
+            <Link href="/app" className="btn btn-sm border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100">
               체험 화면
             </Link>
           </nav>
@@ -23,13 +21,16 @@ export default function LandingPage() {
       </header>
 
       <main>
-        <section className="bg-navy-900 text-white">
+        <section className="brand-glow bg-navy-900 text-white">
           <div className="mx-auto max-w-5xl px-5 py-14 sm:py-20">
-            <p className="text-[12px] font-semibold tracking-widest text-navy-200">내 집 찾기에 집중</p>
-            <h1 className="mt-3 text-[28px] font-extrabold leading-[1.35] sm:text-[38px]">
+            <p className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-amber-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-amber-400" aria-hidden />
+              내 집 찾기에 집중
+            </p>
+            <h1 className="mt-4 text-[28px] font-extrabold leading-[1.35] sm:text-[38px]">
               매물 앱은 매물을 보여주고,
               <br />
-              집중은 <span className="text-[#8fd6bc]">나에게 맞는지</span>를 보여줍니다.
+              집중은 <span className="text-amber-300">나에게 맞는지</span>를 보여줍니다.
             </h1>
             <p className="mt-4 max-w-2xl text-[14px] leading-relaxed text-navy-100 sm:text-[15px]">
               기존 매물 중심 앱과 달리, 내 조건을 한 번 입력하면 나를 중심으로 집과 지원사업이 모입니다.
@@ -37,16 +38,16 @@ export default function LandingPage() {
             </p>
 
             <div className="mt-7 flex flex-col gap-2 sm:flex-row">
-              <a href="#start" className="btn btn-secondary">
+              <a href="#start" className="btn btn-accent">
                 30초 체험 시작
               </a>
-              <Link href="/onboarding" className="btn btn-primary border-white/20 bg-white/10 hover:bg-white/20">
+              <Link href="/onboarding" className="btn border-white/25 bg-white/5 text-white hover:bg-white/15">
                 내 조건으로 시작 (1분)
               </Link>
             </div>
 
-            <div id="start" className="mt-8 scroll-mt-6 rounded-2xl border border-white/15 bg-white/5 p-4">
-              <p className="mb-3 text-[12px] font-semibold text-navy-100">
+            <div id="start" className="mt-8 scroll-mt-20 rounded-2xl border border-white/15 bg-white/5 p-4">
+              <p className="mb-3 text-[12px] font-semibold text-amber-100">
                 샘플 페르소나로 바로 시작하려면 하나를 고르세요. 가입이 필요 없습니다.
               </p>
               <div className="grid gap-2 sm:grid-cols-3">
@@ -64,7 +65,8 @@ export default function LandingPage() {
               { title: "다음 행동 3가지", body: "정보를 나열하지 않고 이번 주에 할 일로 끝냅니다." },
             ].map((item) => (
               <div key={item.title} className="card card-pad">
-                <p className="text-sm font-bold text-navy-800">{item.title}</p>
+                <span className="mb-2 block h-1.5 w-8 rounded-full bg-amber-500" aria-hidden />
+                <p className="text-sm font-bold text-navy-900">{item.title}</p>
                 <p className="mt-1 text-[13px] leading-relaxed text-slate-600">{item.body}</p>
               </div>
             ))}
@@ -73,19 +75,40 @@ export default function LandingPage() {
           <div className="mt-8 card card-pad">
             <h2 className="section-title">이렇게 움직입니다</h2>
             <ol className="mt-3 space-y-3 text-[13px] leading-relaxed text-slate-600">
-              <li>
-                <span className="mr-2 font-bold text-navy-700">1</span>기준역과 반경, 예산, 나이와 소득 구간을 입력합니다.
+              <li className="flex gap-2.5">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-100 text-[11px] font-bold text-amber-800">
+                  1
+                </span>
+                기준역과 반경, 예산, 나이와 소득 구간을 입력합니다.
               </li>
-              <li>
-                <span className="mr-2 font-bold text-navy-700">2</span>조건에 맞는 샘플 매물을 지도에서 반경별로 확인하고 시세와 비교합니다.
+              <li className="flex gap-2.5">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-100 text-[11px] font-bold text-amber-800">
+                  2
+                </span>
+                조건에 맞는 샘플 매물을 지도에서 반경별로 확인하고 시세와 비교합니다. 탐색 화면에서 중심역은 칩을 눌러 바로
+                바꿀 수 있습니다.
               </li>
-              <li>
-                <span className="mr-2 font-bold text-navy-700">3</span>청년 버팀목, 신혼부부 전세자금, 공공임대 같은 지원사업의 자격을 조건별로 판정합니다.
+              <li className="flex gap-2.5">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-100 text-[11px] font-bold text-amber-800">
+                  3
+                </span>
+                청년 버팀목, 신혼부부 전세자금, 공공임대 같은 지원사업의 자격을 조건별로 판정합니다.
               </li>
-              <li>
-                <span className="mr-2 font-bold text-navy-700">4</span>어느 앱에서 본 매물이든 링크나 설명을 붙여넣으면 위험 신호와 중개사 질문을 정리합니다.
+              <li className="flex gap-2.5">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-100 text-[11px] font-bold text-amber-800">
+                  4
+                </span>
+                어느 앱에서 본 매물이든 링크나 설명을 붙여넣으면 위험 신호와 중개사 질문을 정리합니다.
               </li>
             </ol>
+          </div>
+
+          <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-4">
+            <p className="text-[13px] font-bold text-amber-800">집중이 지키는 선</p>
+            <p className="mt-1 text-[12px] leading-relaxed text-amber-800/90">
+              자격과 한도는 규칙 엔진이 계산하고 AI는 그 근거를 설명만 합니다. 단정하지 않고, 확인해야 할 항목과 확인 방법을
+              함께 보여줍니다. 모든 매물은 데모용 가상 데이터입니다.
+            </p>
           </div>
 
           <p className="mt-6 text-[11px] leading-relaxed text-slate-500">

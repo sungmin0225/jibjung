@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { MapPanel } from "@/components/map/MapPanel";
 import { ListingCard } from "@/components/listing/ListingCard";
+import { StationPicker } from "@/components/explore/StationPicker";
 import { FreshnessBadge } from "@/components/common/Badges";
 import { useDerived } from "@/lib/hooks/useDerived";
 import { useAppStore } from "@/lib/store/useAppStore";
@@ -23,6 +24,8 @@ export default function ExplorePage() {
   const [sort, setSort] = useState<SortKey>("fit");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [showFilters, setShowFilters] = useState(false);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [pickMode, setPickMode] = useState(false);
 
   const listings = useMemo(() => {
     if (!derived) return [];
@@ -71,10 +74,15 @@ export default function ExplorePage() {
     return <div className="p-6 text-sm text-slate-500">조건에 맞는 매물을 계산하는 중입니다.</div>;
   }
 
-  const stationNames = derived.data.stations
-    .filter((s) => conditions.anchors.includes(s.id))
-    .map((s) => s.name)
-    .join(", ");
+  const centerStations = derived.data.stations.filter((s) => conditions.anchors.includes(s.id));
+  const centerName = centerStations.length === 0 ? "기준역" : centerStations.length === 1 ? centerStations[0]!.name : `${centerStations[0]!.name} 외 ${centerStations.length - 1}곳`;
+
+  const changeCenter = (stationId: string) => {
+    setConditions({ anchors: [stationId] });
+    setSelectedId(null);
+    setPickerOpen(false);
+    setPickMode(false);
+  };
 
   return (
     <div className="px-4 py-4 lg:px-0">
@@ -93,13 +101,28 @@ export default function ExplorePage() {
                 type="button"
                 aria-pressed={conditions.dealType === deal}
                 onClick={() => setConditions({ dealType: deal })}
-                className={`btn btn-sm ${conditions.dealType === deal ? "btn-primary" : "btn-secondary"}`}
+                className={`btn btn-sm ${conditions.dealType === deal ? "btn-selected" : "btn-secondary"}`}
               >
                 {{ jeonse: "전세", monthly: "월세", sale: "매매" }[deal]}
               </button>
             ))}
           </div>
-          <span className="chip">{stationNames}</span>
+          <StationPicker
+            stations={derived.data.stations}
+            anchors={conditions.anchors}
+            radiusKm={conditions.radiusKm}
+            open={pickerOpen}
+            picking={pickMode}
+            onOpenChange={(next) => {
+              setPickerOpen(next);
+              if (next) setPickMode(false);
+            }}
+            onChange={changeCenter}
+            onStartPick={() => {
+              setPickerOpen(false);
+              setPickMode(true);
+            }}
+          />
           <span className="chip">반경 {conditions.radiusKm}km</span>
           <span className="chip">
             {conditions.dealType === "sale"
@@ -128,7 +151,7 @@ export default function ExplorePage() {
             step={0.5}
             value={conditions.radiusKm}
             onChange={(e) => setConditions({ radiusKm: Number(e.target.value) })}
-            className="w-full accent-[#1a3766]"
+            className="w-full accent-amber-500"
             aria-valuetext={`반경 ${conditions.radiusKm}킬로미터`}
           />
           <div className="flex justify-between text-[11px] text-slate-400">
@@ -143,7 +166,7 @@ export default function ExplorePage() {
         {showFilters ? (
           <div className="mt-3 grid gap-3 border-t border-line pt-3 sm:grid-cols-2">
             <div>
-              <span className="field-label">기준역</span>
+              <span className="field-label">기준역 (최대 3곳, 중심 칩은 한 곳으로 바뀝니다)</span>
               <div className="flex flex-wrap gap-1.5">
                 {derived.data.stations.map((station) => {
                   const active = conditions.anchors.includes(station.id);
@@ -159,7 +182,7 @@ export default function ExplorePage() {
                             : [...conditions.anchors, station.id].slice(0, 3),
                         })
                       }
-                      className={`btn btn-sm ${active ? "btn-primary" : "btn-secondary"}`}
+                      className={`btn btn-sm ${active ? "btn-selected" : "btn-secondary"}`}
                     >
                       {station.name}
                     </button>
@@ -181,7 +204,7 @@ export default function ExplorePage() {
                     type="button"
                     aria-pressed={conditions.rooms === item.code}
                     onClick={() => setConditions({ rooms: item.code as typeof conditions.rooms })}
-                    className={`btn btn-sm ${conditions.rooms === item.code ? "btn-primary" : "btn-secondary"}`}
+                    className={`btn btn-sm ${conditions.rooms === item.code ? "btn-selected" : "btn-secondary"}`}
                   >
                     {item.label}
                   </button>
@@ -205,7 +228,7 @@ export default function ExplorePage() {
                             : [...conditions.priorities, option.code],
                         })
                       }
-                      className={`btn btn-sm ${active ? "btn-primary" : "btn-secondary"}`}
+                      className={`btn btn-sm ${active ? "btn-selected" : "btn-secondary"}`}
                     >
                       {option.label}
                     </button>
@@ -230,7 +253,7 @@ export default function ExplorePage() {
                             : [...conditions.buildingTypes, code as never],
                         })
                       }
-                      className={`btn btn-sm ${active ? "btn-primary" : "btn-secondary"}`}
+                      className={`btn btn-sm ${active ? "btn-selected" : "btn-secondary"}`}
                     >
                       {label}
                     </button>
@@ -302,10 +325,14 @@ export default function ExplorePage() {
         <div className="order-1 lg:order-2">
           <div className="h-[42vh] min-h-[260px] lg:sticky lg:top-16 lg:h-[calc(100dvh-120px)]">
             <MapPanel
-              stations={derived.data.stations.filter((s) => conditions.anchors.includes(s.id))}
+              stations={centerStations}
+              allStations={derived.data.stations}
               radiusKm={conditions.radiusKm}
               listings={listings}
               selectedId={selectedId}
+              pickMode={pickMode}
+              onPickStation={changeCenter}
+              onCancelPick={() => setPickMode(false)}
               onSelect={(id) => {
                 setSelectedId(id);
                 document.getElementById(`listing-${id}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -313,9 +340,10 @@ export default function ExplorePage() {
             />
           </div>
           <div className="mt-3 card p-3">
-            <p className="text-[12px] font-bold text-navy-800">반경 내 참고 시세</p>
+            <p className="text-[12px] font-bold text-navy-900">{centerName} 반경 {conditions.radiusKm}km 참고 시세</p>
             <p className="mt-0.5 text-[11px] text-slate-500">
-              실거래 통계 기준일 {derived.data.meta.tradesAsOf}. 개별 매물 가격이 아닙니다.
+              실거래 통계 기준일 {derived.data.meta.tradesAsOf}. 개별 매물 가격이 아닙니다. 중심역을 바꾸면 이 카드도 바로
+              갱신됩니다.
             </p>
             <ul className="mt-2 space-y-1 text-[12px]">
               {marketRows.map((row) => (

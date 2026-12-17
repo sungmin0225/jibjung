@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo } from "react";
-import { Circle, MapContainer, Marker, Popup, TileLayer, Tooltip, useMap } from "react-leaflet";
+import { Circle, MapContainer, Marker, Popup, TileLayer, Tooltip, useMap, useMapEvents } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { TILE_ATTRIBUTION, TILE_URL } from "@/lib/constants";
@@ -11,36 +11,40 @@ import type { FilteredListing, Station } from "@/lib/types";
 
 type Props = {
   stations: Station[];
+  allStations?: Station[];
   radiusKm: number;
   listings: FilteredListing[];
   selectedId: string | null;
   onSelect: (id: string) => void;
+  pickMode?: boolean;
+  onPickStation?: (id: string) => void;
 };
 
-const COLORS = {
-  high: "#0f7a5a",
-  mid: "#c08a25",
-  low: "#7d8798",
-};
+/** 적합도는 핀 테두리 색으로, 핀 자체는 브랜드 앰버 골드로 그린다. */
+const GRADE_RING = {
+  high: "#0F7A5A",
+  mid: "#B45309",
+  low: "#94A3B8",
+} as const;
 
 function priceOf(item: FilteredListing): number {
   return item.listing.dealType === "sale" ? item.listing.salePrice ?? 0 : item.listing.deposit;
 }
 
 function makeIcon(score: number, label: string) {
-  const color = COLORS[fitGrade(score)];
+  const ring = GRADE_RING[fitGrade(score)];
   return L.divIcon({
     className: "",
-    html: `<div class="map-pin" style="background:${color};width:28px;height:28px">${label}</div>`,
+    html: `<div class="map-pin" style="width:28px;height:28px;box-shadow:0 1px 4px rgba(15,23,42,.35),0 0 0 2px ${ring}">${label}</div>`,
     iconSize: [28, 28],
     iconAnchor: [14, 14],
   });
 }
 
-function anchorIcon(name: string) {
+function anchorIcon(inactive: boolean) {
   return L.divIcon({
     className: "",
-    html: `<div class="map-anchor" aria-hidden="true"></div>`,
+    html: `<div class="map-anchor${inactive ? " map-anchor-inactive" : ""}" aria-hidden="true"></div>`,
     iconSize: [18, 18],
     iconAnchor: [9, 9],
     tooltipAnchor: [10, 0],
@@ -55,8 +59,36 @@ function ViewController({ center, zoom }: { center: [number, number]; zoom: numb
   return null;
 }
 
-export default function LeafletMap({ stations, radiusKm, listings, selectedId, onSelect }: Props) {
-  const active = stations.length > 0 ? stations : [];
+/** 지도에서 중심을 고르는 동안 누른 지점과 가장 가까운 역을 기준역으로 올려보낸다. */
+function PickHandler({ allStations, onPick }: { allStations: Station[]; onPick: (id: string) => void }) {
+  useMapEvents({
+    click(event) {
+      let nearest: Station | null = null;
+      let best = Number.POSITIVE_INFINITY;
+      for (const station of allStations) {
+        const distance = event.latlng.distanceTo(L.latLng(station.lat, station.lng));
+        if (distance < best) {
+          best = distance;
+          nearest = station;
+        }
+      }
+      if (nearest) onPick(nearest.id);
+    },
+  });
+  return null;
+}
+
+export default function LeafletMap({
+  stations,
+  allStations = [],
+  radiusKm,
+  listings,
+  selectedId,
+  onSelect,
+  pickMode = false,
+  onPickStation,
+}: Props) {
+  const active = stations;
   const center: [number, number] = useMemo(() => {
     if (active.length === 0) return [37.5088, 126.8912];
     const lat = active.reduce((sum, s) => sum + s.lat, 0) / active.length;
@@ -65,22 +97,34 @@ export default function LeafletMap({ stations, radiusKm, listings, selectedId, o
   }, [active]);
 
   const zoom = radiusKm <= 1 ? 15 : radiusKm <= 2 ? 14 : radiusKm <= 3 ? 13 : 12;
+  const anchorStations = pickMode && allStations.length > 0 ? allStations : active;
 
   return (
-    <MapContainer center={center} zoom={zoom} scrollWheelZoom={false} className="h-full w-full" attributionControl>
+    <MapContainer
+      center={center}
+      zoom={zoom}
+      scrollWheelZoom={false}
+      className={pickMode ? "map-picking h-full w-full" : "h-full w-full"}
+      attributionControl
+    >
       <TileLayer url={TILE_URL} attribution={TILE_ATTRIBUTION} maxZoom={19} />
       <ViewController center={center} zoom={zoom} />
+      {pickMode && onPickStation ? <PickHandler allStations={allStations} onPick={onPickStation} /> : null}
       {active.map((station) => (
         <Circle
           key={`circle-${station.id}`}
           center={[station.lat, station.lng]}
           radius={radiusKm * 1000}
-          pathOptions={{ color: "#1a3766", weight: 1.5, fillColor: "#1a3766", fillOpacity: 0.06 }}
+          pathOptions={{ color: "#F59E0B", weight: 1.6, fillColor: "#FBBF24", fillOpacity: 0.12, dashArray: "6 5" }}
         />
       ))}
-      {active.map((station) => (
-        <Marker key={station.id} position={[station.lat, station.lng]} icon={anchorIcon(station.name)}>
-          <Tooltip permanent direction="top" offset={[0, -8]} opacity={0.9}>
+      {anchorStations.map((station) => (
+        <Marker
+          key={`anchor-${station.id}`}
+          position={[station.lat, station.lng]}
+          icon={anchorIcon(!active.some((s) => s.id === station.id))}
+        >
+          <Tooltip permanent direction="top" offset={[0, -8]} opacity={0.95}>
             {station.name}
           </Tooltip>
         </Marker>
@@ -106,7 +150,7 @@ export default function LeafletMap({ stations, radiusKm, listings, selectedId, o
               <p className="text-slate-500">
                 {item.listing.nearestStation.name} {fmtDistance(item.listing.nearestStation.distanceM)}
               </p>
-              <p className={item.listing.id === selectedId ? "mt-1 font-bold text-navy-700" : "mt-1 font-semibold"}>
+              <p className={item.listing.id === selectedId ? "mt-1 font-bold text-amber-700" : "mt-1 font-semibold"}>
                 적합도 {item.fit.score}
               </p>
             </div>

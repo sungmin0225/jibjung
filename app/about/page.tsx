@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/common/Logo";
 import { DISCLAIMER_TEXT } from "@/lib/constants";
 import { META } from "@/lib/data/server";
 
@@ -11,9 +12,7 @@ export default function AboutPage() {
     <div className="min-h-dvh bg-white">
       <header className="border-b border-line">
         <div className="mx-auto flex h-14 max-w-3xl items-center justify-between px-4">
-          <Link href="/" className="text-base font-extrabold text-navy-800">
-            집중
-          </Link>
+          <Logo href="/" size="sm" />
           <Link href="/app" className="btn btn-secondary btn-sm">
             체험하기
           </Link>
@@ -43,7 +42,7 @@ export default function AboutPage() {
           <ol className="mt-2 space-y-1.5 text-[13px] leading-relaxed text-slate-700">
             <li>1. 랜딩에서 샘플 페르소나를 하나 고르거나 내 조건으로 시작합니다.</li>
             <li>2. 홈에서 이번 주 할 일 3가지를 확인합니다.</li>
-            <li>3. 탐색에서 반경 슬라이더를 움직여 지도와 매물이 바뀌는 것을 봅니다. NEW 배지는 신규 매물입니다.</li>
+            <li>3. 탐색에서 상단 중심 위치 칩으로 기준역을 바로 바꾸거나, 반경 슬라이더를 움직여 지도와 매물이 바뀌는 것을 봅니다. NEW 배지는 신규 매물입니다.</li>
             <li>4. 지원에서 공고 하나를 열어 자격 판정 표를 보고 희망을 눌러 체크리스트를 켭니다.</li>
             <li>5. 분석에서 샘플 매물로 분석해보기를 누르면 위험 신호와 질문 리스트가 나옵니다.</li>
           </ol>

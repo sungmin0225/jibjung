@@ -56,10 +56,10 @@ export function pseudoListing(
   };
 }
 
-function fitExplanation(score: number, chips: string[]): string {
-  if (score >= 80) return `내 조건에 잘 맞습니다. ${chips.slice(0, 3).join(", ")} 기준으로 확인해 보세요.`;
-  if (score >= 60) return `조건에 대체로 맞지만 일부 항목은 확인이 필요합니다. ${chips.slice(0, 2).join(", ")}`;
-  return `예산 여유가 크지 않고 거리 정보가 없어 보수적으로 계산했습니다. ${chips.slice(0, 2).join(", ")} 항목을 확인해 보세요.`;
+function fitExplanation(score: number): string {
+  if (score >= 80) return "내 조건에 잘 맞습니다. 아래 근거 항목을 함께 확인해 보세요.";
+  if (score >= 60) return "조건에 대체로 맞지만 일부 항목은 확인이 필요합니다. 아래 근거를 참고하세요.";
+  return "예산 여유가 크지 않아 보수적으로 계산했습니다. 거리와 시세가 확인되면 점수가 달라질 수 있습니다.";
 }
 
 export function runRulesAnalysis(input: {
@@ -105,9 +105,9 @@ export function runRulesAnalysis(input: {
   const priceLabel =
     listing.dealType === "sale" ? fmtMoney(listing.salePrice ?? 0) : fmtMoney(listing.deposit);
   const oneLine = highest
-    ? `${priceLabel} 조건은 예산 범위에 들어오지만 ${highest.title.replace(/습니다$/, "")} 항목을 먼저 확인해야 합니다.`
+    ? `${priceLabel} 조건은 예산 범위에 들어오지만, 먼저 확인할 항목이 있습니다. ${highest.title}.`
     : risks.length > 0
-      ? `${priceLabel} 조건은 예산 범위에 들어오고, ${risks[0]?.title ?? "일부 항목"}만 확인하면 됩니다.`
+      ? `${priceLabel} 조건은 예산 범위에 들어옵니다. 확인할 항목이 ${risks.length}건 있습니다. ${risks[0]!.title}.`
       : `${priceLabel} 조건은 예산과 입주 시기 모두 무난합니다. 다만 계약 전 서류 확인은 필요합니다.`;
 
   const unknowns: string[] = [];
@@ -136,7 +136,7 @@ export function runRulesAnalysis(input: {
   return {
     oneLine,
     mode: "rules",
-    fit: { score: fit.score, chips: fit.chips, explanation: fitExplanation(fit.score, fit.chips) },
+    fit: { score: fit.score, chips: fit.chips, explanation: fitExplanation(fit.score) },
     loan: loans,
     loanExplanations: loans.map((l) => ({
       productId: l.productId,

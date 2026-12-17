@@ -73,7 +73,7 @@ export function ProgramCard({
             type="button"
             aria-pressed={status === code}
             onClick={() => onStatus(code)}
-            className={`btn btn-sm ${status === code ? "btn-primary" : "btn-secondary"}`}
+            className={`btn btn-sm ${status === code ? "btn-selected" : "btn-secondary"}`}
           >
             {STATUS_LABELS[code]}
           </button>
