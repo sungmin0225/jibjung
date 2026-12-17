@@ -64,7 +64,7 @@ export default function MePage() {
         입력한 정보는 이 브라우저(localStorage)에만 저장됩니다. 서버로 보내지 않고, AI 호출에는 구간 값만 씁니다.
       </p>
 
-      <div className="mt-3 grid gap-2 sm:grid-cols-4">
+      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
         <div className="card p-3">
           <p className="text-[11px] text-slate-500">찜한 매물</p>
           <p className="text-lg font-extrabold text-navy-800">{savedListings.length}</p>
