@@ -1,0 +1,86 @@
+# 집중 (JibJung)
+
+내 집 찾기에 집중. 내 주거 조건을 한 번 입력하면 나를 중심으로 매물과 주택 지원사업이 모여, 반경 탐색, 자격 판정, 매물 분석, 다음 행동 브리핑까지 안내하는 주거 탐색 웹앱 MVP입니다.
+
+## 핵심 원칙
+
+- **판정은 규칙, 설명은 AI**: 자격 판정과 대출 한도, 적합도 점수, 위험 신호는 `lib/rules`의 규칙 엔진이 계산합니다. LLM은 그 결과를 바꾸지 못하고 설명만 덧붙입니다.
+- **키 없이도 끝까지 동작**: `GEMINI_API_KEY`가 없으면 네 기능 모두 규칙 기반으로 동작하고 화면에 `규칙 기반` 배지가 표시됩니다.
+- **서버에 사용자 데이터 저장 없음**: 조건과 자격 프로필은 브라우저 localStorage에만 저장합니다. AI 호출에는 구간 값만 보냅니다.
+- **데모 매물**: 실제 단지명, 번지, 동호수를 쓰지 않은 가상 매물 250건입니다. 모든 카드에 `데모 샘플` 배지가 붙습니다.
+
+## 실행
+
+```bash
+npm install
+npm run dev        # 개발 서버 http://localhost:3000
+npm run build      # 프로덕션 빌드
+npm start          # 프로덕션 서버
+npm test           # 규칙 엔진, 추출기, 스키마 단위 테스트 (vitest)
+npm run typecheck  # 타입 검사
+npm run gen:samples  # 샘플 매물과 시세 통계 재생성
+```
+
+## 환경변수 (모두 선택)
+
+| 변수 | 기본값 | 설명 |
+|---|---|---|
+| `LLM_PROVIDER` | `gemini` | `mock`으로 강제하면 항상 규칙 모드 |
+| `GEMINI_API_KEY` | 없음 | 없으면 규칙 기반 모드 |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | 무료 티어에서 운영 가능한 경량 모델 |
+| `AI_DAILY_LIMIT` | `200` | 하루 LLM 호출 상한, 초과 시 규칙 모드 |
+| `NEXT_PUBLIC_TILE_URL` | `https://tile.openstreetmap.org/{z}/{x}/{y}.png` | 지도 타일 교체 |
+| `NEXT_PUBLIC_TILE_ATTRIBUTION` | `© OpenStreetMap contributors` | 타일 출처 표기 |
+
+`.env.example`를 참고하세요. 키는 서버 전용이며 클라이언트로 노출되지 않습니다.
+
+## 화면
+
+| 경로 | 내용 |
+|---|---|
+| `/` | 랜딩, 샘플 페르소나 3종으로 30초 체험 |
+| `/onboarding` | 3단계 조건 입력 (모름 허용) |
+| `/app` | 홈 브리핑, 이번 주 할 일 3가지 |
+| `/app/explore` | 기준역 반경 탐색, 지도와 리스트, 시세 패널 |
+| `/app/explore/[id]` | 매물 상세와 위험 신호 요약 |
+| `/app/programs` | 지원사업 추천, 내 공고 보드(칸반) |
+| `/app/programs/[id]` | 자격 판정 표, 3줄 요약, 서류 체크리스트 |
+| `/app/analyze` | 링크 또는 텍스트 매물 분석, 5개 섹션 결과 |
+| `/app/me` | 조건과 자격 프로필, 데이터 내보내기와 삭제 |
+| `/app/me/docs` | 서류 보관함 (메타데이터만) |
+| `/app/notifications` | 신규 매물, 마감 임박, 서류 만료 |
+| `/about` | 서비스 소개, AI 스택, 데이터 출처, 면책 |
+
+## API
+
+| 경로 | 설명 |
+|---|---|
+| `POST /api/og-preview` | https 단일 URL의 메타데이터만 읽기 (SSRF 방지: 사설 IP, localhost, 443 외 포트 차단, 4초 타임아웃, 512KB 제한) |
+| `POST /api/analyze-listing` | 규칙 엔진 계산 + AI 설명. zod 검증 실패나 키 없음이면 규칙 결과로 폴백 |
+| `POST /api/match-programs` | 지원사업 자격 판정과 3줄 요약 |
+| `POST /api/briefing` | 행동 후보 중 3개 선정 (AI는 후보 밖의 행동을 만들 수 없음) |
+| `GET /api/health` | 모드(llm/rules), 데이터 기준일, 건수 |
+
+서버 메모리 기반 레이트 리밋(분당 5회, 하루 50회)이 걸려 있습니다.
+
+## 데이터
+
+- `public/data/listings/sample.json`: 가상 매물 250건 (기준역 5곳 x 50건). 위험 시나리오 태그 약 41%.
+- `public/data/programs/programs.json`: 지원사업 18건. 정책대출 4종은 2026-12-18 주택도시기금 공식 상품안내 값이고, 공고형 항목은 데모용 샘플입니다.
+- `public/data/trades/stats.json`: 반경 시세 참고 통계 (데모).
+- `public/data/stations.json`, `docs.json`, `meta.json`: 기준역, 서류 사전, 기준일과 출처.
+
+정책대출 4종의 기준값은 `tests/rules.loan.test.ts`와 `tests/rules.eligibility.test.ts`에서 검증합니다. 순자산 기준은 2026-12-31 접수분까지 3억 4,500만 원(전월세), 2027-01-01 접수분부터 3억 7,400만 원으로 자동 분기합니다.
+
+## 검증
+
+- 단위 테스트 46건 (`npm test`)
+- `npm run build` 성공
+- 헤드리스 브라우저 검증: `BASE_URL=http://127.0.0.1:3000 python3 scripts/e2e-check.py`
+  - 모바일 390x844와 데스크톱 1280x800에서 랜딩, 30초 체험, 홈, 탐색(반경 변경), 지원사업(판정 표, 희망 표시), 매물 분석(샘플, 결과 저장), 내 정보, 서류 보관함을 클릭으로 확인
+  - 콘솔 오류 0건, 페이지 오류 0건, 실패한 요청 0건
+  - 스크린샷은 `jibjung-preview-*.png`로 저장
+
+## 면책
+
+집중이 제공하는 매물 정보, 시세, 지원사업 매칭, AI 분석은 참고용 정보입니다. 지원사업의 자격과 조건은 각 기관의 공고 원문이 최종 기준이며, 대출 가능 여부와 한도는 금융기관과 보증기관 심사에 따라 달라집니다. 계약과 신청에 관한 최종 판단과 책임은 이용자에게 있습니다. 데모 샘플 매물은 공공 실거래 통계를 바탕으로 만든 가상 매물이며 실제로 거래할 수 없습니다.

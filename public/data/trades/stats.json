@@ -1,0 +1,606 @@
+{
+  "asOf": "2026-11-30",
+  "note": "데모용 요약 통계",
+  "stats": [
+    {
+      "id": "stat-st-sindorim-officetel-jeonse",
+      "stationId": "st-sindorim",
+      "buildingType": "officetel",
+      "dealType": "jeonse",
+      "medianDeposit": 15300,
+      "medianMonthlyRent": 0,
+      "sampleCount": 13,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sindorim-officetel-monthly",
+      "stationId": "st-sindorim",
+      "buildingType": "officetel",
+      "dealType": "monthly",
+      "medianDeposit": 1000,
+      "medianMonthlyRent": 63,
+      "sampleCount": 5,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sindorim-officetel-sale",
+      "stationId": "st-sindorim",
+      "buildingType": "officetel",
+      "dealType": "sale",
+      "medianDeposit": 28500,
+      "medianMonthlyRent": 0,
+      "sampleCount": 2,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sindorim-villa-jeonse",
+      "stationId": "st-sindorim",
+      "buildingType": "villa",
+      "dealType": "jeonse",
+      "medianDeposit": 24000,
+      "medianMonthlyRent": 0,
+      "sampleCount": 9,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sindorim-villa-monthly",
+      "stationId": "st-sindorim",
+      "buildingType": "villa",
+      "dealType": "monthly",
+      "medianDeposit": 1000,
+      "medianMonthlyRent": 83,
+      "sampleCount": 6,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sindorim-villa-sale",
+      "stationId": "st-sindorim",
+      "buildingType": "villa",
+      "dealType": "sale",
+      "medianDeposit": 50500,
+      "medianMonthlyRent": 0,
+      "sampleCount": 3,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sindorim-apt-jeonse",
+      "stationId": "st-sindorim",
+      "buildingType": "apt",
+      "dealType": "jeonse",
+      "medianDeposit": 49100,
+      "medianMonthlyRent": 0,
+      "sampleCount": 5,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sindorim-apt-monthly",
+      "stationId": "st-sindorim",
+      "buildingType": "apt",
+      "dealType": "monthly",
+      "medianDeposit": 1500,
+      "medianMonthlyRent": 163,
+      "sampleCount": 2,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sindorim-apt-sale",
+      "stationId": "st-sindorim",
+      "buildingType": "apt",
+      "dealType": "sale",
+      "medianDeposit": 82500,
+      "medianMonthlyRent": 0,
+      "sampleCount": 2,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sindorim-house-jeonse",
+      "stationId": "st-sindorim",
+      "buildingType": "house",
+      "dealType": "jeonse",
+      "medianDeposit": 15600,
+      "medianMonthlyRent": 0,
+      "sampleCount": 2,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sindorim-house-monthly",
+      "stationId": "st-sindorim",
+      "buildingType": "house",
+      "dealType": "monthly",
+      "medianDeposit": 1000,
+      "medianMonthlyRent": 70,
+      "sampleCount": 1,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sindorim-house-sale",
+      "stationId": "st-sindorim",
+      "buildingType": "house",
+      "dealType": "sale",
+      "medianDeposit": 0,
+      "medianMonthlyRent": 0,
+      "sampleCount": 0,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-yeongdeungpo-guoffice-officetel-jeonse",
+      "stationId": "st-yeongdeungpo-guoffice",
+      "buildingType": "officetel",
+      "dealType": "jeonse",
+      "medianDeposit": 15800,
+      "medianMonthlyRent": 0,
+      "sampleCount": 10,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-yeongdeungpo-guoffice-officetel-monthly",
+      "stationId": "st-yeongdeungpo-guoffice",
+      "buildingType": "officetel",
+      "dealType": "monthly",
+      "medianDeposit": 1000,
+      "medianMonthlyRent": 63,
+      "sampleCount": 10,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-yeongdeungpo-guoffice-officetel-sale",
+      "stationId": "st-yeongdeungpo-guoffice",
+      "buildingType": "officetel",
+      "dealType": "sale",
+      "medianDeposit": 20000,
+      "medianMonthlyRent": 0,
+      "sampleCount": 3,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-yeongdeungpo-guoffice-villa-jeonse",
+      "stationId": "st-yeongdeungpo-guoffice",
+      "buildingType": "villa",
+      "dealType": "jeonse",
+      "medianDeposit": 29100,
+      "medianMonthlyRent": 0,
+      "sampleCount": 8,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-yeongdeungpo-guoffice-villa-monthly",
+      "stationId": "st-yeongdeungpo-guoffice",
+      "buildingType": "villa",
+      "dealType": "monthly",
+      "medianDeposit": 1000,
+      "medianMonthlyRent": 81,
+      "sampleCount": 5,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-yeongdeungpo-guoffice-villa-sale",
+      "stationId": "st-yeongdeungpo-guoffice",
+      "buildingType": "villa",
+      "dealType": "sale",
+      "medianDeposit": 31000,
+      "medianMonthlyRent": 0,
+      "sampleCount": 4,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-yeongdeungpo-guoffice-apt-jeonse",
+      "stationId": "st-yeongdeungpo-guoffice",
+      "buildingType": "apt",
+      "dealType": "jeonse",
+      "medianDeposit": 49700,
+      "medianMonthlyRent": 0,
+      "sampleCount": 3,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-yeongdeungpo-guoffice-apt-monthly",
+      "stationId": "st-yeongdeungpo-guoffice",
+      "buildingType": "apt",
+      "dealType": "monthly",
+      "medianDeposit": 1000,
+      "medianMonthlyRent": 180,
+      "sampleCount": 2,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-yeongdeungpo-guoffice-apt-sale",
+      "stationId": "st-yeongdeungpo-guoffice",
+      "buildingType": "apt",
+      "dealType": "sale",
+      "medianDeposit": 104000,
+      "medianMonthlyRent": 0,
+      "sampleCount": 1,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-yeongdeungpo-guoffice-house-jeonse",
+      "stationId": "st-yeongdeungpo-guoffice",
+      "buildingType": "house",
+      "dealType": "jeonse",
+      "medianDeposit": 17500,
+      "medianMonthlyRent": 0,
+      "sampleCount": 2,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-yeongdeungpo-guoffice-house-monthly",
+      "stationId": "st-yeongdeungpo-guoffice",
+      "buildingType": "house",
+      "dealType": "monthly",
+      "medianDeposit": 1500,
+      "medianMonthlyRent": 60,
+      "sampleCount": 2,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-yeongdeungpo-guoffice-house-sale",
+      "stationId": "st-yeongdeungpo-guoffice",
+      "buildingType": "house",
+      "dealType": "sale",
+      "medianDeposit": 0,
+      "medianMonthlyRent": 0,
+      "sampleCount": 0,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-dangsan-officetel-jeonse",
+      "stationId": "st-dangsan",
+      "buildingType": "officetel",
+      "dealType": "jeonse",
+      "medianDeposit": 15400,
+      "medianMonthlyRent": 0,
+      "sampleCount": 7,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-dangsan-officetel-monthly",
+      "stationId": "st-dangsan",
+      "buildingType": "officetel",
+      "dealType": "monthly",
+      "medianDeposit": 1000,
+      "medianMonthlyRent": 51,
+      "sampleCount": 4,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-dangsan-officetel-sale",
+      "stationId": "st-dangsan",
+      "buildingType": "officetel",
+      "dealType": "sale",
+      "medianDeposit": 22000,
+      "medianMonthlyRent": 0,
+      "sampleCount": 3,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-dangsan-villa-jeonse",
+      "stationId": "st-dangsan",
+      "buildingType": "villa",
+      "dealType": "jeonse",
+      "medianDeposit": 23700,
+      "medianMonthlyRent": 0,
+      "sampleCount": 13,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-dangsan-villa-monthly",
+      "stationId": "st-dangsan",
+      "buildingType": "villa",
+      "dealType": "monthly",
+      "medianDeposit": 1000,
+      "medianMonthlyRent": 106,
+      "sampleCount": 5,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-dangsan-villa-sale",
+      "stationId": "st-dangsan",
+      "buildingType": "villa",
+      "dealType": "sale",
+      "medianDeposit": 52000,
+      "medianMonthlyRent": 0,
+      "sampleCount": 4,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-dangsan-apt-jeonse",
+      "stationId": "st-dangsan",
+      "buildingType": "apt",
+      "dealType": "jeonse",
+      "medianDeposit": 62000,
+      "medianMonthlyRent": 0,
+      "sampleCount": 4,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-dangsan-apt-monthly",
+      "stationId": "st-dangsan",
+      "buildingType": "apt",
+      "dealType": "monthly",
+      "medianDeposit": 1500,
+      "medianMonthlyRent": 193,
+      "sampleCount": 2,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-dangsan-apt-sale",
+      "stationId": "st-dangsan",
+      "buildingType": "apt",
+      "dealType": "sale",
+      "medianDeposit": 111000,
+      "medianMonthlyRent": 0,
+      "sampleCount": 2,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-dangsan-house-jeonse",
+      "stationId": "st-dangsan",
+      "buildingType": "house",
+      "dealType": "jeonse",
+      "medianDeposit": 19800,
+      "medianMonthlyRent": 0,
+      "sampleCount": 3,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-dangsan-house-monthly",
+      "stationId": "st-dangsan",
+      "buildingType": "house",
+      "dealType": "monthly",
+      "medianDeposit": 1500,
+      "medianMonthlyRent": 75,
+      "sampleCount": 3,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-dangsan-house-sale",
+      "stationId": "st-dangsan",
+      "buildingType": "house",
+      "dealType": "sale",
+      "medianDeposit": 0,
+      "medianMonthlyRent": 0,
+      "sampleCount": 0,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sadang-officetel-jeonse",
+      "stationId": "st-sadang",
+      "buildingType": "officetel",
+      "dealType": "jeonse",
+      "medianDeposit": 15400,
+      "medianMonthlyRent": 0,
+      "sampleCount": 11,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sadang-officetel-monthly",
+      "stationId": "st-sadang",
+      "buildingType": "officetel",
+      "dealType": "monthly",
+      "medianDeposit": 1000,
+      "medianMonthlyRent": 68,
+      "sampleCount": 5,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sadang-officetel-sale",
+      "stationId": "st-sadang",
+      "buildingType": "officetel",
+      "dealType": "sale",
+      "medianDeposit": 24000,
+      "medianMonthlyRent": 0,
+      "sampleCount": 4,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sadang-villa-jeonse",
+      "stationId": "st-sadang",
+      "buildingType": "villa",
+      "dealType": "jeonse",
+      "medianDeposit": 20400,
+      "medianMonthlyRent": 0,
+      "sampleCount": 7,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sadang-villa-monthly",
+      "stationId": "st-sadang",
+      "buildingType": "villa",
+      "dealType": "monthly",
+      "medianDeposit": 500,
+      "medianMonthlyRent": 102,
+      "sampleCount": 8,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sadang-villa-sale",
+      "stationId": "st-sadang",
+      "buildingType": "villa",
+      "dealType": "sale",
+      "medianDeposit": 43000,
+      "medianMonthlyRent": 0,
+      "sampleCount": 2,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sadang-apt-jeonse",
+      "stationId": "st-sadang",
+      "buildingType": "apt",
+      "dealType": "jeonse",
+      "medianDeposit": 58300,
+      "medianMonthlyRent": 0,
+      "sampleCount": 3,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sadang-apt-monthly",
+      "stationId": "st-sadang",
+      "buildingType": "apt",
+      "dealType": "monthly",
+      "medianDeposit": 1000,
+      "medianMonthlyRent": 208,
+      "sampleCount": 3,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sadang-apt-sale",
+      "stationId": "st-sadang",
+      "buildingType": "apt",
+      "dealType": "sale",
+      "medianDeposit": 61000,
+      "medianMonthlyRent": 0,
+      "sampleCount": 1,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sadang-house-jeonse",
+      "stationId": "st-sadang",
+      "buildingType": "house",
+      "dealType": "jeonse",
+      "medianDeposit": 24000,
+      "medianMonthlyRent": 0,
+      "sampleCount": 2,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sadang-house-monthly",
+      "stationId": "st-sadang",
+      "buildingType": "house",
+      "dealType": "monthly",
+      "medianDeposit": 1000,
+      "medianMonthlyRent": 77,
+      "sampleCount": 3,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-sadang-house-sale",
+      "stationId": "st-sadang",
+      "buildingType": "house",
+      "dealType": "sale",
+      "medianDeposit": 41000,
+      "medianMonthlyRent": 0,
+      "sampleCount": 1,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-hongdae-officetel-jeonse",
+      "stationId": "st-hongdae",
+      "buildingType": "officetel",
+      "dealType": "jeonse",
+      "medianDeposit": 17400,
+      "medianMonthlyRent": 0,
+      "sampleCount": 6,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-hongdae-officetel-monthly",
+      "stationId": "st-hongdae",
+      "buildingType": "officetel",
+      "dealType": "monthly",
+      "medianDeposit": 1000,
+      "medianMonthlyRent": 68,
+      "sampleCount": 6,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-hongdae-officetel-sale",
+      "stationId": "st-hongdae",
+      "buildingType": "officetel",
+      "dealType": "sale",
+      "medianDeposit": 31000,
+      "medianMonthlyRent": 0,
+      "sampleCount": 2,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-hongdae-villa-jeonse",
+      "stationId": "st-hongdae",
+      "buildingType": "villa",
+      "dealType": "jeonse",
+      "medianDeposit": 27500,
+      "medianMonthlyRent": 0,
+      "sampleCount": 12,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-hongdae-villa-monthly",
+      "stationId": "st-hongdae",
+      "buildingType": "villa",
+      "dealType": "monthly",
+      "medianDeposit": 1000,
+      "medianMonthlyRent": 116,
+      "sampleCount": 8,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-hongdae-villa-sale",
+      "stationId": "st-hongdae",
+      "buildingType": "villa",
+      "dealType": "sale",
+      "medianDeposit": 40000,
+      "medianMonthlyRent": 0,
+      "sampleCount": 5,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-hongdae-apt-jeonse",
+      "stationId": "st-hongdae",
+      "buildingType": "apt",
+      "dealType": "jeonse",
+      "medianDeposit": 52700,
+      "medianMonthlyRent": 0,
+      "sampleCount": 1,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-hongdae-apt-monthly",
+      "stationId": "st-hongdae",
+      "buildingType": "apt",
+      "dealType": "monthly",
+      "medianDeposit": 1000,
+      "medianMonthlyRent": 225,
+      "sampleCount": 1,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-hongdae-apt-sale",
+      "stationId": "st-hongdae",
+      "buildingType": "apt",
+      "dealType": "sale",
+      "medianDeposit": 84500,
+      "medianMonthlyRent": 0,
+      "sampleCount": 3,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-hongdae-house-jeonse",
+      "stationId": "st-hongdae",
+      "buildingType": "house",
+      "dealType": "jeonse",
+      "medianDeposit": 20300,
+      "medianMonthlyRent": 0,
+      "sampleCount": 4,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-hongdae-house-monthly",
+      "stationId": "st-hongdae",
+      "buildingType": "house",
+      "dealType": "monthly",
+      "medianDeposit": 1000,
+      "medianMonthlyRent": 90,
+      "sampleCount": 2,
+      "asOf": "2026-11-30"
+    },
+    {
+      "id": "stat-st-hongdae-house-sale",
+      "stationId": "st-hongdae",
+      "buildingType": "house",
+      "dealType": "sale",
+      "medianDeposit": 0,
+      "medianMonthlyRent": 0,
+      "sampleCount": 0,
+      "asOf": "2026-11-30"
+    }
+  ]
+}

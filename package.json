@@ -1,0 +1,35 @@
+{
+  "name": "jibjung",
+  "version": "0.1.0",
+  "private": true,
+  "description": "집중 (JibJung) - 내 조건 중심 주거 탐색 웹앱 MVP",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "gen:samples": "node scripts/gen-samples.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^3.11.1",
+    "leaflet": "^1.9.4",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-leaflet": "^5.0.0",
+    "zod": "^4.1.12",
+    "zustand": "^5.0.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/leaflet": "^1.9.20",
+    "@types/node": "^24.10.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}

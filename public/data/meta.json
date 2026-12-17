@@ -1,0 +1,19 @@
+{
+  "serviceName": "집중 (JibJung)",
+  "slogan": "내 집 찾기에 집중",
+  "demo": true,
+  "dataAsOf": "2026-12-18",
+  "listingsAsOf": "2026-12-18",
+  "tradesAsOf": "2026-11-30",
+  "programsAsOf": "2026-12-18",
+  "loanRatesVerifiedAt": "2026-12-18",
+  "nextAssetRuleDate": "2027-01-01",
+  "sources": [
+    { "name": "주택도시기금 (국토교통부)", "usage": "정책대출 상품 조건과 금리", "url": "https://nhuf.molit.go.kr" },
+    { "name": "국토교통부 실거래가 공개시스템", "usage": "시세 참고값의 원천 통계", "url": "https://rt.molit.go.kr" },
+    { "name": "한국부동산원 청약홈", "usage": "청약 공고 형식 참고", "url": "https://www.applyhome.co.kr" },
+    { "name": "한국토지주택공사 (LH)", "usage": "공공임대 공고 형식 참고", "url": "https://apply.lh.or.kr" },
+    { "name": "OpenStreetMap contributors", "usage": "지도 타일", "url": "https://www.openstreetmap.org/copyright" }
+  ],
+  "disclaimer": "집중이 제공하는 매물 정보, 시세, 지원사업 매칭, AI 분석은 참고용 정보입니다. 지원사업의 자격과 조건은 각 기관의 공고 원문이 최종 기준이며, 대출 가능 여부와 한도는 금융기관과 보증기관 심사에 따라 달라집니다. 계약과 신청에 관한 최종 판단과 책임은 이용자에게 있습니다. 중요한 계약 전에는 등기부등본, 건축물대장 등 공적 서류를 직접 확인하고 필요하면 전문가와 상담하세요. 데모 샘플 매물은 공공 실거래 통계를 바탕으로 만든 가상 매물이며 실제로 거래할 수 없습니다."
+}

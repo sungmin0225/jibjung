@@ -1,0 +1,17 @@
+{
+  "asOf": "2026-12-18",
+  "note": "서류 보관함은 메타데이터만 저장합니다. 파일 자체는 업로드하지 않습니다.",
+  "docs": [
+    { "docId": "doc_resident", "name": "주민등록등본", "validDays": 30, "note": "정부24에서 발급. 1개월 이내 발급본을 요구하는 경우가 많습니다." },
+    { "docId": "doc_income", "name": "소득금액증명원", "validDays": 30, "note": "국세청 홈택스에서 발급." },
+    { "docId": "doc_employment", "name": "재직증명서", "validDays": 30, "note": "회사 인사팀 발급." },
+    { "docId": "doc_health", "name": "건강보험 자격득실확인서", "validDays": 30, "note": "국민건강보험공단에서 발급." },
+    { "docId": "doc_lease", "name": "임대차계약서 사본", "note": "확정일자를 받은 계약서." },
+    { "docId": "doc_receipt", "name": "계약금 영수증(5% 이상)", "note": "전세자금대출 공통 요건." },
+    { "docId": "doc_marriage", "name": "혼인관계증명서", "validDays": 90, "note": "예비 신혼은 예식장 계약서로 대체하는 경우가 있습니다." },
+    { "docId": "doc_bank", "name": "본인 명의 통장 사본", "note": "지원금 입금 계좌." },
+    { "docId": "doc_tax", "name": "지방세 세목별 과세증명서", "validDays": 30, "note": "위택스에서 발급." },
+    { "docId": "doc_sale", "name": "매매계약서 사본", "note": "디딤돌대출 신청 시 필요." },
+    { "docId": "doc_registry", "name": "등기부등본", "validDays": 30, "note": "인터넷등기소에서 열람. 계약 당일 기준으로 다시 확인하세요." }
+  ]
+}

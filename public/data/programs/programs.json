@@ -1,0 +1,766 @@
+{
+  "asOf": "2026-12-18",
+  "note": "정책대출 4종은 2026-12-18 주택도시기금 공식 상품안내에서 확인한 값입니다. 공고형 항목은 데모용 샘플이며 공고 원문이 최종 기준입니다.",
+  "programs": [
+    {
+      "id": "loan-youth-jeonse",
+      "kind": "product",
+      "category": "loan",
+      "title": "청년전용 버팀목전세자금",
+      "agency": "주택도시기금 (국토교통부)",
+      "region": { "sido": "ALL" },
+      "targetTags": ["youth", "single"],
+      "dealTypes": ["jeonse"],
+      "isSample": false,
+      "clauses": [
+        { "clauseId": "c1", "type": "eligibility", "text": "만 19세 이상 34세 이하 무주택 세대주(세대주 예정자 포함)가 대상입니다. 중소기업이나 중견기업에 다니는 청년은 병역 복무기간을 더해 최대 만 39세까지 인정합니다." },
+        { "clauseId": "c2", "type": "eligibility", "text": "부부합산 연소득 5천만 원 이하, 순자산 3억 4,500만 원 이하(2027년 1월 1일 이후 신규 접수분은 3억 7,400만 원 이하)여야 합니다." },
+        { "clauseId": "c3", "type": "eligibility", "text": "임차보증금 3억 원 이하, 전용면적 85㎡ 이하 주택이 대상입니다. 만 25세 미만 단독세대주는 60㎡ 이하입니다." },
+        { "clauseId": "c4", "type": "benefit", "text": "호당 한도 1억 5천만 원(만 25세 미만 단독세대주 1억 2천만 원)으로 보증금의 80% 이내에서 대출하고, 금리는 연 2.2%부터 3.3%입니다." },
+        { "clauseId": "c5", "type": "schedule", "text": "잔금일과 전입일 중 빠른 날부터 3개월 이내에 신청해야 하며, 2년 단위로 최장 10년까지 이용할 수 있습니다." }
+      ],
+      "rules": {
+        "programId": "loan-youth-jeonse",
+        "rulesVersion": "2026-12-18",
+        "verifiedAt": "2026-12-18",
+        "conditions": [
+          { "id": "age", "label": "연령", "field": "ageYears", "op": "between", "value": [19, 34], "clauseId": "c1", "required": true, "howToCheck": "주민등록등본의 출생연도로 확인합니다." },
+          { "id": "homeless", "label": "무주택 세대주", "field": "isHomeless", "op": "eq", "value": true, "clauseId": "c1", "required": true, "howToCheck": "세대원 전원 무주택이어야 하며, 정부24의 주민등록등본과 무주택 확인으로 확인합니다." },
+          { "id": "income", "label": "부부합산 연소득", "field": "incomeCombined", "op": "lte_profile_band", "value": "band_4", "clauseId": "c2", "required": true, "howToCheck": "건강보험 자격득실확인서와 소득금액증명원으로 확인합니다." },
+          { "id": "asset", "label": "순자산", "field": "assetTotal", "op": "asset_cap", "value": null, "clauseId": "c2", "required": true, "howToCheck": "기금 홈페이지의 순자산 계산기로 확인합니다. 2027년 1월 접수분부터 기준이 오릅니다." },
+          { "id": "deposit", "label": "임차보증금 상한", "field": "targetDeposit", "op": "lte", "value": 30000, "clauseId": "c3", "required": true, "howToCheck": "임대차계약서의 보증금으로 확인합니다." },
+          { "id": "deal", "label": "대상 주택(전세)", "field": "dealType", "op": "in", "value": ["jeonse"], "clauseId": "c3", "required": true, "howToCheck": "전세 계약만 대상입니다." }
+        ]
+      },
+      "benefit": { "type": "loan", "maxAmount": 15000, "rateText": "연 2.2%~3.3%", "normalized": 0.9 },
+      "loanParams": {
+        "id": "youth-jeonse",
+        "assetCap": [
+          { "applyFrom": "2026-01-01", "assetMax": 34500 },
+          { "applyFrom": "2027-01-01", "assetMax": 37400 }
+        ],
+        "incomeMax": 5000,
+        "incomeMaxByHousehold": { "twoChild": 6000, "newlywed": 7500 },
+        "ageRange": [19, 34],
+        "depositCapByRegion": { "metro": 30000, "nonMetro": 30000 },
+        "areaCapM2": 85,
+        "maxAmountByRegion": { "metro": 15000, "nonMetro": 15000 },
+        "maxAmountByHousehold": { "general": 15000, "youngSingleUnder25": 12000 },
+        "ltv": { "general": 0.8 },
+        "rateTable": {
+          "version": "2026-10-19 고시",
+          "verifiedAt": "2026-12-18",
+          "rows": [
+            { "incomeMax": 2000, "rate": 2.2 },
+            { "incomeMax": 4000, "rate": 2.5 },
+            { "incomeMax": 6000, "rate": 2.9 },
+            { "incomeMax": 7500, "rate": 3.3 }
+          ]
+        },
+        "rateRange": "연 2.2%~3.3%, 지방 주택 -0.2%p",
+        "rateFloor": 1.0,
+        "caveats": [
+          "1년 미만 재직자는 한도가 2천만 원 이하로 제한될 수 있습니다.",
+          "2025년 6월 27일 이전 계약은 옛 한도(2억 원)가 적용될 수 있습니다.",
+          "잔금일과 전입일 중 빠른 날부터 3개월 이내에 신청해야 합니다."
+        ]
+      },
+      "requiredDocs": [
+        { "docId": "doc_resident", "name": "주민등록등본", "validDays": 30 },
+        { "docId": "doc_income", "name": "소득금액증명원", "validDays": 30 },
+        { "docId": "doc_employment", "name": "재직증명서", "validDays": 30 },
+        { "docId": "doc_health", "name": "건강보험 자격득실확인서", "validDays": 30 },
+        { "docId": "doc_lease", "name": "임대차계약서 사본" },
+        { "docId": "doc_receipt", "name": "계약금 영수증(5% 이상)" }
+      ],
+      "source": { "url": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020301.jsp", "name": "주택도시기금 청년전용 버팀목전세자금 상품안내", "fetchedAt": "2026-12-18", "verifiedAt": "2026-12-18", "method": "manual" }
+    },
+    {
+      "id": "loan-newlywed-jeonse",
+      "kind": "product",
+      "category": "loan",
+      "title": "신혼부부전용 전세자금",
+      "agency": "주택도시기금 (국토교통부)",
+      "region": { "sido": "ALL" },
+      "targetTags": ["newlywed", "pre_married"],
+      "dealTypes": ["jeonse"],
+      "isSample": false,
+      "clauses": [
+        { "clauseId": "c1", "type": "eligibility", "text": "혼인 7년 이내이거나 3개월 이내 결혼 예정인 무주택 세대주가 대상입니다." },
+        { "clauseId": "c2", "type": "eligibility", "text": "부부합산 연소득 7천 5백만 원 이하, 순자산 3억 4,500만 원 이하(2027년 접수분부터 3억 7,400만 원 이하)여야 합니다." },
+        { "clauseId": "c3", "type": "eligibility", "text": "임차보증금은 수도권 4억 원, 수도권 외 3억 원 이하이고 전용면적 85㎡ 이하가 대상입니다." },
+        { "clauseId": "c4", "type": "benefit", "text": "호당 한도는 수도권 2억 5천만 원, 수도권 외 1억 6천만 원으로 보증금의 80% 이내이며, 금리는 연 1.9%부터 3.3%입니다." }
+      ],
+      "rules": {
+        "programId": "loan-newlywed-jeonse",
+        "rulesVersion": "2026-12-18",
+        "verifiedAt": "2026-12-18",
+        "conditions": [
+          { "id": "marriage", "label": "혼인 7년 이내 또는 결혼 예정", "field": "marriageStatus", "op": "marriage_within_years", "value": 7, "clauseId": "c1", "required": true, "howToCheck": "혼인관계증명서 또는 예식장 계약서로 확인합니다." },
+          { "id": "homeless", "label": "무주택 세대주", "field": "isHomeless", "op": "eq", "value": true, "clauseId": "c1", "required": true, "howToCheck": "세대원 전원 무주택이어야 합니다." },
+          { "id": "income", "label": "부부합산 연소득", "field": "incomeCombined", "op": "lte_profile_band", "value": "band_6", "clauseId": "c2", "required": true, "howToCheck": "부부 각각의 소득금액증명원으로 확인합니다." },
+          { "id": "asset", "label": "순자산", "field": "assetTotal", "op": "asset_cap", "value": null, "clauseId": "c2", "required": true, "howToCheck": "기금 순자산 계산기로 확인합니다." },
+          { "id": "deposit", "label": "임차보증금 상한", "field": "targetDeposit", "op": "lte", "value": 40000, "clauseId": "c3", "required": true, "howToCheck": "수도권 4억 원, 수도권 외 3억 원입니다. 거주 지역을 확인하세요." },
+          { "id": "deal", "label": "대상 주택(전세)", "field": "dealType", "op": "in", "value": ["jeonse"], "clauseId": "c3", "required": true, "howToCheck": "전세 계약만 대상입니다." }
+        ]
+      },
+      "benefit": { "type": "loan", "maxAmount": 25000, "rateText": "연 1.9%~3.3%", "normalized": 1 },
+      "loanParams": {
+        "id": "newlywed-jeonse",
+        "assetCap": [
+          { "applyFrom": "2026-01-01", "assetMax": 34500 },
+          { "applyFrom": "2027-01-01", "assetMax": 37400 }
+        ],
+        "incomeMax": 7500,
+        "marriageYearsMax": 7,
+        "depositCapByRegion": { "metro": 40000, "nonMetro": 30000 },
+        "areaCapM2": 85,
+        "maxAmountByRegion": { "metro": 25000, "nonMetro": 16000 },
+        "maxAmountByHousehold": { "general": 16000, "newlywed": 25000 },
+        "ltv": { "general": 0.8 },
+        "rateTable": {
+          "version": "2026-10-19 고시",
+          "verifiedAt": "2026-12-18",
+          "rows": [
+            { "incomeMax": 2000, "rate": 1.9 },
+            { "incomeMax": 4000, "rate": 2.2 },
+            { "incomeMax": 6000, "rate": 2.6 },
+            { "incomeMax": 7500, "rate": 3.0 }
+          ]
+        },
+        "rateRange": "연 1.9%~3.3%, 보증금 구간에 따라 달라짐",
+        "rateFloor": 1.0,
+        "caveats": [
+          "보증금 구간이 높아지면 금리가 0.1%p씩 올라 3.3%까지 적용됩니다.",
+          "합산소득이 7천 5백만 원을 넘어도 신청인 1인 소득이 5천만 원 이하면 가능하지만 최고금리에 0.3%p가 붙습니다.",
+          "부동산 전자계약 0.1%p 우대는 2026년 12월 31일 접수분까지입니다."
+        ]
+      },
+      "requiredDocs": [
+        { "docId": "doc_resident", "name": "주민등록등본", "validDays": 30 },
+        { "docId": "doc_marriage", "name": "혼인관계증명서", "validDays": 90 },
+        { "docId": "doc_income", "name": "소득금액증명원(부부 각각)", "validDays": 30 },
+        { "docId": "doc_health", "name": "건강보험 자격득실확인서", "validDays": 30 },
+        { "docId": "doc_lease", "name": "임대차계약서 사본" },
+        { "docId": "doc_receipt", "name": "계약금 영수증(5% 이상)" }
+      ],
+      "source": { "url": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020401.jsp", "name": "주택도시기금 신혼부부전용 전세자금 상품안내", "fetchedAt": "2026-12-18", "verifiedAt": "2026-12-18", "method": "manual" }
+    },
+    {
+      "id": "loan-general-jeonse",
+      "kind": "product",
+      "category": "loan",
+      "title": "버팀목전세자금(일반)",
+      "agency": "주택도시기금 (국토교통부)",
+      "region": { "sido": "ALL" },
+      "targetTags": ["general"],
+      "dealTypes": ["jeonse"],
+      "isSample": false,
+      "clauses": [
+        { "clauseId": "c1", "type": "eligibility", "text": "성년 무주택 세대주(세대주 예정자 포함)가 대상입니다." },
+        { "clauseId": "c2", "type": "eligibility", "text": "부부합산 연소득 5천만 원 이하(신혼가구 7천 5백만 원, 2자녀 이상 6천만 원), 순자산 3억 4,500만 원 이하(2027년 접수분부터 3억 7,400만 원)여야 합니다." },
+        { "clauseId": "c3", "type": "eligibility", "text": "임차보증금은 수도권 3억 원, 수도권 외 2억 원 이하이고, 신혼가구와 2자녀 이상 가구는 수도권 4억 원, 수도권 외 3억 원입니다." },
+        { "clauseId": "c4", "type": "benefit", "text": "호당 한도는 일반가구 수도권 1억 2천만 원, 수도권 외 8천만 원이며 보증금의 70% 이내입니다. 금리는 연 2.5%부터 3.5%입니다." }
+      ],
+      "rules": {
+        "programId": "loan-general-jeonse",
+        "rulesVersion": "2026-12-18",
+        "verifiedAt": "2026-12-18",
+        "conditions": [
+          { "id": "age", "label": "성년", "field": "ageYears", "op": "gte", "value": 19, "clauseId": "c1", "required": true, "howToCheck": "주민등록등본으로 확인합니다." },
+          { "id": "homeless", "label": "무주택 세대주", "field": "isHomeless", "op": "eq", "value": true, "clauseId": "c1", "required": true, "howToCheck": "세대원 전원 무주택이어야 합니다." },
+          { "id": "income", "label": "부부합산 연소득", "field": "incomeCombined", "op": "lte_profile_band", "value": "band_4", "clauseId": "c2", "required": true, "howToCheck": "신혼가구는 7천 5백만 원까지 인정되나, 이 화면은 기본 기준으로 판정합니다." },
+          { "id": "asset", "label": "순자산", "field": "assetTotal", "op": "asset_cap", "value": null, "clauseId": "c2", "required": true, "howToCheck": "기금 순자산 계산기로 확인합니다." },
+          { "id": "deposit", "label": "임차보증금 상한", "field": "targetDeposit", "op": "lte", "value": 30000, "clauseId": "c3", "required": true, "howToCheck": "수도권 3억 원, 수도권 외 2억 원입니다." },
+          { "id": "deal", "label": "대상 주택(전세)", "field": "dealType", "op": "in", "value": ["jeonse"], "clauseId": "c3", "required": true, "howToCheck": "전세 계약만 대상입니다." }
+        ]
+      },
+      "benefit": { "type": "loan", "maxAmount": 12000, "rateText": "연 2.5%~3.5%", "normalized": 0.7 },
+      "loanParams": {
+        "id": "general-jeonse",
+        "assetCap": [
+          { "applyFrom": "2026-01-01", "assetMax": 34500 },
+          { "applyFrom": "2027-01-01", "assetMax": 37400 }
+        ],
+        "incomeMax": 5000,
+        "incomeMaxByHousehold": { "twoChild": 6000, "newlywed": 7500 },
+        "depositCapByRegion": { "metro": 30000, "nonMetro": 20000 },
+        "areaCapM2": 85,
+        "maxAmountByRegion": { "metro": 12000, "nonMetro": 8000 },
+        "maxAmountByHousehold": { "general": 12000, "newlywed": 25000, "twoChild": 25000 },
+        "ltv": { "general": 0.7 },
+        "rateTable": {
+          "version": "2026-10-19 고시",
+          "verifiedAt": "2026-12-18",
+          "rows": [
+            { "incomeMax": 2000, "rate": 2.5 },
+            { "incomeMax": 4000, "rate": 2.7 },
+            { "incomeMax": 6000, "rate": 3.0 },
+            { "incomeMax": 7500, "rate": 3.3 }
+          ]
+        },
+        "rateRange": "연 2.5%~3.5%",
+        "rateFloor": 1.0,
+        "caveats": ["일반가구는 보증금의 70%까지만 대출됩니다.", "신혼가구와 2자녀 이상 가구는 한도와 비율이 더 큽니다."]
+      },
+      "requiredDocs": [
+        { "docId": "doc_resident", "name": "주민등록등본", "validDays": 30 },
+        { "docId": "doc_income", "name": "소득금액증명원", "validDays": 30 },
+        { "docId": "doc_health", "name": "건강보험 자격득실확인서", "validDays": 30 },
+        { "docId": "doc_lease", "name": "임대차계약서 사본" },
+        { "docId": "doc_receipt", "name": "계약금 영수증(5% 이상)" }
+      ],
+      "source": { "url": "https://nhuf.molit.go.kr/FP/FP05/FP0502/FP05020101.jsp", "name": "주택도시기금 버팀목전세자금(일반) 상품안내", "fetchedAt": "2026-12-18", "verifiedAt": "2026-12-18", "method": "manual" }
+    },
+    {
+      "id": "loan-didimdol",
+      "kind": "product",
+      "category": "loan",
+      "title": "내집마련 디딤돌대출",
+      "agency": "주택도시기금 (국토교통부)",
+      "region": { "sido": "ALL" },
+      "targetTags": ["general", "newlywed", "first_home"],
+      "dealTypes": ["sale"],
+      "isSample": false,
+      "clauses": [
+        { "clauseId": "c1", "type": "eligibility", "text": "매매계약을 체결한 무주택 세대주가 대상입니다. 만 30세 미만 미혼 단독세대주는 원칙적으로 제외되고, 만 30세 이상 미혼 단독세대주는 60㎡ 이하, 3억 원 이하 주택에 한해 별도 한도가 적용됩니다." },
+        { "clauseId": "c2", "type": "eligibility", "text": "부부합산 연소득은 일반 6천만 원, 생애최초와 다자녀 7천만 원, 신혼가구 8천 5백만 원 이하이고, 순자산은 5억 1,100만 원 이하(2027년 접수분부터 5억 3,900만 원)입니다." },
+        { "clauseId": "c3", "type": "eligibility", "text": "담보주택 평가액 5억 원 이하(신혼가구와 2자녀 이상 6억 원 이하), 전용면적 85㎡ 이하가 대상입니다." },
+        { "clauseId": "c4", "type": "benefit", "text": "호당 한도는 일반 2억 원, 생애최초 2억 4천만 원, 신혼가구와 2자녀 이상 3억 2천만 원이고, LTV 70%(생애최초 80%), DTI 60%가 적용됩니다. 금리는 연 2.85%부터 4.15%입니다." }
+      ],
+      "rules": {
+        "programId": "loan-didimdol",
+        "rulesVersion": "2026-12-18",
+        "verifiedAt": "2026-12-18",
+        "conditions": [
+          { "id": "age_note", "label": "연령(30세 미만 미혼 단독세대주 별도)", "field": "ageYears", "op": "gte", "value": 19, "clauseId": "c1", "required": false, "howToCheck": "만 30세 미만 미혼 단독세대주는 대상이 아닙니다. 주민등록등본으로 확인합니다." },
+          { "id": "homeless", "label": "무주택 세대주", "field": "isHomeless", "op": "eq", "value": true, "clauseId": "c1", "required": true, "howToCheck": "세대원 전원 무주택이어야 합니다." },
+          { "id": "income", "label": "부부합산 연소득", "field": "incomeCombined", "op": "lte_profile_band", "value": "band_5", "clauseId": "c2", "required": true, "howToCheck": "신혼가구는 8천 5백만 원까지 인정됩니다." },
+          { "id": "asset", "label": "순자산", "field": "assetTotal", "op": "asset_cap", "value": null, "clauseId": "c2", "required": true, "howToCheck": "기금 순자산 계산기로 확인합니다." },
+          { "id": "price", "label": "주택가격 상한", "field": "targetPrice", "op": "lte", "value": 50000, "clauseId": "c3", "required": true, "howToCheck": "매매계약서 금액과 감정평가액 중 낮은 금액 기준입니다." },
+          { "id": "deal", "label": "대상 거래(매매)", "field": "dealType", "op": "in", "value": ["sale"], "clauseId": "c3", "required": true, "howToCheck": "매매 계약만 대상입니다." }
+        ]
+      },
+      "benefit": { "type": "loan", "maxAmount": 20000, "rateText": "연 2.85%~4.15%", "normalized": 0.85 },
+      "loanParams": {
+        "id": "didimdol",
+        "assetCap": [
+          { "applyFrom": "2026-01-01", "assetMax": 51100 },
+          { "applyFrom": "2027-01-01", "assetMax": 53900 }
+        ],
+        "incomeMax": 6000,
+        "incomeMaxByHousehold": { "twoChild": 7000, "newlywed": 8500, "firstHome": 7000 },
+        "areaCapM2": 85,
+        "homePriceCapByHousehold": { "general": 50000, "newlywed": 60000 },
+        "maxAmountByHousehold": { "general": 20000, "firstHome": 24000, "newlywed": 32000, "twoChild": 32000 },
+        "ltv": { "general": 0.7, "firstHome": 0.8 },
+        "dti": 0.6,
+        "rateTable": {
+          "version": "2026-10-19 고시",
+          "verifiedAt": "2026-12-18",
+          "rows": [
+            { "incomeMax": 2000, "rate": 3.05 },
+            { "incomeMax": 4000, "rate": 3.4 },
+            { "incomeMax": 7000, "rate": 3.75 },
+            { "incomeMax": 8500, "rate": 4.1 }
+          ]
+        },
+        "rateRange": "연 2.85%~4.15%, 만기와 소득에 따라 달라짐",
+        "rateFloor": 1.5,
+        "caveats": [
+          "표의 금리는 20년 만기 기준입니다. 10년은 0.2%p 낮고 30년은 0.05%p 높습니다.",
+          "평가액에서 선순위 채권과 임대보증금을 빼고 LTV를 적용합니다.",
+          "실행일부터 1개월 내 전입해 2년 이상 실거주해야 합니다."
+        ]
+      },
+      "requiredDocs": [
+        { "docId": "doc_resident", "name": "주민등록등본", "validDays": 30 },
+        { "docId": "doc_income", "name": "소득금액증명원", "validDays": 30 },
+        { "docId": "doc_health", "name": "건강보험 자격득실확인서", "validDays": 30 },
+        { "docId": "doc_sale", "name": "매매계약서 사본" },
+        { "docId": "doc_registry", "name": "등기부등본", "validDays": 30 }
+      ],
+      "source": { "url": "https://nhuf.molit.go.kr/FP/FP05/FP0503/FP05030101.jsp", "name": "주택도시기금 내집마련 디딤돌대출 상품안내", "fetchedAt": "2026-12-18", "verifiedAt": "2026-12-18", "method": "manual" }
+    },
+    {
+      "id": "loan-monthly-deposit",
+      "kind": "product",
+      "category": "loan",
+      "title": "주거안정 월세대출",
+      "agency": "주택도시기금 (국토교통부)",
+      "region": { "sido": "ALL" },
+      "targetTags": ["youth", "single", "low_income"],
+      "dealTypes": ["monthly"],
+      "isSample": true,
+      "clauses": [
+        { "clauseId": "c1", "type": "eligibility", "text": "만 19세 이상 무주택 세대주로 부부합산 연소득 5천만 원 이하인 경우 대상입니다." },
+        { "clauseId": "c2", "type": "eligibility", "text": "임차보증금 1억 원 이하, 월세 60만 원 이하인 주택이 대상입니다." },
+        { "clauseId": "c3", "type": "benefit", "text": "월세를 매달 빌려주는 방식으로 연간 한도가 정해져 있고, 금리는 낮은 고정금리입니다." },
+        { "clauseId": "c4", "type": "docs", "text": "데모 기준값입니다. 정확한 한도와 금리는 주택도시기금 상품안내 원문을 확인하세요." }
+      ],
+      "rules": {
+        "programId": "loan-monthly-deposit",
+        "rulesVersion": "2026-12-18",
+        "verifiedAt": "2026-12-18",
+        "conditions": [
+          { "id": "age", "label": "성년", "field": "ageYears", "op": "gte", "value": 19, "clauseId": "c1", "required": true, "howToCheck": "주민등록등본으로 확인합니다." },
+          { "id": "homeless", "label": "무주택 세대주", "field": "isHomeless", "op": "eq", "value": true, "clauseId": "c1", "required": true, "howToCheck": "세대원 전원 무주택이어야 합니다." },
+          { "id": "income", "label": "부부합산 연소득", "field": "incomeCombined", "op": "lte_profile_band", "value": "band_4", "clauseId": "c1", "required": true, "howToCheck": "소득금액증명원으로 확인합니다." },
+          { "id": "deposit", "label": "임차보증금 상한", "field": "targetDeposit", "op": "lte", "value": 10000, "clauseId": "c2", "required": true, "howToCheck": "임대차계약서로 확인합니다." },
+          { "id": "rent", "label": "월세 상한", "field": "targetMonthlyRent", "op": "lte", "value": 60, "clauseId": "c2", "required": true, "howToCheck": "임대차계약서의 월세로 확인합니다." }
+        ]
+      },
+      "benefit": { "type": "loan", "maxAmount": 1440, "rateText": "연 1%대 (원문 확인)", "normalized": 0.6 },
+      "requiredDocs": [
+        { "docId": "doc_resident", "name": "주민등록등본", "validDays": 30 },
+        { "docId": "doc_income", "name": "소득금액증명원", "validDays": 30 },
+        { "docId": "doc_lease", "name": "임대차계약서 사본" },
+        { "docId": "doc_receipt", "name": "계약금 영수증" }
+      ],
+      "source": { "url": "https://nhuf.molit.go.kr/FP/FP05/FP0502/", "name": "주택도시기금 전월세자금 안내", "fetchedAt": "2026-12-18", "method": "manual" }
+    },
+    {
+      "id": "rent-youth-monthly",
+      "kind": "notice",
+      "category": "subsidy",
+      "title": "청년월세 한시 특별지원",
+      "agency": "국토교통부",
+      "region": { "sido": "ALL" },
+      "targetTags": ["youth", "single", "low_income"],
+      "dealTypes": ["monthly"],
+      "isSample": true,
+      "period": { "announcedAt": "2026-12-15", "applyStart": "2026-12-22", "applyEnd": "2027-01-05", "resultAt": "2027-02-10" },
+      "clauses": [
+        { "clauseId": "c1", "type": "eligibility", "text": "만 19세 이상 34세 이하 청년으로 부모와 따로 사는 무주택자이고, 청년 가구 소득이 기준 중위소득 60% 이하인 경우 대상입니다. (데모 요약)" },
+        { "clauseId": "c2", "type": "eligibility", "text": "보증금과 월세가 정해진 기준 이하인 임차 주택에 살아야 합니다. (데모 요약)" },
+        { "clauseId": "c3", "type": "benefit", "text": "월세를 매달 일정 금액씩 최대 12개월 지원합니다. (데모 요약)" },
+        { "clauseId": "c4", "type": "schedule", "text": "공고 기간 안에 복지로 또는 주민센터에서 신청합니다. 자세한 금액과 기준은 공고 원문을 확인하세요." }
+      ],
+      "rules": {
+        "programId": "rent-youth-monthly",
+        "rulesVersion": "2026-12-18",
+        "verifiedAt": "2026-12-18",
+        "conditions": [
+          { "id": "age", "label": "연령", "field": "ageYears", "op": "between", "value": [19, 34], "clauseId": "c1", "required": true, "howToCheck": "주민등록등본으로 확인합니다." },
+          { "id": "homeless", "label": "무주택", "field": "isHomeless", "op": "eq", "value": true, "clauseId": "c1", "required": true, "howToCheck": "주민등록등본과 무주택 확인으로 확인합니다." },
+          { "id": "income", "label": "청년 가구 소득", "field": "incomeSelf", "op": "lte_profile_band", "value": "band_3", "clauseId": "c1", "required": true, "howToCheck": "건강보험료 납부 확인서나 소득금액증명원으로 확인합니다." },
+          { "id": "deal", "label": "월세 거주", "field": "dealType", "op": "in", "value": ["monthly"], "clauseId": "c2", "required": true, "howToCheck": "임대차계약서상 월세 여부로 확인합니다." }
+        ]
+      },
+      "benefit": { "type": "rent", "maxAmount": 240, "rateText": "월 최대 20만 원 (데모)", "normalized": 0.5 },
+      "requiredDocs": [
+        { "docId": "doc_resident", "name": "주민등록등본", "validDays": 30 },
+        { "docId": "doc_lease", "name": "임대차계약서 사본" },
+        { "docId": "doc_bank", "name": "본인 명의 통장 사본" },
+        { "docId": "doc_income", "name": "소득 증빙 서류", "validDays": 30 }
+      ],
+      "source": { "url": "https://www.mohw.go.kr", "name": "청년월세 지원 사업 안내 (데모 요약)", "fetchedAt": "2026-12-18", "method": "manual" }
+    },
+    {
+      "id": "rent-lh-happy",
+      "kind": "notice",
+      "category": "public_rental",
+      "title": "행복주택 청년 입주자 모집",
+      "agency": "한국토지주택공사 (LH)",
+      "region": { "sido": "서울" },
+      "targetTags": ["youth", "single"],
+      "dealTypes": ["jeonse", "monthly"],
+      "isSample": true,
+      "period": { "announcedAt": "2026-12-16", "applyStart": "2026-12-23", "applyEnd": "2026-12-24", "resultAt": "2027-01-16" },
+      "clauses": [
+        { "clauseId": "c1", "type": "eligibility", "text": "만 19세 이상 39세 이하 무주택 청년이 대상입니다. (데모 요약)" },
+        { "clauseId": "c2", "type": "eligibility", "text": "본인 소득과 총자산이 공고 기준 이하이어야 합니다. (데모 요약)" },
+        { "clauseId": "c3", "type": "benefit", "text": "주변 시세의 60~80% 수준 임대료로 최장 6년 거주할 수 있습니다. (데모 요약)" }
+      ],
+      "rules": {
+        "programId": "rent-lh-happy",
+        "rulesVersion": "2026-12-18",
+        "verifiedAt": "2026-12-18",
+        "conditions": [
+          { "id": "age", "label": "연령", "field": "ageYears", "op": "between", "value": [19, 39], "clauseId": "c1", "required": true, "howToCheck": "주민등록등본으로 확인합니다." },
+          { "id": "homeless", "label": "무주택", "field": "isHomeless", "op": "eq", "value": true, "clauseId": "c1", "required": true, "howToCheck": "세대원 전원 무주택이어야 합니다." },
+          { "id": "income", "label": "본인 소득", "field": "incomeSelf", "op": "lte_profile_band", "value": "band_5", "clauseId": "c2", "required": true, "howToCheck": "공고문의 소득 기준 표와 소득금액증명원을 비교합니다." },
+          { "id": "asset", "label": "총자산", "field": "assetTotal", "op": "lte_profile_band", "value": "band_5", "clauseId": "c2", "required": true, "howToCheck": "공고문의 자산 기준을 확인합니다." },
+          { "id": "region", "label": "거주 지역", "field": "residenceRegion", "op": "region_match", "value": { "sidos": ["서울"], "useWork": false }, "clauseId": "c1", "required": true, "howToCheck": "서울 거주자 우선 공고입니다." }
+        ]
+      },
+      "benefit": { "type": "supply", "maxAmount": 0, "rateText": "시세 60~80% 임대료 (데모)", "normalized": 0.8 },
+      "requiredDocs": [
+        { "docId": "doc_resident", "name": "주민등록등본", "validDays": 30 },
+        { "docId": "doc_income", "name": "소득금액증명원", "validDays": 30 },
+        { "docId": "doc_tax", "name": "지방세 세목별 과세증명서", "validDays": 30 }
+      ],
+      "source": { "url": "https://apply.lh.or.kr", "name": "LH 청약플러스 (데모 공고)", "fetchedAt": "2026-12-18", "method": "manual" }
+    },
+    {
+      "id": "rent-lh-maeip",
+      "kind": "notice",
+      "category": "public_rental",
+      "title": "청년 매입임대주택 입주자 모집",
+      "agency": "한국토지주택공사 (LH)",
+      "region": { "sido": "서울" },
+      "targetTags": ["youth", "single"],
+      "dealTypes": ["monthly"],
+      "isSample": true,
+      "period": { "announcedAt": "2026-12-10", "applyStart": "2026-12-18", "applyEnd": "2027-01-08", "resultAt": "2027-02-05" },
+      "clauses": [
+        { "clauseId": "c1", "type": "eligibility", "text": "만 19세 이상 39세 이하 무주택 청년이 대상이며, 1인 가구 우선 공급이 있습니다. (데모 요약)" },
+        { "clauseId": "c2", "type": "eligibility", "text": "본인 소득과 총자산이 공고 기준 이하이어야 합니다. (데모 요약)" },
+        { "clauseId": "c3", "type": "benefit", "text": "시세보다 낮은 임대료로 최장 10년까지 거주할 수 있습니다. (데모 요약)" }
+      ],
+      "rules": {
+        "programId": "rent-lh-maeip",
+        "rulesVersion": "2026-12-18",
+        "verifiedAt": "2026-12-18",
+        "conditions": [
+          { "id": "age", "label": "연령", "field": "ageYears", "op": "between", "value": [19, 39], "clauseId": "c1", "required": true, "howToCheck": "주민등록등본으로 확인합니다." },
+          { "id": "homeless", "label": "무주택", "field": "isHomeless", "op": "eq", "value": true, "clauseId": "c1", "required": true, "howToCheck": "세대원 전원 무주택이어야 합니다." },
+          { "id": "income", "label": "본인 소득", "field": "incomeSelf", "op": "lte_profile_band", "value": "band_5", "clauseId": "c2", "required": true, "howToCheck": "공고문의 소득 기준을 확인합니다." },
+          { "id": "region", "label": "거주 지역", "field": "residenceRegion", "op": "region_match", "value": { "sidos": ["서울"], "useWork": true }, "clauseId": "c1", "required": true, "howToCheck": "서울 거주 또는 서울 근무자 대상입니다." }
+        ]
+      },
+      "benefit": { "type": "supply", "maxAmount": 0, "rateText": "시세 이하 임대료 (데모)", "normalized": 0.75 },
+      "requiredDocs": [
+        { "docId": "doc_resident", "name": "주민등록등본", "validDays": 30 },
+        { "docId": "doc_income", "name": "소득금액증명원", "validDays": 30 },
+        { "docId": "doc_health", "name": "건강보험 자격득실확인서", "validDays": 30 }
+      ],
+      "source": { "url": "https://apply.lh.or.kr", "name": "LH 청약플러스 (데모 공고)", "fetchedAt": "2026-12-18", "method": "manual" }
+    },
+    {
+      "id": "rent-lh-jeonse",
+      "kind": "notice",
+      "category": "public_rental",
+      "title": "청년 전세임대주택 입주자 모집",
+      "agency": "한국토지주택공사 (LH)",
+      "region": { "sido": "서울" },
+      "targetTags": ["youth", "single"],
+      "dealTypes": ["jeonse"],
+      "isSample": true,
+      "period": { "announcedAt": "2026-12-14", "applyStart": "2026-12-21", "applyEnd": "2027-01-02" },
+      "clauses": [
+        { "clauseId": "c1", "type": "eligibility", "text": "만 19세 이상 39세 이하 무주택 청년이 대상입니다. (데모 요약)" },
+        { "clauseId": "c2", "type": "benefit", "text": "LH가 집주인과 전세계약을 맺고 청년에게 다시 임대합니다. 보증금은 LH가 지원하고 입주자는 일부만 부담합니다. (데모 요약)" },
+        { "clauseId": "c3", "type": "schedule", "text": "지원 한도는 지역과 주택 유형에 따라 다르며, 공고문에서 확인해야 합니다." }
+      ],
+      "rules": {
+        "programId": "rent-lh-jeonse",
+        "rulesVersion": "2026-12-18",
+        "verifiedAt": "2026-12-18",
+        "conditions": [
+          { "id": "age", "label": "연령", "field": "ageYears", "op": "between", "value": [19, 39], "clauseId": "c1", "required": true, "howToCheck": "주민등록등본으로 확인합니다." },
+          { "id": "homeless", "label": "무주택", "field": "isHomeless", "op": "eq", "value": true, "clauseId": "c1", "required": true, "howToCheck": "세대원 전원 무주택이어야 합니다." },
+          { "id": "income", "label": "본인 소득", "field": "incomeSelf", "op": "lte_profile_band", "value": "band_5", "clauseId": "c1", "required": true, "howToCheck": "공고문의 소득 기준을 확인합니다." },
+          { "id": "deal", "label": "전세 거주", "field": "dealType", "op": "in", "value": ["jeonse"], "clauseId": "c2", "required": true, "howToCheck": "전세 계약을 희망하는 경우에 해당합니다." }
+        ]
+      },
+      "benefit": { "type": "supply", "maxAmount": 0, "rateText": "보증금 일부 지원 (데모)", "normalized": 0.8 },
+      "requiredDocs": [
+        { "docId": "doc_resident", "name": "주민등록등본", "validDays": 30 },
+        { "docId": "doc_income", "name": "소득금액증명원", "validDays": 30 },
+        { "docId": "doc_bank", "name": "본인 명의 통장 사본" }
+      ],
+      "source": { "url": "https://apply.lh.or.kr", "name": "LH 청약플러스 (데모 공고)", "fetchedAt": "2026-12-18", "method": "manual" }
+    },
+    {
+      "id": "rent-sh-youth",
+      "kind": "notice",
+      "category": "public_rental",
+      "title": "SH 청년안심주택 입주자 모집",
+      "agency": "서울주택도시공사 (SH)",
+      "region": { "sido": "서울" },
+      "targetTags": ["youth", "single"],
+      "dealTypes": ["monthly"],
+      "isSample": true,
+      "period": { "announcedAt": "2026-12-11", "applyStart": "2026-12-19", "applyEnd": "2026-12-26" },
+      "clauses": [
+        { "clauseId": "c1", "type": "eligibility", "text": "만 19세 이상 39세 이하 무주택 청년이 대상입니다. (데모 요약)" },
+        { "clauseId": "c2", "type": "eligibility", "text": "본인 소득이 기준 이하이면 우선 공급 대상이 됩니다. (데모 요약)" },
+        { "clauseId": "c3", "type": "benefit", "text": "보증금과 월세를 시세보다 낮게 공급합니다. (데모 요약)" }
+      ],
+      "rules": {
+        "programId": "rent-sh-youth",
+        "rulesVersion": "2026-12-18",
+        "verifiedAt": "2026-12-18",
+        "conditions": [
+          { "id": "age", "label": "연령", "field": "ageYears", "op": "between", "value": [19, 39], "clauseId": "c1", "required": true, "howToCheck": "주민등록등본으로 확인합니다." },
+          { "id": "homeless", "label": "무주택", "field": "isHomeless", "op": "eq", "value": true, "clauseId": "c1", "required": true, "howToCheck": "세대원 전원 무주택이어야 합니다." },
+          { "id": "income", "label": "본인 소득", "field": "incomeSelf", "op": "lte_profile_band", "value": "band_5", "clauseId": "c2", "required": true, "howToCheck": "공고문의 소득 기준을 확인합니다." },
+          { "id": "region", "label": "거주 지역", "field": "residenceRegion", "op": "region_match", "value": { "sidos": ["서울"], "useWork": false }, "clauseId": "c1", "required": true, "howToCheck": "서울 거주자 대상 공고입니다." }
+        ]
+      },
+      "benefit": { "type": "supply", "maxAmount": 0, "rateText": "시세 이하 임대료 (데모)", "normalized": 0.7 },
+      "requiredDocs": [
+        { "docId": "doc_resident", "name": "주민등록등본", "validDays": 30 },
+        { "docId": "doc_income", "name": "소득금액증명원", "validDays": 30 }
+      ],
+      "source": { "url": "https://www.i-sh.co.kr", "name": "SH 인터넷청약 (데모 공고)", "fetchedAt": "2026-12-18", "method": "manual" }
+    },
+    {
+      "id": "rent-newlywed-hope",
+      "kind": "notice",
+      "category": "subscription",
+      "title": "신혼희망타운 입주자 모집",
+      "agency": "한국토지주택공사 (LH)",
+      "region": { "sido": "서울" },
+      "targetTags": ["newlywed", "pre_married"],
+      "dealTypes": ["sale", "jeonse"],
+      "isSample": true,
+      "period": { "announcedAt": "2026-12-12", "applyStart": "2026-12-26", "applyEnd": "2027-01-06", "resultAt": "2027-02-13" },
+      "clauses": [
+        { "clauseId": "c1", "type": "eligibility", "text": "혼인 7년 이내 무주택 신혼부부와 예비 신혼부부가 대상입니다. (데모 요약)" },
+        { "clauseId": "c2", "type": "eligibility", "text": "부부합산 소득과 순자산이 공고 기준 이하여야 합니다. (데모 요약)" },
+        { "clauseId": "c3", "type": "benefit", "text": "분양가 상한제가 적용된 공공분양 주택을 공급하며, 자녀 수에 따라 특별공급이 있습니다. (데모 요약)" }
+      ],
+      "rules": {
+        "programId": "rent-newlywed-hope",
+        "rulesVersion": "2026-12-18",
+        "verifiedAt": "2026-12-18",
+        "conditions": [
+          { "id": "marriage", "label": "신혼 또는 예비 신혼", "field": "marriageStatus", "op": "marriage_within_years", "value": 7, "clauseId": "c1", "required": true, "howToCheck": "혼인관계증명서로 확인합니다." },
+          { "id": "homeless", "label": "무주택 세대", "field": "isHomeless", "op": "eq", "value": true, "clauseId": "c1", "required": true, "howToCheck": "세대원 전원 무주택이어야 합니다." },
+          { "id": "income", "label": "부부합산 소득", "field": "incomeCombined", "op": "lte_profile_band", "value": "band_7", "clauseId": "c2", "required": true, "howToCheck": "공고문의 소득 기준 표를 확인합니다." },
+          { "id": "asset", "label": "순자산", "field": "assetTotal", "op": "lte_profile_band", "value": "band_5", "clauseId": "c2", "required": true, "howToCheck": "공고문의 자산 기준을 확인합니다." }
+        ]
+      },
+      "benefit": { "type": "supply", "maxAmount": 0, "rateText": "분양가 상한 적용 (데모)", "normalized": 0.85 },
+      "requiredDocs": [
+        { "docId": "doc_resident", "name": "주민등록등본", "validDays": 30 },
+        { "docId": "doc_marriage", "name": "혼인관계증명서", "validDays": 90 },
+        { "docId": "doc_income", "name": "소득금액증명원(부부 각각)", "validDays": 30 }
+      ],
+      "source": { "url": "https://apply.lh.or.kr", "name": "LH 청약플러스 (데모 공고)", "fetchedAt": "2026-12-18", "method": "manual" }
+    },
+    {
+      "id": "rent-newlywed-maeip",
+      "kind": "notice",
+      "category": "public_rental",
+      "title": "신혼부부 매입임대주택 입주자 모집",
+      "agency": "한국토지주택공사 (LH)",
+      "region": { "sido": "서울" },
+      "targetTags": ["newlywed", "pre_married"],
+      "dealTypes": ["monthly", "jeonse"],
+      "isSample": true,
+      "period": { "announcedAt": "2026-12-08", "applyStart": "2026-12-17", "applyEnd": "2027-01-09" },
+      "clauses": [
+        { "clauseId": "c1", "type": "eligibility", "text": "혼인 7년 이내 신혼부부와 예비 신혼부부가 대상입니다. (데모 요약)" },
+        { "clauseId": "c2", "type": "eligibility", "text": "부부합산 소득과 총자산이 공고 기준 이하여야 합니다. (데모 요약)" },
+        { "clauseId": "c3", "type": "benefit", "text": "시세보다 낮은 임대료로 최장 10년 거주할 수 있습니다. 자녀가 있으면 우선 공급됩니다. (데모 요약)" }
+      ],
+      "rules": {
+        "programId": "rent-newlywed-maeip",
+        "rulesVersion": "2026-12-18",
+        "verifiedAt": "2026-12-18",
+        "conditions": [
+          { "id": "marriage", "label": "신혼 또는 예비 신혼", "field": "marriageStatus", "op": "marriage_within_years", "value": 7, "clauseId": "c1", "required": true, "howToCheck": "혼인관계증명서로 확인합니다." },
+          { "id": "homeless", "label": "무주택 세대", "field": "isHomeless", "op": "eq", "value": true, "clauseId": "c1", "required": true, "howToCheck": "세대원 전원 무주택이어야 합니다." },
+          { "id": "income", "label": "부부합산 소득", "field": "incomeCombined", "op": "lte_profile_band", "value": "band_7", "clauseId": "c2", "required": true, "howToCheck": "공고문의 소득 기준을 확인합니다." },
+          { "id": "region", "label": "거주 지역", "field": "residenceRegion", "op": "region_match", "value": { "sidos": ["서울"], "useWork": true }, "clauseId": "c1", "required": false, "howToCheck": "서울 거주 또는 근무자 우선입니다." }
+        ]
+      },
+      "benefit": { "type": "supply", "maxAmount": 0, "rateText": "시세 이하 임대료 (데모)", "normalized": 0.8 },
+      "requiredDocs": [
+        { "docId": "doc_resident", "name": "주민등록등본", "validDays": 30 },
+        { "docId": "doc_marriage", "name": "혼인관계증명서", "validDays": 90 },
+        { "docId": "doc_income", "name": "소득금액증명원(부부 각각)", "validDays": 30 }
+      ],
+      "source": { "url": "https://apply.lh.or.kr", "name": "LH 청약플러스 (데모 공고)", "fetchedAt": "2026-12-18", "method": "manual" }
+    },
+    {
+      "id": "sub-youth-priority",
+      "kind": "product",
+      "category": "subscription",
+      "title": "청년 특별공급 (민영주택)",
+      "agency": "한국부동산원 청약홈",
+      "region": { "sido": "ALL" },
+      "targetTags": ["youth", "single"],
+      "dealTypes": ["sale"],
+      "isSample": true,
+      "clauses": [
+        { "clauseId": "c1", "type": "eligibility", "text": "만 19세 이상 34세 이하 무주택 청년이 대상이며, 미혼이어야 합니다. (데모 요약)" },
+        { "clauseId": "c2", "type": "eligibility", "text": "청약통장 가입 기간과 납입 횟수 기준을 충족해야 합니다. (데모 요약)" },
+        { "clauseId": "c3", "type": "benefit", "text": "일반공급보다 높은 당첨 기회를 받습니다. (데모 요약)" }
+      ],
+      "rules": {
+        "programId": "sub-youth-priority",
+        "rulesVersion": "2026-12-18",
+        "verifiedAt": "2026-12-18",
+        "conditions": [
+          { "id": "age", "label": "연령", "field": "ageYears", "op": "between", "value": [19, 34], "clauseId": "c1", "required": true, "howToCheck": "주민등록등본으로 확인합니다." },
+          { "id": "marriage", "label": "미혼", "field": "marriageStatus", "op": "eq", "value": "single", "clauseId": "c1", "required": true, "howToCheck": "혼인관계증명서로 확인합니다." },
+          { "id": "homeless", "label": "무주택", "field": "isHomeless", "op": "eq", "value": true, "clauseId": "c1", "required": true, "howToCheck": "세대원 전원 무주택이어야 합니다." },
+          { "id": "account", "label": "청약통장", "field": "subscriptionAccount", "op": "eq", "value": "yes", "clauseId": "c2", "required": true, "howToCheck": "청약홈에서 가입 여부와 납입 횟수를 확인합니다." }
+        ]
+      },
+      "benefit": { "type": "supply", "maxAmount": 0, "rateText": "특별공급 물량 (데모)", "normalized": 0.5 },
+      "requiredDocs": [
+        { "docId": "doc_resident", "name": "주민등록등본", "validDays": 30 },
+        { "docId": "doc_marriage", "name": "혼인관계증명서", "validDays": 90 }
+      ],
+      "source": { "url": "https://www.applyhome.co.kr", "name": "청약홈 (데모 요약)", "fetchedAt": "2026-12-18", "method": "manual" }
+    },
+    {
+      "id": "sub-first-home",
+      "kind": "product",
+      "category": "subscription",
+      "title": "생애최초 특별공급",
+      "agency": "한국부동산원 청약홈",
+      "region": { "sido": "ALL" },
+      "targetTags": ["first_home", "newlywed"],
+      "dealTypes": ["sale"],
+      "isSample": true,
+      "clauses": [
+        { "clauseId": "c1", "type": "eligibility", "text": "생애 한 번도 주택을 소유한 적이 없는 무주택 세대주가 대상입니다. (데모 요약)" },
+        { "clauseId": "c2", "type": "eligibility", "text": "청약통장 가입 기간과 소득 기준을 충족해야 하며, 혼인 여부와 자녀 수에 따라 물량이 나뉩니다. (데모 요약)" },
+        { "clauseId": "c3", "type": "benefit", "text": "일반공급보다 높은 당첨 기회를 받습니다. (데모 요약)" }
+      ],
+      "rules": {
+        "programId": "sub-first-home",
+        "rulesVersion": "2026-12-18",
+        "verifiedAt": "2026-12-18",
+        "conditions": [
+          { "id": "homeless", "label": "무주택 세대주", "field": "isHomeless", "op": "eq", "value": true, "clauseId": "c1", "required": true, "howToCheck": "세대원 전원 무주택이어야 합니다." },
+          { "id": "income", "label": "부부합산 소득", "field": "incomeCombined", "op": "lte_profile_band", "value": "band_7", "clauseId": "c2", "required": true, "howToCheck": "공고문의 소득 기준을 확인합니다." },
+          { "id": "account", "label": "청약통장", "field": "subscriptionAccount", "op": "eq", "value": "yes", "clauseId": "c2", "required": true, "howToCheck": "청약홈에서 가입 여부를 확인합니다." }
+        ]
+      },
+      "benefit": { "type": "supply", "maxAmount": 0, "rateText": "특별공급 물량 (데모)", "normalized": 0.6 },
+      "requiredDocs": [
+        { "docId": "doc_resident", "name": "주민등록등본", "validDays": 30 },
+        { "docId": "doc_marriage", "name": "혼인관계증명서", "validDays": 90 }
+      ],
+      "source": { "url": "https://www.applyhome.co.kr", "name": "청약홈 (데모 요약)", "fetchedAt": "2026-12-18", "method": "manual" }
+    },
+    {
+      "id": "guarantee-hug",
+      "kind": "product",
+      "category": "loan",
+      "title": "전세보증금 반환보증",
+      "agency": "주택도시보증공사 (HUG)",
+      "region": { "sido": "ALL" },
+      "targetTags": ["jeonse", "general"],
+      "dealTypes": ["jeonse"],
+      "isSample": true,
+      "clauses": [
+        { "clauseId": "c1", "type": "eligibility", "text": "임대차계약을 맺은 임차인이 보증료를 내고 가입하는 보증 상품입니다. (데모 요약)" },
+        { "clauseId": "c2", "type": "eligibility", "text": "보증금과 주택 가격 비율, 선순위 채권, 위반건축물 여부 등 가입 요건을 심사합니다. (데모 요약)" },
+        { "clauseId": "c3", "type": "benefit", "text": "집주인이 보증금을 돌려주지 않으면 보증기관이 대신 지급합니다. (데모 요약)" }
+      ],
+      "rules": {
+        "programId": "guarantee-hug",
+        "rulesVersion": "2026-12-18",
+        "verifiedAt": "2026-12-18",
+        "conditions": [
+          { "id": "deal", "label": "전세 계약", "field": "dealType", "op": "in", "value": ["jeonse"], "clauseId": "c1", "required": true, "howToCheck": "임대차계약서로 확인합니다." },
+          { "id": "deposit", "label": "보증금 상한", "field": "targetDeposit", "op": "lte", "value": 70000, "clauseId": "c2", "required": true, "howToCheck": "보증금과 주택 가격 비율을 함께 심사합니다." }
+        ]
+      },
+      "benefit": { "type": "guarantee", "maxAmount": 0, "rateText": "보증료 별도 (데모)", "normalized": 0.4 },
+      "requiredDocs": [
+        { "docId": "doc_lease", "name": "임대차계약서 사본" },
+        { "docId": "doc_registry", "name": "등기부등본", "validDays": 30 },
+        { "docId": "doc_resident", "name": "주민등록등본", "validDays": 30 }
+      ],
+      "source": { "url": "https://www.khug.or.kr", "name": "HUG 전세보증금반환보증 안내 (데모 요약)", "fetchedAt": "2026-12-18", "method": "manual" }
+    },
+    {
+      "id": "subsidy-youth-moving",
+      "kind": "notice",
+      "category": "subsidy",
+      "title": "청년 이사비 지원 (지자체 예시)",
+      "agency": "지방자치단체",
+      "region": { "sido": "서울" },
+      "targetTags": ["youth", "single"],
+      "dealTypes": ["jeonse", "monthly"],
+      "isSample": true,
+      "period": { "announcedAt": "2026-12-09", "applyStart": "2026-12-16", "applyEnd": "2026-12-29" },
+      "clauses": [
+        { "clauseId": "c1", "type": "eligibility", "text": "관내로 전입한 만 19세 이상 39세 이하 청년이 대상입니다. (데모 요약)" },
+        { "clauseId": "c2", "type": "benefit", "text": "이사비와 중개보수를 일부 지원합니다. 금액과 조건은 지자체 공고마다 다릅니다. (데모 요약)" }
+      ],
+      "rules": {
+        "programId": "subsidy-youth-moving",
+        "rulesVersion": "2026-12-18",
+        "verifiedAt": "2026-12-18",
+        "conditions": [
+          { "id": "age", "label": "연령", "field": "ageYears", "op": "between", "value": [19, 39], "clauseId": "c1", "required": true, "howToCheck": "주민등록등본으로 확인합니다." },
+          { "id": "region", "label": "거주 지역", "field": "residenceRegion", "op": "region_match", "value": { "sidos": ["서울"], "useWork": true }, "clauseId": "c1", "required": true, "howToCheck": "전입 예정 지역의 공고를 확인합니다." }
+        ]
+      },
+      "benefit": { "type": "cash", "maxAmount": 40, "rateText": "최대 40만 원 (데모)", "normalized": 0.3 },
+      "requiredDocs": [
+        { "docId": "doc_resident", "name": "주민등록등본", "validDays": 30 },
+        { "docId": "doc_lease", "name": "임대차계약서 사본" },
+        { "docId": "doc_bank", "name": "본인 명의 통장 사본" }
+      ],
+      "source": { "url": "https://www.gov.kr", "name": "정부24 지자체 청년 지원 (데모 요약)", "fetchedAt": "2026-12-18", "method": "manual" }
+    },
+    {
+      "id": "sub-national-rental",
+      "kind": "notice",
+      "category": "public_rental",
+      "title": "국민임대주택 입주자 모집",
+      "agency": "한국토지주택공사 (LH)",
+      "region": { "sido": "ALL" },
+      "targetTags": ["low_income", "general"],
+      "dealTypes": ["jeonse", "monthly"],
+      "isSample": true,
+      "period": { "announcedAt": "2026-12-05", "applyStart": "2026-12-15", "applyEnd": "2027-01-15" },
+      "clauses": [
+        { "clauseId": "c1", "type": "eligibility", "text": "무주택 세대구성원으로 소득과 자산이 기준 이하인 경우 대상입니다. (데모 요약)" },
+        { "clauseId": "c2", "type": "benefit", "text": "주변 시세의 60~80% 수준으로 최장 30년 거주할 수 있습니다. (데모 요약)" }
+      ],
+      "rules": {
+        "programId": "sub-national-rental",
+        "rulesVersion": "2026-12-18",
+        "verifiedAt": "2026-12-18",
+        "conditions": [
+          { "id": "homeless", "label": "무주택", "field": "isHomeless", "op": "eq", "value": true, "clauseId": "c1", "required": true, "howToCheck": "세대원 전원 무주택이어야 합니다." },
+          { "id": "income", "label": "부부합산 소득", "field": "incomeCombined", "op": "lte_profile_band", "value": "band_4", "clauseId": "c1", "required": true, "howToCheck": "공고문의 소득 기준을 확인합니다." },
+          { "id": "asset", "label": "총자산", "field": "assetTotal", "op": "lte_profile_band", "value": "band_4", "clauseId": "c1", "required": true, "howToCheck": "공고문의 자산 기준을 확인합니다." }
+        ]
+      },
+      "benefit": { "type": "supply", "maxAmount": 0, "rateText": "시세 60~80% (데모)", "normalized": 0.7 },
+      "requiredDocs": [
+        { "docId": "doc_resident", "name": "주민등록등본", "validDays": 30 },
+        { "docId": "doc_income", "name": "소득금액증명원", "validDays": 30 },
+        { "docId": "doc_tax", "name": "지방세 세목별 과세증명서", "validDays": 30 }
+      ],
+      "source": { "url": "https://apply.lh.or.kr", "name": "LH 청약플러스 (데모 공고)", "fetchedAt": "2026-12-18", "method": "manual" }
+    },
+    {
+      "id": "sub-youth-public",
+      "kind": "notice",
+      "category": "subscription",
+      "title": "청년 공공분양 (뉴홈) 사전청약",
+      "agency": "한국토지주택공사 (LH)",
+      "region": { "sido": "서울" },
+      "targetTags": ["youth", "single"],
+      "dealTypes": ["sale"],
+      "isSample": true,
+      "period": { "announcedAt": "2026-12-17", "applyStart": "2026-12-28", "applyEnd": "2027-01-08" },
+      "clauses": [
+        { "clauseId": "c1", "type": "eligibility", "text": "만 19세 이상 39세 이하 무주택 청년이 대상입니다. (데모 요약)" },
+        { "clauseId": "c2", "type": "eligibility", "text": "본인 소득과 자산 기준을 충족해야 합니다. (데모 요약)" },
+        { "clauseId": "c3", "type": "benefit", "text": "분양가 상한이 적용된 공공분양 주택을 공급합니다. (데모 요약)" }
+      ],
+      "rules": {
+        "programId": "sub-youth-public",
+        "rulesVersion": "2026-12-18",
+        "verifiedAt": "2026-12-18",
+        "conditions": [
+          { "id": "age", "label": "연령", "field": "ageYears", "op": "between", "value": [19, 39], "clauseId": "c1", "required": true, "howToCheck": "주민등록등본으로 확인합니다." },
+          { "id": "homeless", "label": "무주택", "field": "isHomeless", "op": "eq", "value": true, "clauseId": "c1", "required": true, "howToCheck": "세대원 전원 무주택이어야 합니다." },
+          { "id": "income", "label": "본인 소득", "field": "incomeSelf", "op": "lte_profile_band", "value": "band_5", "clauseId": "c2", "required": true, "howToCheck": "공고문의 소득 기준을 확인합니다." },
+          { "id": "region", "label": "거주 지역", "field": "residenceRegion", "op": "region_match", "value": { "sidos": ["서울"], "useWork": true }, "clauseId": "c1", "required": false, "howToCheck": "서울 거주자 우선입니다." }
+        ]
+      },
+      "benefit": { "type": "supply", "maxAmount": 0, "rateText": "분양가 상한 적용 (데모)", "normalized": 0.7 },
+      "requiredDocs": [
+        { "docId": "doc_resident", "name": "주민등록등본", "validDays": 30 },
+        { "docId": "doc_income", "name": "소득금액증명원", "validDays": 30 }
+      ],
+      "source": { "url": "https://apply.lh.or.kr", "name": "LH 청약플러스 (데모 공고)", "fetchedAt": "2026-12-18", "method": "manual" }
+    }
+  ]
+}

@@ -1,0 +1,283 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
+import { DDayBadge, ModeBadge } from "@/components/common/Badges";
+import { Disclaimer } from "@/components/common/Disclaimer";
+import { useDerived, conditionsSummary } from "@/lib/hooks/useDerived";
+import { useAppStore } from "@/lib/store/useAppStore";
+import { PERSONAS, personaById } from "@/lib/demo/personas";
+import { buildActionCandidates, greetingFor, pickFallbackActions } from "@/lib/rules/actions";
+import { buildNotifications } from "@/lib/rules/notifications";
+import { addDays, todayISO } from "@/lib/demo/clock";
+import { BUILDING_LABELS, fmtMoney, fmtMoneyShort } from "@/lib/format";
+import { DISCLAIMER_TEXT } from "@/lib/constants";
+import type { BriefingAction } from "@/lib/types";
+
+export default function HomePage() {
+  const { derived, loading } = useDerived();
+  const personaId = useAppStore((s) => s.personaId);
+  const board = useAppStore((s) => s.board);
+  const checklists = useAppStore((s) => s.checklists);
+  const vault = useAppStore((s) => s.vault);
+  const savedListings = useAppStore((s) => s.savedListings);
+  const analyses = useAppStore((s) => s.analyses);
+  const profile = useAppStore((s) => s.profile);
+  const conditions = useAppStore((s) => s.conditions);
+  const markVisited = useAppStore((s) => s.markVisited);
+  const applyPersona = useAppStore((s) => s.applyPersona);
+  const demoApplied = useRef(false);
+  const syncNotifications = useAppStore((s) => s.syncNotifications);
+  const notifications = useAppStore((s) => s.notifications);
+
+  const [actions, setActions] = useState<BriefingAction[] | null>(null);
+  const [mode, setMode] = useState<"llm" | "rules">("rules");
+  const [greeting, setGreeting] = useState("오늘의 집중 브리핑이에요.");
+
+  useEffect(() => {
+    markVisited();
+  }, [markVisited]);
+
+  // /app?demo=persona-a 처럼 들어오면 해당 샘플 조건을 적용한다.
+  useEffect(() => {
+    if (demoApplied.current) return;
+    demoApplied.current = true;
+    const demo = new URLSearchParams(window.location.search).get("demo");
+    const found = personaById(demo);
+    if (found) applyPersona(found);
+  }, [applyPersona]);
+
+  useEffect(() => {
+    if (!derived) return;
+    const notices = buildNotifications({
+      today: derived.today,
+      newListings: derived.newListings,
+      matches: derived.matches,
+      board,
+      vault,
+      docs: derived.data.docs,
+      readIds: notifications.filter((n) => n.read).map((n) => n.id),
+    });
+    syncNotifications(notices);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [derived, board, vault]);
+
+  const candidates = useMemo(() => {
+    if (!derived) return [];
+    const today = todayISO();
+    const newProgramIds = derived.data.programs
+      .filter((p) => p.period?.announcedAt && p.period.announcedAt >= addDays(today, -3))
+      .map((p) => p.id);
+    return buildActionCandidates({
+      today,
+      matches: derived.matches,
+      listings: derived.filtered,
+      board,
+      checklists,
+      vault,
+      profile,
+      savedListingIds: savedListings,
+      analyzedListingIds: analyses.map((a) => a.listingId).filter((id): id is string => Boolean(id)),
+      docDefs: derived.data.docs,
+      radiusKm: conditions.radiusKm,
+      newProgramIds,
+    });
+  }, [derived, board, checklists, vault, profile, savedListings, analyses, conditions.radiusKm]);
+
+  useEffect(() => {
+    if (!derived) return;
+    let alive = true;
+    const personaLabel = PERSONAS.find((p) => p.id === personaId)?.label ?? "내 조건";
+    const fallback = pickFallbackActions(candidates);
+    setActions(fallback);
+    setMode("rules");
+    setGreeting(greetingFor(derived.today));
+
+    fetch("/api/briefing", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        today: derived.today,
+        personaLabel,
+        conditionsSummary: conditionsSummary(conditions, derived.data.stations),
+        candidates,
+        counts: {
+          newListings: derived.newListings.length,
+          newPrograms: candidates.filter((c) => c.type === "new_program").length,
+          hopeBoard: Object.values(board).filter((b) => b.status === "hope").length,
+          savedListings: savedListings.length,
+        },
+      }),
+    })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: { actions?: BriefingAction[]; mode?: "llm" | "rules"; greeting?: string } | null) => {
+        if (!alive || !data?.actions) return;
+        setActions(data.actions);
+        setMode(data.mode ?? "rules");
+        if (data.greeting) setGreeting(data.greeting);
+      })
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+    // 후보가 바뀔 때만 다시 부른다.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [derived]);
+
+  if (loading || !derived) {
+    return <div className="p-6 text-sm text-slate-500">브리핑을 준비하는 중입니다.</div>;
+  }
+
+  const persona = PERSONAS.find((p) => p.id === personaId);
+  const eligible = derived.matches.filter((m) => m.verdict === "eligible").length;
+  const hope = Object.values(board).filter((b) => b.status === "hope").length;
+  const market = derived.marketStats.find((s) => s.buildingType === "officetel") ?? derived.marketStats[0];
+
+  return (
+    <div className="px-4 py-4 lg:px-0">
+      <div className="rounded-2xl bg-navy-900 p-4 text-white">
+        <p className="text-[11px] font-semibold text-navy-200">
+          {persona ? `${persona.label}으로 체험 중` : "내 조건으로 체험 중"}
+        </p>
+        <h1 className="mt-1 text-xl font-extrabold">{greeting}</h1>
+        <p className="mt-1 text-[12px] leading-relaxed text-navy-100">
+          {conditionsSummary(conditions, derived.data.stations)}
+        </p>
+        <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] text-navy-100">
+          <span className="rounded-full bg-white/10 px-2 py-1">매물 {derived.filtered.length}건</span>
+          <span className="rounded-full bg-white/10 px-2 py-1">자격 충족 {eligible}건</span>
+          <span className="rounded-full bg-white/10 px-2 py-1">희망 공고 {hope}건</span>
+          <span className="rounded-full bg-white/10 px-2 py-1">찜 {savedListings.length}건</span>
+        </div>
+        <div className="mt-3 flex gap-2">
+          <Link href="/app/explore" className="btn btn-sm border-white/20 bg-white/10 text-white hover:bg-white/20">
+            탐색 열기
+          </Link>
+          <Link href="/app/me" className="btn btn-sm border-white/20 bg-transparent text-white hover:bg-white/10">
+            조건 수정
+          </Link>
+        </div>
+      </div>
+
+      <section className="mt-4">
+        <div className="flex items-center gap-2">
+          <h2 className="section-title">이번 주 할 일 3가지</h2>
+          <ModeBadge mode={mode} />
+        </div>
+        <p className="mt-1 text-[11px] text-slate-500">
+          규칙으로 후보를 만들고, AI는 후보 안에서 고르고 문장만 다듬습니다.
+        </p>
+
+        <div className="mt-2 space-y-2">
+          {(actions ?? []).map((action, index) => (
+            <article key={action.candidateId} className="card p-3.5">
+              <div className="flex items-start gap-3">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy-700 text-[13px] font-bold text-white">
+                  {index + 1}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-[14px] font-bold leading-snug text-navy-900">{action.title}</p>
+                  <p className="mt-1 text-[12px] leading-relaxed text-slate-600">{action.reason}</p>
+                  <Link href={action.deepLink} className="btn btn-secondary btn-sm mt-2">
+                    {action.cta}
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ))}
+          {actions !== null && actions.length === 0 ? (
+            <div className="card card-pad text-[13px] text-slate-600">
+              지금 바로 해야 할 일은 없습니다. 조건을 넓히거나 지원사업을 살펴보세요.
+            </div>
+          ) : null}
+        </div>
+      </section>
+
+      <section className="mt-4 grid gap-2 sm:grid-cols-2">
+        <div className="card card-pad">
+          <div className="flex items-center justify-between">
+            <h2 className="section-title">새 소식</h2>
+            <span className="badge badge-info">데모 시계 기준</span>
+          </div>
+          <ul className="mt-2 space-y-2 text-[13px]">
+            <li className="flex items-center justify-between">
+              <span className="text-slate-600">새로 맞는 매물</span>
+              <Link href="/app/explore" className="font-bold text-navy-800 underline">
+                {derived.newListings.length}건
+              </Link>
+            </li>
+            <li className="flex items-center justify-between">
+              <span className="text-slate-600">새 공고</span>
+              <Link href="/app/programs" className="font-bold text-navy-800 underline">
+                {candidates.filter((c) => c.type === "new_program").length}건
+              </Link>
+            </li>
+            <li className="flex items-center justify-between">
+              <span className="text-slate-600">마감 임박 희망 공고</span>
+              <Link href="/app/programs" className="font-bold text-navy-800 underline">
+                {candidates.filter((c) => c.type === "deadline" || c.type === "deadline_docs").length}건
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div className="card card-pad">
+          <h2 className="section-title">반경 참고 시세</h2>
+          {market ? (
+            <>
+              <p className="mt-2 text-[13px] text-slate-600">
+                {BUILDING_LABELS[market.buildingType]} {market.dealType === "jeonse" ? "전세" : market.dealType === "monthly" ? "월세" : "매매"}{" "}
+                중위값 <strong className="text-navy-800">{fmtMoneyShort(market.medianDeposit)}</strong>
+              </p>
+              <p className="mt-1 text-[11px] text-slate-500">
+                표본 {market.sampleCount}건, 기준일 {market.asOf}. 개별 매물 감정가가 아닙니다.
+              </p>
+            </>
+          ) : (
+            <p className="mt-2 text-[12px] text-slate-500">기준역을 선택하면 시세를 보여드립니다.</p>
+          )}
+          <p className="mt-2 text-[11px] text-slate-500">
+            내 예산 {fmtMoney(conditions.dealType === "sale" ? conditions.salePriceMax : conditions.depositMax)}
+          </p>
+        </div>
+      </section>
+
+      <section className="mt-4 card card-pad">
+        <div className="flex items-center justify-between">
+          <h2 className="section-title">내 공고 보드</h2>
+          <Link href="/app/programs" className="text-[12px] font-semibold text-navy-700 underline">
+            전체 보기
+          </Link>
+        </div>
+        {Object.keys(board).length === 0 ? (
+          <p className="mt-2 text-[12px] text-slate-500">
+            아직 표시한 공고가 없습니다. 지원 탭에서 관심과 희망을 표시하면 마감 관리가 시작됩니다.
+          </p>
+        ) : (
+          <ul className="mt-2 space-y-1.5">
+            {Object.values(board)
+              .filter((entry) => entry.status === "hope" || entry.status === "applied")
+              .slice(0, 4)
+              .map((entry) => {
+                const match = derived.matches.find((m) => m.program.id === entry.programId);
+                if (!match) return null;
+                return (
+                  <li key={entry.programId} className="flex items-center gap-2 rounded-lg border border-line px-2.5 py-2">
+                    <span className="badge badge-neutral">{entry.status === "hope" ? "희망" : "신청완료"}</span>
+                    <Link href={`/app/programs/${match.program.id}`} className="min-w-0 flex-1 truncate text-[12px] font-semibold text-navy-900">
+                      {match.program.title}
+                    </Link>
+                    <DDayBadge dDay={match.dDay} />
+                  </li>
+                );
+              })}
+          </ul>
+        )}
+      </section>
+
+      <div className="mt-4">
+        <Disclaimer text={DISCLAIMER_TEXT} compact />
+      </div>
+    </div>
+  );
+}

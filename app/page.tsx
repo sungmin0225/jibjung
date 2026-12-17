@@ -1,0 +1,100 @@
+import Link from "next/link";
+import { PersonaChoices } from "@/components/landing/PersonaChoices";
+import { DISCLAIMER_TEXT } from "@/lib/constants";
+
+export default function LandingPage() {
+  return (
+    <div className="min-h-dvh bg-white">
+      <header className="border-b border-line">
+        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-5">
+          <div className="flex items-baseline gap-2">
+            <span className="text-lg font-extrabold text-navy-800">집중</span>
+            <span className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">JibJung</span>
+          </div>
+          <nav className="flex items-center gap-3 text-[13px] text-slate-600">
+            <Link href="/about" className="hover:text-navy-700">
+              서비스 소개
+            </Link>
+            <Link href="/app" className="btn btn-secondary btn-sm">
+              체험 화면
+            </Link>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section className="bg-navy-900 text-white">
+          <div className="mx-auto max-w-5xl px-5 py-14 sm:py-20">
+            <p className="text-[12px] font-semibold tracking-widest text-navy-200">내 집 찾기에 집중</p>
+            <h1 className="mt-3 text-[28px] font-extrabold leading-[1.35] sm:text-[38px]">
+              매물 앱은 매물을 보여주고,
+              <br />
+              집중은 <span className="text-[#8fd6bc]">나에게 맞는지</span>를 보여줍니다.
+            </h1>
+            <p className="mt-4 max-w-2xl text-[14px] leading-relaxed text-navy-100 sm:text-[15px]">
+              기존 매물 중심 앱과 달리, 내 조건을 한 번 입력하면 나를 중심으로 집과 지원사업이 모입니다.
+              반경 탐색, 자격 판정, 매물 분석, 이번 주 할 일까지 한 화면에서 이어집니다.
+            </p>
+
+            <div className="mt-7 flex flex-col gap-2 sm:flex-row">
+              <a href="#start" className="btn btn-secondary">
+                30초 체험 시작
+              </a>
+              <Link href="/onboarding" className="btn btn-primary border-white/20 bg-white/10 hover:bg-white/20">
+                내 조건으로 시작 (1분)
+              </Link>
+            </div>
+
+            <div id="start" className="mt-8 scroll-mt-6 rounded-2xl border border-white/15 bg-white/5 p-4">
+              <p className="mb-3 text-[12px] font-semibold text-navy-100">
+                샘플 페르소나로 바로 시작하려면 하나를 고르세요. 가입이 필요 없습니다.
+              </p>
+              <div className="grid gap-2 sm:grid-cols-3">
+                <PersonaChoices />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-5xl px-5 py-10">
+          <div className="grid gap-3 sm:grid-cols-3">
+            {[
+              { title: "가입 없음", body: "조건은 내 브라우저에만 저장됩니다. 서버에 저장하지 않습니다." },
+              { title: "판정은 규칙, 설명은 AI", body: "자격과 대출 한도는 규칙 엔진이 계산하고 AI는 근거와 함께 설명합니다." },
+              { title: "다음 행동 3가지", body: "정보를 나열하지 않고 이번 주에 할 일로 끝냅니다." },
+            ].map((item) => (
+              <div key={item.title} className="card card-pad">
+                <p className="text-sm font-bold text-navy-800">{item.title}</p>
+                <p className="mt-1 text-[13px] leading-relaxed text-slate-600">{item.body}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 card card-pad">
+            <h2 className="section-title">이렇게 움직입니다</h2>
+            <ol className="mt-3 space-y-3 text-[13px] leading-relaxed text-slate-600">
+              <li>
+                <span className="mr-2 font-bold text-navy-700">1</span>기준역과 반경, 예산, 나이와 소득 구간을 입력합니다.
+              </li>
+              <li>
+                <span className="mr-2 font-bold text-navy-700">2</span>조건에 맞는 샘플 매물을 지도에서 반경별로 확인하고 시세와 비교합니다.
+              </li>
+              <li>
+                <span className="mr-2 font-bold text-navy-700">3</span>청년 버팀목, 신혼부부 전세자금, 공공임대 같은 지원사업의 자격을 조건별로 판정합니다.
+              </li>
+              <li>
+                <span className="mr-2 font-bold text-navy-700">4</span>어느 앱에서 본 매물이든 링크나 설명을 붙여넣으면 위험 신호와 중개사 질문을 정리합니다.
+              </li>
+            </ol>
+          </div>
+
+          <p className="mt-6 text-[11px] leading-relaxed text-slate-500">
+            데이터 출처: 주택도시기금(국토교통부) 상품안내, 국토교통부 실거래가 공개시스템, 한국부동산원 청약홈,
+            한국토지주택공사, OpenStreetMap contributors. 모든 매물은 데모용 가상 데이터입니다.
+          </p>
+          <p className="mt-2 text-[11px] leading-relaxed text-slate-400">{DISCLAIMER_TEXT}</p>
+        </section>
+      </main>
+    </div>
+  );
+}
