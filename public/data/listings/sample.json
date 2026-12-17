@@ -80,7 +80,7 @@
         "tradeStatId": "stat-st-sindorim-apt",
         "method": "median_band"
       },
-      "publishedOffsetDays": 1,
+      "publishedOffsetDays": 12,
       "scenarioTags": [
         "high_jeonse_ratio"
       ],
@@ -124,7 +124,7 @@
         "tradeStatId": "stat-st-sindorim-house",
         "method": "median_band"
       },
-      "publishedOffsetDays": 1,
+      "publishedOffsetDays": 9,
       "scenarioTags": [
         "good_fit"
       ],
@@ -257,7 +257,7 @@
         "tradeStatId": "stat-st-sindorim-officetel",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 3,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "good_fit"
       ],
@@ -477,7 +477,7 @@
         "tradeStatId": "stat-st-sindorim-apt",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 3,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "good_fit"
       ],
@@ -698,7 +698,7 @@
         "tradeStatId": "stat-st-sindorim-villa",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 6,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "good_fit"
       ],
@@ -916,7 +916,7 @@
         "tradeStatId": "stat-st-sindorim-villa",
         "method": "median_band"
       },
-      "publishedOffsetDays": 3,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "good_fit"
       ],
@@ -1134,7 +1134,7 @@
         "tradeStatId": "stat-st-sindorim-villa",
         "method": "median_band"
       },
-      "publishedOffsetDays": 3,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "high_jeonse_ratio"
       ],
@@ -1351,7 +1351,7 @@
         "tradeStatId": "stat-st-sindorim-officetel",
         "method": "median_band"
       },
-      "publishedOffsetDays": 8,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "low_price_vs_market"
       ],
@@ -1570,7 +1570,7 @@
         "tradeStatId": "stat-st-sindorim-apt",
         "method": "median_band"
       },
-      "publishedOffsetDays": 3,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "good_fit"
       ],
@@ -1786,7 +1786,7 @@
         "tradeStatId": "stat-st-sindorim-officetel",
         "method": "median_band"
       },
-      "publishedOffsetDays": 4,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "good_fit"
       ],
@@ -2003,7 +2003,7 @@
         "tradeStatId": "stat-st-sindorim-villa",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 5,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "good_fit"
       ],
@@ -2264,7 +2264,7 @@
         "tradeStatId": "stat-st-yeongdeungpo-guoffice-officetel",
         "method": "median_band"
       },
-      "publishedOffsetDays": 0,
+      "publishedOffsetDays": 3,
       "scenarioTags": [
         "good_fit"
       ],
@@ -2308,7 +2308,7 @@
         "tradeStatId": "stat-st-yeongdeungpo-guoffice-villa",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 0,
+      "publishedOffsetDays": 3,
       "scenarioTags": [
         "high_fee"
       ],
@@ -2437,7 +2437,7 @@
         "tradeStatId": "stat-st-yeongdeungpo-guoffice-villa",
         "method": "median_band"
       },
-      "publishedOffsetDays": 3,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "good_fit"
       ],
@@ -2654,7 +2654,7 @@
         "tradeStatId": "stat-st-yeongdeungpo-guoffice-villa",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 13,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "high_fee"
       ],
@@ -2871,7 +2871,7 @@
         "tradeStatId": "stat-st-yeongdeungpo-guoffice-villa",
         "method": "median_band"
       },
-      "publishedOffsetDays": 10,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "high_jeonse_ratio"
       ],
@@ -3087,7 +3087,7 @@
         "tradeStatId": "stat-st-yeongdeungpo-guoffice-apt",
         "method": "median_band"
       },
-      "publishedOffsetDays": 7,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "good_fit"
       ],
@@ -3305,7 +3305,7 @@
         "tradeStatId": "stat-st-yeongdeungpo-guoffice-officetel",
         "method": "median_band"
       },
-      "publishedOffsetDays": 10,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "good_fit"
       ],
@@ -3523,7 +3523,7 @@
         "tradeStatId": "stat-st-yeongdeungpo-guoffice-villa",
         "method": "median_band"
       },
-      "publishedOffsetDays": 6,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "good_fit"
       ],
@@ -3741,7 +3741,7 @@
         "tradeStatId": "stat-st-yeongdeungpo-guoffice-officetel",
         "method": "median_band"
       },
-      "publishedOffsetDays": 8,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "good_fit"
       ],
@@ -3959,7 +3959,7 @@
         "tradeStatId": "stat-st-yeongdeungpo-guoffice-villa",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 4,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "good_fit"
       ],
@@ -4177,7 +4177,7 @@
         "tradeStatId": "stat-st-yeongdeungpo-guoffice-officetel",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 9,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "good_fit"
       ],
@@ -4439,7 +4439,7 @@
         "tradeStatId": "stat-st-dangsan-apt",
         "method": "median_band"
       },
-      "publishedOffsetDays": 1,
+      "publishedOffsetDays": 9,
       "scenarioTags": [
         "good_fit"
       ],
@@ -4483,7 +4483,7 @@
         "tradeStatId": "stat-st-dangsan-villa",
         "method": "median_band"
       },
-      "publishedOffsetDays": 0,
+      "publishedOffsetDays": 7,
       "scenarioTags": [
         "low_price_vs_market"
       ],
@@ -4615,7 +4615,7 @@
         "tradeStatId": "stat-st-dangsan-villa",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 13,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "good_fit"
       ],
@@ -4833,7 +4833,7 @@
         "tradeStatId": "stat-st-dangsan-officetel",
         "method": "median_band"
       },
-      "publishedOffsetDays": 11,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "good_fit"
       ],
@@ -5050,7 +5050,7 @@
         "tradeStatId": "stat-st-dangsan-villa",
         "method": "median_band"
       },
-      "publishedOffsetDays": 8,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "high_jeonse_ratio"
       ],
@@ -5270,7 +5270,7 @@
         "tradeStatId": "stat-st-dangsan-villa",
         "method": "median_band"
       },
-      "publishedOffsetDays": 13,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "violation_building"
       ],
@@ -5487,7 +5487,7 @@
         "tradeStatId": "stat-st-dangsan-villa",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 5,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "good_fit"
       ],
@@ -5705,7 +5705,7 @@
         "tradeStatId": "stat-st-dangsan-apt",
         "method": "median_band"
       },
-      "publishedOffsetDays": 10,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "good_fit"
       ],
@@ -5923,7 +5923,7 @@
         "tradeStatId": "stat-st-dangsan-officetel",
         "method": "median_band"
       },
-      "publishedOffsetDays": 9,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "high_jeonse_ratio"
       ],
@@ -6141,7 +6141,7 @@
         "tradeStatId": "stat-st-dangsan-officetel",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 7,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "good_fit"
       ],
@@ -6360,7 +6360,7 @@
         "tradeStatId": "stat-st-dangsan-villa",
         "method": "median_band"
       },
-      "publishedOffsetDays": 4,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "good_fit"
       ],
@@ -6622,7 +6622,7 @@
         "tradeStatId": "stat-st-sadang-villa",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 1,
+      "publishedOffsetDays": 12,
       "scenarioTags": [
         "good_fit"
       ],
@@ -6666,7 +6666,7 @@
         "tradeStatId": "stat-st-sadang-officetel",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 0,
+      "publishedOffsetDays": 7,
       "scenarioTags": [
         "good_fit"
       ],
@@ -6795,7 +6795,7 @@
         "tradeStatId": "stat-st-sadang-officetel",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 9,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "good_fit"
       ],
@@ -7013,7 +7013,7 @@
         "tradeStatId": "stat-st-sadang-villa",
         "method": "median_band"
       },
-      "publishedOffsetDays": 13,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "good_fit"
       ],
@@ -7231,7 +7231,7 @@
         "tradeStatId": "stat-st-sadang-officetel",
         "method": "median_band"
       },
-      "publishedOffsetDays": 7,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "good_fit"
       ],
@@ -7448,7 +7448,7 @@
         "tradeStatId": "stat-st-sadang-officetel",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 3,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "good_fit"
       ],
@@ -7668,7 +7668,7 @@
         "tradeStatId": "stat-st-sadang-officetel",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 5,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "good_fit"
       ],
@@ -7886,7 +7886,7 @@
         "tradeStatId": "stat-st-sadang-apt",
         "method": "median_band"
       },
-      "publishedOffsetDays": 4,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "good_fit"
       ],
@@ -8103,7 +8103,7 @@
         "tradeStatId": "stat-st-sadang-officetel",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 13,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "good_fit"
       ],
@@ -8321,7 +8321,7 @@
         "tradeStatId": "stat-st-sadang-officetel",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 5,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "high_jeonse_ratio"
       ],
@@ -8538,7 +8538,7 @@
         "tradeStatId": "stat-st-sadang-villa",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 5,
+      "publishedOffsetDays": 0,
       "scenarioTags": [
         "good_fit"
       ],
@@ -8801,7 +8801,7 @@
         "tradeStatId": "stat-st-hongdae-villa",
         "method": "median_band"
       },
-      "publishedOffsetDays": 0,
+      "publishedOffsetDays": 5,
       "scenarioTags": [
         "low_price_vs_market"
       ],
@@ -8845,7 +8845,7 @@
         "tradeStatId": "stat-st-hongdae-apt",
         "method": "median_band"
       },
-      "publishedOffsetDays": 0,
+      "publishedOffsetDays": 4,
       "scenarioTags": [
         "good_fit"
       ],
@@ -8976,7 +8976,7 @@
         "tradeStatId": "stat-st-hongdae-officetel",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 11,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "violation_building"
       ],
@@ -9194,7 +9194,7 @@
         "tradeStatId": "stat-st-hongdae-villa",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 9,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "high_jeonse_ratio"
       ],
@@ -9414,7 +9414,7 @@
         "tradeStatId": "stat-st-hongdae-officetel",
         "method": "median_band"
       },
-      "publishedOffsetDays": 10,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "violation_building"
       ],
@@ -9631,7 +9631,7 @@
         "tradeStatId": "stat-st-hongdae-officetel",
         "method": "range_sample"
       },
-      "publishedOffsetDays": 11,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "good_fit"
       ],
@@ -9849,7 +9849,7 @@
         "tradeStatId": "stat-st-hongdae-villa",
         "method": "median_band"
       },
-      "publishedOffsetDays": 12,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "good_fit"
       ],
@@ -10068,7 +10068,7 @@
         "tradeStatId": "stat-st-hongdae-house",
         "method": "median_band"
       },
-      "publishedOffsetDays": 11,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "good_fit"
       ],
@@ -10288,7 +10288,7 @@
         "tradeStatId": "stat-st-hongdae-officetel",
         "method": "median_band"
       },
-      "publishedOffsetDays": 11,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "good_fit"
       ],
@@ -10506,7 +10506,7 @@
         "tradeStatId": "stat-st-hongdae-villa",
         "method": "median_band"
       },
-      "publishedOffsetDays": 12,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "high_jeonse_ratio"
       ],
@@ -10726,7 +10726,7 @@
         "tradeStatId": "stat-st-hongdae-villa",
         "method": "median_band"
       },
-      "publishedOffsetDays": 11,
+      "publishedOffsetDays": 1,
       "scenarioTags": [
         "good_fit"
       ],

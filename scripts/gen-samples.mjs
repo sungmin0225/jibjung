@@ -206,7 +206,8 @@ for (const station of STATIONS) {
       marketSalePriceRef = roundTo((type === "jeonse" ? deposit : jeonseDeposit) * ratio, 500);
     }
 
-    const publishedOffsetDays = i < 3 ? Math.floor(between(0, 2)) : Math.floor(between(3, 14));
+    // 역마다 다섯 건 중 한 건은 최근에 올라온 매물로 두어 신규 알림이 생기게 한다.
+    const publishedOffsetDays = i % 5 === 0 ? Math.floor(between(0, 2)) : Math.floor(between(3, 14));
 
     const descKey = scenarioTags[0] === "good_fit" ? "good" : scenarioTags[0];
     const descParts = [pick(DESCRIPTIONS[descKey] ?? DESCRIPTIONS.good)];

@@ -75,7 +75,7 @@ export function useDerived(): { derived: Derived | null; loading: boolean; error
       allScored: scored,
       matches,
       estimates,
-      newListings: scored.filter((l) => l.isNew && l.fit.score >= 60),
+      newListings: scored.filter((l) => l.isNew),
       marketStats,
     };
   }, [data, conditions, profile]);
