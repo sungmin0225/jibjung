@@ -44,7 +44,7 @@ export default function ProgramsPage() {
         <span className="chip">{view.summary}</span>
       </div>
 
-      <div className="flex gap-1 rounded-xl bg-[#eef1f6] p-1">
+      <div className="flex gap-1 rounded-xl bg-panel-strong p-1">
         <button
           type="button"
           aria-pressed={tab === "recommend"}

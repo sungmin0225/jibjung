@@ -2,7 +2,7 @@
 
 @theme {
   --color-ink: #0f172a;
-  /* 딥 네이비: 구조와 글자 */
+  /* 딥 네이비: 구조와 글자 (로고 배경 #0F172A) */
   --color-navy-50: #f1f5f9;
   --color-navy-100: #e2e8f0;
   --color-navy-200: #cbd5e1;
@@ -11,7 +11,7 @@
   --color-navy-700: #27364f;
   --color-navy-800: #1e293b;
   --color-navy-900: #0f172a;
-  /* 앰버 골드: 선택, 기준점, 행동 */
+  /* 앰버 골드: 메인 포인트 · 가운데 집 모양 핀 */
   --color-amber-50: #fffbeb;
   --color-amber-100: #fef3c7;
   --color-amber-200: #fde68a;
@@ -21,16 +21,41 @@
   --color-amber-600: #d97706;
   --color-amber-700: #b45309;
   --color-amber-800: #92400e;
-  --color-surface: #f7f7f5;
-  --color-line: #e5e7ec;
-  --color-ok: #0f7a5a;
-  --color-ok-soft: #e5f4ee;
-  --color-warn: #a96a10;
+  /* 민트: 로고 중간 핀 (#2DD4BF) 서브 포인트 */
+  --color-mint-50: #eefcf8;
+  --color-mint-100: #d3f7ec;
+  --color-mint-200: #a6efdc;
+  --color-mint-300: #6fe3c8;
+  --color-mint-400: #2dd4bf;
+  --color-mint-500: #14b8a6;
+  --color-mint-600: #0d9488;
+  --color-mint-700: #0f766e;
+  --color-mint-800: #115e59;
+  /* 스카이 블루: 로고 맨 뒤 핀 (#38BDF8) 서브 포인트 */
+  --color-azure-50: #f0f8ff;
+  --color-azure-100: #d9eefe;
+  --color-azure-200: #b5e0fd;
+  --color-azure-300: #7bcdfb;
+  --color-azure-400: #38bdf8;
+  --color-azure-500: #0ea5e9;
+  --color-azure-600: #0284c7;
+  --color-azure-700: #0369a1;
+  --color-azure-800: #075985;
+  --color-surface: #f3f5fa;
+  --color-panel: #f4f7fc;
+  --color-panel-strong: #e8eef7;
+  --color-line: #e2e8f2;
+  --color-ok: #0f766e;
+  --color-ok-soft: #e2f7f0;
+  --color-warn: #a16207;
   --color-warn-soft: #fdf3e3;
   --color-danger: #b42318;
   --color-danger-soft: #fdecea;
-  --color-info: #245a9a;
-  --color-info-soft: #e8f0fa;
+  --color-info: #0369a1;
+  --color-info-soft: #e3f3fd;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 30px -20px rgba(15, 23, 42, 0.28);
+  --shadow-card-hover: 0 2px 4px rgba(15, 23, 42, 0.05), 0 18px 38px -20px rgba(15, 23, 42, 0.32);
+  --shadow-pop: 0 18px 44px -14px rgba(15, 23, 42, 0.28);
   --font-sans: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
 }
 
@@ -45,6 +70,7 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   word-break: keep-all;
+  letter-spacing: -0.005em;
 }
 
 * {
@@ -63,79 +89,120 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-amber-600);
+  outline: 2px solid var(--color-amber-500);
   outline-offset: 2px;
 }
 
 @layer components {
+  /* 카드: 둥글고 부드러운 입체감 (로고의 3D 클레이 결) */
   .card {
     background: #fff;
     border: 1px solid var(--color-line);
-    border-radius: 16px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
   }
   .card-pad {
-    padding: 16px;
+    padding: 18px;
+  }
+  .card-interactive {
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .card-interactive:hover {
+    transform: translateY(-1px);
+    border-color: var(--color-amber-200);
+    box-shadow: var(--shadow-card-hover);
   }
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
-    border-radius: 10px;
-    font-weight: 600;
+    border-radius: 12px;
+    font-weight: 700;
     font-size: 14px;
-    padding: 10px 14px;
+    padding: 10px 15px;
     border: 1px solid transparent;
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      color 0.15s ease,
+      box-shadow 0.15s ease,
+      transform 0.12s ease;
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
   }
   .btn-primary {
-    background: var(--color-navy-800);
+    background-color: var(--color-navy-800);
+    background-image: linear-gradient(180deg, #2c3c58 0%, #0f172a 100%);
+    border-color: var(--color-navy-900);
     color: #fff;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 6px 16px -8px rgba(15, 23, 42, 0.55);
   }
   .btn-primary:hover {
-    background: var(--color-navy-900);
+    background-color: var(--color-navy-900);
+    background-image: linear-gradient(180deg, #27364f 0%, #0b1220 100%);
   }
   /* 앰버 골드 버튼: 글자는 반드시 딥 네이비로 대비를 지킨다 */
   .btn-accent {
-    background: var(--color-amber-500);
-    border-color: var(--color-amber-500);
+    background-color: var(--color-amber-500);
+    background-image: linear-gradient(180deg, var(--color-amber-400) 0%, var(--color-amber-500) 100%);
+    border-color: var(--color-amber-600);
     color: var(--color-navy-900);
-    box-shadow: 0 1px 2px rgba(180, 83, 9, 0.25);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      0 6px 16px -6px rgba(245, 158, 11, 0.55);
   }
   .btn-accent:hover {
-    background: var(--color-amber-400);
-    border-color: var(--color-amber-400);
+    background-color: var(--color-amber-400);
+    background-image: linear-gradient(180deg, #fcd34d 0%, var(--color-amber-400) 100%);
+    border-color: var(--color-amber-500);
   }
   /* 선택된 칩: 앰버 골드 바탕 + 딥 네이비 글씨 */
   .btn-selected {
-    background: var(--color-amber-500);
+    background-color: var(--color-amber-500);
+    background-image: linear-gradient(180deg, var(--color-amber-300) 0%, var(--color-amber-500) 100%);
     border-color: var(--color-amber-600);
     color: var(--color-navy-900);
     font-weight: 700;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
   }
   .btn-selected:hover {
-    background: var(--color-amber-400);
+    background-color: var(--color-amber-400);
     border-color: var(--color-amber-600);
   }
   .btn-secondary {
     background: #fff;
     border-color: var(--color-line);
     color: var(--color-navy-800);
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
   }
   .btn-secondary:hover {
     background: var(--color-amber-50);
     border-color: var(--color-amber-200);
+    color: var(--color-navy-900);
   }
   .btn-ghost {
     background: transparent;
     color: var(--color-navy-700);
     padding: 6px 8px;
   }
+  .btn-ghost:hover {
+    background: var(--color-panel);
+    color: var(--color-navy-900);
+  }
   .btn-sm {
     font-size: 12px;
-    padding: 6px 10px;
-    border-radius: 8px;
+    padding: 6px 11px;
+    border-radius: 10px;
   }
   .badge {
     display: inline-flex;
@@ -143,15 +210,15 @@ button {
     gap: 4px;
     border-radius: 999px;
     font-size: 11px;
-    font-weight: 600;
-    padding: 3px 8px;
+    font-weight: 700;
+    padding: 3px 9px;
     border: 1px solid transparent;
     white-space: nowrap;
   }
   .badge-ok {
     background: var(--color-ok-soft);
     color: var(--color-ok);
-    border-color: #bfe3d6;
+    border-color: #b4e8d9;
   }
   .badge-warn {
     background: var(--color-warn-soft);
@@ -166,28 +233,34 @@ button {
   .badge-info {
     background: var(--color-info-soft);
     color: var(--color-info);
-    border-color: #c8dbf2;
+    border-color: #b7e0f8;
   }
   .badge-neutral {
-    background: #f1f3f7;
-    color: #4a5568;
-    border-color: #e2e7ef;
+    background: #eef2f8;
+    color: #475569;
+    border-color: #dce4ef;
   }
   .badge-brand {
     background: var(--color-amber-50);
     color: var(--color-amber-800);
     border-color: var(--color-amber-200);
   }
+  .badge-new {
+    background: var(--color-mint-400);
+    color: #04352f;
+    border-color: var(--color-mint-500);
+  }
   .chip {
     display: inline-flex;
     align-items: center;
     gap: 4px;
-    border-radius: 8px;
-    background: #f4f6fa;
-    border: 1px solid var(--color-line);
-    padding: 3px 7px;
+    border-radius: 999px;
+    background: var(--color-panel);
+    border: 1px solid #e2e9f3;
+    padding: 3px 9px;
     font-size: 11px;
-    color: #3d4a60;
+    font-weight: 600;
+    color: #46556c;
   }
   /* 중심 위치 칩: 탐색 화면에서 기준역을 바로 바꾸는 버튼 */
   .chip-button {
@@ -202,7 +275,8 @@ button {
     font-weight: 700;
     color: var(--color-navy-900);
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
   }
   .chip-button:hover {
     background: var(--color-amber-100);
@@ -211,35 +285,43 @@ button {
   .field-label {
     display: block;
     font-size: 12px;
-    font-weight: 600;
-    color: #4a5568;
+    font-weight: 700;
+    color: #54637a;
     margin-bottom: 6px;
   }
   .input {
     width: 100%;
-    border: 1px solid var(--color-line);
-    border-radius: 10px;
+    border: 1px solid #dbe3ee;
+    border-radius: 12px;
     padding: 10px 12px;
     font-size: 14px;
     background: #fff;
     color: var(--color-ink);
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.03);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .input::placeholder {
+    color: #9aa7b8;
   }
   .input:focus {
     border-color: var(--color-amber-400);
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.24);
+    outline: none;
   }
   .section-title {
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 800;
+    letter-spacing: -0.01em;
     color: var(--color-navy-900);
   }
   .section-title::before {
     content: "";
     display: inline-block;
-    width: 3px;
-    height: 12px;
-    margin-right: 7px;
-    border-radius: 2px;
-    background: var(--color-amber-500);
+    width: 4px;
+    height: 13px;
+    margin-right: 8px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, var(--color-amber-400) 0%, var(--color-mint-400) 100%);
     vertical-align: -1px;
   }
   .muted {
@@ -248,6 +330,18 @@ button {
   .divider {
     height: 1px;
     background: var(--color-line);
+  }
+  /* 남색 패널 위에 얹는 반투명 알약 */
+  .glass-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 4px 10px;
+    font-size: 11px;
+    color: #e2e8f0;
   }
 }
 
@@ -261,20 +355,20 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
-  border-radius: 12px;
+  border-radius: 14px;
   border: 1px solid var(--color-amber-300);
   background: rgba(255, 251, 235, 0.96);
   padding: 8px 10px;
   font-size: 12px;
   color: var(--color-amber-800);
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
 }
 
 /* Leaflet은 클라이언트에서만 그린다 */
 .leaflet-container {
   width: 100%;
   height: 100%;
-  background: #eceff3;
+  background: #e9eef5;
   font-family: var(--font-sans);
   z-index: 0;
 }
@@ -288,7 +382,8 @@ button {
   justify-content: center;
   border-radius: 999px;
   border: 2px solid #fff;
-  background: var(--color-amber-400);
+  background-color: var(--color-amber-400);
+  background-image: linear-gradient(180deg, #fde68a 0%, #fbbf24 55%, #f59e0b 100%);
   color: var(--color-navy-900);
   font-size: 10px;
   font-weight: 800;
@@ -303,7 +398,7 @@ button {
   border: 3px solid #fff;
   box-shadow:
     0 0 0 2px var(--color-amber-500),
-    0 2px 8px rgba(15, 23, 42, 0.35);
+    0 4px 10px rgba(15, 23, 42, 0.35);
 }
 
 .map-anchor-inactive {
@@ -312,16 +407,19 @@ button {
 
 .leaflet-tooltip {
   border: 1px solid var(--color-line);
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+  border-radius: 12px;
+  padding: 4px 10px;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
   font-size: 11px;
   font-weight: 700;
   color: var(--color-navy-900);
 }
 
 .brand-glow {
-  background-image: radial-gradient(120% 90% at 78% 0%, rgba(245, 158, 11, 0.2) 0%, rgba(245, 158, 11, 0) 58%),
-    radial-gradient(90% 70% at 0% 100%, rgba(251, 191, 36, 0.14) 0%, rgba(251, 191, 36, 0) 65%);
+  background-image:
+    radial-gradient(110% 85% at 82% 0%, rgba(245, 158, 11, 0.19) 0%, rgba(245, 158, 11, 0) 56%),
+    radial-gradient(85% 75% at 0% 100%, rgba(45, 212, 191, 0.13) 0%, rgba(45, 212, 191, 0) 60%),
+    radial-gradient(65% 65% at 100% 100%, rgba(56, 189, 248, 0.12) 0%, rgba(56, 189, 248, 0) 58%);
 }
 
 .visually-hidden {

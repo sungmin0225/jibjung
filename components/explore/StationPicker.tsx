@@ -109,7 +109,7 @@ export function StationPicker({
                     className={`flex w-full items-center gap-2 rounded-xl border px-2.5 py-2 text-left transition ${
                       active
                         ? "border-amber-400 bg-amber-50"
-                        : "border-transparent hover:border-line hover:bg-[#f7f8fa]"
+                        : "border-transparent hover:border-line hover:bg-panel"
                     }`}
                   >
                     <span

@@ -18,7 +18,7 @@ export function EvidenceToggle({ items, sourceLabel = "근거 보기" }: { items
         {sourceLabel} ({items.length})
       </button>
       {open ? (
-        <ul className="mt-2 space-y-1.5 rounded-xl bg-[#f7f9fc] p-3 text-[12px] leading-relaxed text-slate-600">
+        <ul className="mt-2 space-y-1.5 rounded-xl bg-panel p-3 text-[12px] leading-relaxed text-slate-600">
           {items.map((item, index) => (
             <li key={`${item.ref}-${index}`}>
               <span className="mr-1 rounded bg-white px-1.5 py-0.5 font-mono text-[10px] text-slate-500">{item.ref}</span>

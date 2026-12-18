@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { PersonaChoices } from "@/components/landing/PersonaChoices";
 import { Logo } from "@/components/common/Logo";
@@ -21,36 +22,58 @@ export default function LandingPage() {
       </header>
 
       <main>
-        <section className="brand-glow bg-navy-900 text-white">
-          <div className="mx-auto max-w-5xl px-5 py-14 sm:py-20">
-            <p className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-amber-300">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-400" aria-hidden />
-              내 집 찾기에 집중
-            </p>
-            <h1 className="mt-4 text-[28px] font-extrabold leading-[1.35] sm:text-[38px]">
-              매물 앱은 매물을 보여주고,
-              <br />
-              집중은 <span className="text-amber-300">나에게 맞는지</span>를 보여줍니다.
-            </h1>
-            <p className="mt-4 max-w-2xl text-[14px] leading-relaxed text-navy-100 sm:text-[15px]">
-              기존 매물 중심 앱과 달리, 내 조건을 한 번 입력하면 나를 중심으로 집과 지원사업이 모입니다.
-              반경 탐색, 자격 판정, 매물 분석, 이번 주 할 일까지 한 화면에서 이어집니다.
-            </p>
+        <section className="brand-glow relative overflow-hidden bg-navy-900 text-white">
+          <div className="mx-auto max-w-5xl px-5 pb-14 pt-14 sm:pb-16 sm:pt-16 md:pb-20 md:pt-20">
+            <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_auto]">
+              <div className="min-w-0">
+                <p className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/40 bg-amber-400/10 px-3 py-1 text-[11px] font-semibold tracking-[0.14em] text-amber-200">
+                  <span className="flex items-center gap-1" aria-hidden>
+                    <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-mint-400" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-azure-400" />
+                  </span>
+                  내 집 찾기에 집중
+                </p>
+                <h1 className="mt-4 text-[28px] font-extrabold leading-[1.35] tracking-tight sm:text-[38px]">
+                  매물 앱은 매물을 보여주고,
+                  <br />
+                  집중은 <span className="text-amber-300">나에게 맞는지</span>를 보여줍니다.
+                </h1>
+                <p className="mt-4 max-w-2xl text-[14px] leading-relaxed text-navy-100 sm:text-[15px]">
+                  기존 매물 중심 앱과 달리, 내 조건을 한 번 입력하면 나를 중심으로 집과 지원사업이 모입니다.
+                  반경 탐색, 자격 판정, 매물 분석, 이번 주 할 일까지 한 화면에서 이어집니다.
+                </p>
 
-            <div className="mt-7 flex flex-col gap-2 sm:flex-row">
-              <a href="#start" className="btn btn-accent">
-                30초 체험 시작
-              </a>
-              <Link href="/onboarding" className="btn border-white/25 bg-white/5 text-white hover:bg-white/15">
-                내 조건으로 시작 (1분)
-              </Link>
+                <div className="mt-7 flex flex-col gap-2 sm:flex-row">
+                  <a href="#start" className="btn btn-accent">
+                    30초 체험 시작
+                  </a>
+                  <Link href="/onboarding" className="btn border-white/25 bg-white/5 text-white hover:bg-white/15">
+                    내 조건으로 시작 (1분)
+                  </Link>
+                </div>
+              </div>
+
+              <div className="order-first flex justify-center md:order-none">
+                <div className="relative">
+                  <div className="absolute -inset-8 rounded-full bg-amber-400/20 blur-3xl" aria-hidden />
+                  <div className="absolute -inset-4 rounded-[40%] bg-mint-400/15 blur-2xl" aria-hidden />
+                  <Image
+                    src="/brand/jibjung-logo.png"
+                    alt="집중 로고"
+                    width={512}
+                    height={512}
+                    className="relative w-28 sm:w-36 md:w-60 lg:w-64"
+                  />
+                </div>
+              </div>
             </div>
 
-            <div id="start" className="mt-8 scroll-mt-20 rounded-2xl border border-white/15 bg-white/5 p-4">
+            <div id="start" className="mt-8 scroll-mt-20 rounded-2xl border border-white/15 bg-white/5 p-4 backdrop-blur-sm">
               <p className="mb-3 text-[12px] font-semibold text-amber-100">
                 샘플 페르소나로 바로 시작하려면 하나를 고르세요. 가입이 필요 없습니다.
               </p>
-              <div className="grid gap-2 sm:grid-cols-3">
+              <div className="mt-3">
                 <PersonaChoices />
               </div>
             </div>
@@ -60,12 +83,12 @@ export default function LandingPage() {
         <section className="mx-auto max-w-5xl px-5 py-10">
           <div className="grid gap-3 sm:grid-cols-3">
             {[
-              { title: "가입 없음", body: "조건은 내 브라우저에만 저장됩니다. 서버에 저장하지 않습니다." },
-              { title: "판정은 규칙, 설명은 AI", body: "자격과 대출 한도는 규칙 엔진이 계산하고 AI는 근거와 함께 설명합니다." },
-              { title: "다음 행동 3가지", body: "정보를 나열하지 않고 이번 주에 할 일로 끝냅니다." },
+              { title: "가입 없음", body: "조건은 내 브라우저에만 저장됩니다. 서버에 저장하지 않습니다.", accent: "bg-amber-400" },
+              { title: "판정은 규칙, 설명은 AI", body: "자격과 대출 한도는 규칙 엔진이 계산하고 AI는 근거와 함께 설명합니다.", accent: "bg-mint-400" },
+              { title: "다음 행동 3가지", body: "정보를 나열하지 않고 이번 주에 할 일로 끝냅니다.", accent: "bg-azure-400" },
             ].map((item) => (
-              <div key={item.title} className="card card-pad">
-                <span className="mb-2 block h-1.5 w-8 rounded-full bg-amber-500" aria-hidden />
+              <div key={item.title} className="card card-pad card-interactive">
+                <span className={`mb-2 block h-1.5 w-8 rounded-full ${item.accent}`} aria-hidden />
                 <p className="text-sm font-bold text-navy-900">{item.title}</p>
                 <p className="mt-1 text-[13px] leading-relaxed text-slate-600">{item.body}</p>
               </div>

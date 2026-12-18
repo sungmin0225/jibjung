@@ -11,8 +11,12 @@
 
 ## 브랜드
 
-- **로고**: 집(주거) 실루엣 안에 앰버 빛(과녁)이 맺힌 마크. `components/common/Logo.tsx`가 헤더와 랜딩에서 함께 쓰고, 파비콘은 `app/icon.svg`입니다.
-- **색**: 딥 네이비 `#0F172A` / `#1E293B` 위에 선명한 앰버 골드 `#F59E0B` / `#FBBF24`, 따뜻한 앰버 틴트 `#FFFBEB`. 토큰은 `app/globals.css`의 `@theme`에 있습니다.
+- **로고**: 시안 1번 `모던 맵 멀티` — 딥 네이비 라운드 타일 위에 앰버 골드 집 모양 핀(가운데)을 중심으로 민트·스카이 블루 핀이 뒤로 겹쳐 있는 3D 지도 핀 클러스터. 원본은 `downloads/jibjung-logo-multi-1.png`이고, `scripts/gen-brand-assets.py`가 규격별 파일을 만든다.
+  - 헤더·랜딩: `components/common/Logo.tsx`가 `/brand/jibjung-logo.png`(512×512)를 워드마크 `집중 JibJung`과 함께 쓴다.
+  - 파비콘·앱 아이콘: `app/favicon.ico`, `app/icon.png`(192), `app/apple-icon.png`(180, 둥근 모서리를 네이비로 채움), `app/manifest.ts`, `public/brand/icon-192.png`, `public/brand/icon-maskable-512.png`
+  - 공유 이미지: `app/opengraph-image.png`(1200×630)와 `app/opengraph-image.alt.txt`. `npm run gen:brand`로 다시 만든다.
+- **색**: 딥 네이비 `#0F172A` / `#1E293B` 바탕, 메인 포인트 앰버 골드 `#F59E0B` / `#FBBF24`, 서브 포인트 민트 `#2DD4BF`(로고 중간 핀)와 스카이 블루 `#38BDF8`(로고 뒤 핀). 토큰은 `app/globals.css`의 `@theme`에 있습니다.
+- **질감**: 카드·버튼·배지는 둥근 모서리와 부드러운 그림자, 위에서 빛을 받는 얇은 하이라이트로 3D 클레이 결을 살립니다. 카드 20px, 버튼 12px, 칩·배지는 알약형입니다.
 - **대비 규칙**: 앰버 골드 바탕 위 글씨는 딥 네이비, 흰 바탕 위 강조 글씨는 딥 앰버 `#B45309`(또는 `#92400E`)를 씁니다. 밝은 배경에 노란 글씨를 직접 얹지 않습니다.
 
 ## 실행
@@ -25,6 +29,7 @@ npm start          # 프로덕션 서버
 npm test           # 규칙 엔진, 추출기, 스키마 단위 테스트 (vitest)
 npm run typecheck  # 타입 검사
 npm run gen:samples  # 샘플 매물과 시세 통계 재생성
+npm run gen:brand    # 확정 로고에서 파비콘·앱 아이콘·OG 이미지 재생성 (Pillow 필요)
 ```
 
 ## 환경변수 (모두 선택)
@@ -37,6 +42,7 @@ npm run gen:samples  # 샘플 매물과 시세 통계 재생성
 | `AI_DAILY_LIMIT` | `200` | 하루 LLM 호출 상한, 초과 시 규칙 모드 |
 | `NEXT_PUBLIC_TILE_URL` | `https://tile.openstreetmap.org/{z}/{x}/{y}.png` | 지도 타일 교체 |
 | `NEXT_PUBLIC_TILE_ATTRIBUTION` | `© OpenStreetMap contributors` | 타일 출처 표기 |
+| `NEXT_PUBLIC_SITE_URL` | Vercel 환경이면 자동 도메인, 로컬은 `http://localhost:3000` | OG 이미지·메타데이터의 절대 주소 기준 |
 
 `.env.example`를 참고하세요. 키는 서버 전용이며 클라이언트로 노출되지 않습니다.
 

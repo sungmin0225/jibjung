@@ -25,7 +25,7 @@ export function PersonaChoices({ compact = false }: { compact?: boolean }) {
           className={
             compact
               ? "btn btn-secondary btn-sm"
-              : "card flex flex-col items-start gap-1 px-4 py-3 text-left transition hover:border-navy-400 hover:shadow-sm"
+              : "card card-interactive flex flex-col items-start gap-1 px-4 py-3 text-left"
           }
         >
           <span className={compact ? "" : "text-sm font-bold text-navy-800"}>{persona.label}</span>

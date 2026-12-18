@@ -80,6 +80,11 @@ def run_mobile(browser, results):
     page.goto(f"{BASE}/", wait_until="networkidle")
     check("집중" in page.content(), "랜딩에 서비스명이 없습니다")
     check(page.get_by_text("나에게 맞는지").count() > 0, "랜딩 차별점 문구가 없습니다")
+    logo_images = page.evaluate("Array.from(document.images).map(i => ({src: i.currentSrc || i.src, w: i.naturalWidth, h: i.naturalHeight, ok: i.complete && i.naturalWidth > 0}))")
+    check(len(logo_images) > 0 and all(img["ok"] for img in logo_images), f"로고 이미지가 로드되지 않았습니다: {logo_images}")
+    check(page.locator('link[rel="icon"]').count() > 0, "파비콘 링크가 없습니다")
+    check(page.locator('meta[property="og:image"]').count() > 0, "OG 이미지 메타가 없습니다")
+    results["logo"] = {"images": logo_images, "title": page.title()}
     results["brand"] = {
         "cta_bg": page.get_by_role("link", name="30초 체험 시작").evaluate("el => getComputedStyle(el).backgroundColor"),
         "cta_color": page.get_by_role("link", name="30초 체험 시작").evaluate("el => getComputedStyle(el).color"),

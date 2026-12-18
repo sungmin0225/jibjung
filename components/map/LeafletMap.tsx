@@ -22,8 +22,8 @@ type Props = {
 
 /** 적합도는 핀 테두리 색으로, 핀 자체는 브랜드 앰버 골드로 그린다. */
 const GRADE_RING = {
-  high: "#0F7A5A",
-  mid: "#B45309",
+  high: "#0D9488",
+  mid: "#D97706",
   low: "#94A3B8",
 } as const;
 
@@ -35,7 +35,7 @@ function makeIcon(score: number, label: string) {
   const ring = GRADE_RING[fitGrade(score)];
   return L.divIcon({
     className: "",
-    html: `<div class="map-pin" style="width:28px;height:28px;box-shadow:0 1px 4px rgba(15,23,42,.35),0 0 0 2px ${ring}">${label}</div>`,
+    html: `<div class="map-pin" style="width:28px;height:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 6px rgba(15,23,42,.35),0 0 0 2px ${ring}">${label}</div>`,
     iconSize: [28, 28],
     iconAnchor: [14, 14],
   });
@@ -115,7 +115,7 @@ export default function LeafletMap({
           key={`circle-${station.id}`}
           center={[station.lat, station.lng]}
           radius={radiusKm * 1000}
-          pathOptions={{ color: "#F59E0B", weight: 1.6, fillColor: "#FBBF24", fillOpacity: 0.12, dashArray: "6 5" }}
+          pathOptions={{ color: "#F59E0B", weight: 2, fillColor: "#FBBF24", fillOpacity: 0.12, dashArray: "6 5" }}
         />
       ))}
       {anchorStations.map((station) => (

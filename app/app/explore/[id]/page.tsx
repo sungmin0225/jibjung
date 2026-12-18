@@ -114,19 +114,19 @@ export default function ListingDetailPage() {
             </div>
 
             <div className="mt-4 grid grid-cols-2 gap-2 text-[12px] sm:grid-cols-4">
-              <div className="rounded-lg bg-[#f7f9fc] p-2">
+              <div className="rounded-lg bg-panel p-2">
                 <p className="text-slate-500">관리비</p>
                 <p className="font-semibold text-navy-800">{listing.maintenanceFee}만 원</p>
               </div>
-              <div className="rounded-lg bg-[#f7f9fc] p-2">
+              <div className="rounded-lg bg-panel p-2">
                 <p className="text-slate-500">방</p>
                 <p className="font-semibold text-navy-800">{listing.rooms}개</p>
               </div>
-              <div className="rounded-lg bg-[#f7f9fc] p-2">
+              <div className="rounded-lg bg-panel p-2">
                 <p className="text-slate-500">거리</p>
                 <p className="font-semibold text-navy-800">{fmtDistance(listing.nearestStation.distanceM)}</p>
               </div>
-              <div className="rounded-lg bg-[#f7f9fc] p-2">
+              <div className="rounded-lg bg-panel p-2">
                 <p className="text-slate-500">전세가율 참고</p>
                 <p className="font-semibold text-navy-800">{saleRatio !== null ? `${saleRatio}%` : "확인 필요"}</p>
               </div>
@@ -191,7 +191,7 @@ export default function ListingDetailPage() {
                   {BUILDING_LABELS[market.buildingType]} {DEAL_LABELS[market.dealType]} 중위값{" "}
                   <strong className="text-navy-800">{fmtMoneyShort(market.medianDeposit)}</strong>
                 </p>
-                <div className="mt-2 h-2 w-full rounded-full bg-[#eef1f6]">
+                <div className="mt-2 h-2 w-full rounded-full bg-panel-strong">
                   <div
                     className="h-2 rounded-full bg-navy-600"
                     style={{

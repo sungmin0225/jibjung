@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { DDayBadge, ModeBadge } from "@/components/common/Badges";
 import { Disclaimer } from "@/components/common/Disclaimer";
@@ -135,21 +136,41 @@ export default function HomePage() {
 
   return (
     <div className="px-4 py-4 lg:px-0">
-      <div className="brand-glow rounded-2xl bg-navy-900 p-4 text-white">
+      <div className="brand-glow relative overflow-hidden rounded-3xl bg-navy-900 p-4 text-white sm:p-5">
+        <Image
+          src="/brand/jibjung-logo.png"
+          alt=""
+          width={512}
+          height={512}
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-8 -right-6 hidden w-32 opacity-25 sm:block"
+        />
         <p className="text-[11px] font-semibold text-amber-300">
           {persona ? `${persona.label}으로 체험 중` : "내 조건으로 체험 중"}
         </p>
-        <h1 className="mt-1 text-xl font-extrabold">{greeting}</h1>
+        <h1 className="mt-1 text-xl font-extrabold tracking-tight">{greeting}</h1>
         <p className="mt-1 text-[12px] leading-relaxed text-navy-100">
           {conditionsSummary(conditions, derived.data.stations)}
         </p>
-        <div className="mt-3 flex flex-wrap gap-1.5 text-[11px] text-navy-100">
-          <span className="rounded-full bg-white/10 px-2 py-1">매물 {derived.filtered.length}건</span>
-          <span className="rounded-full bg-white/10 px-2 py-1">자격 충족 {eligible}건</span>
-          <span className="rounded-full bg-white/10 px-2 py-1">희망 공고 {hope}건</span>
-          <span className="rounded-full bg-white/10 px-2 py-1">찜 {savedListings.length}건</span>
+        <div className="relative mt-3 flex flex-wrap gap-1.5">
+          <span className="glass-pill">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-400" aria-hidden />
+            매물 {derived.filtered.length}건
+          </span>
+          <span className="glass-pill">
+            <span className="h-1.5 w-1.5 rounded-full bg-mint-400" aria-hidden />
+            자격 충족 {eligible}건
+          </span>
+          <span className="glass-pill">
+            <span className="h-1.5 w-1.5 rounded-full bg-azure-400" aria-hidden />
+            희망 공고 {hope}건
+          </span>
+          <span className="glass-pill">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-200" aria-hidden />
+            찜 {savedListings.length}건
+          </span>
         </div>
-        <div className="mt-3 flex gap-2">
+        <div className="relative mt-3 flex gap-2">
           <Link href="/app/explore" className="btn btn-accent btn-sm">
             탐색 열기
           </Link>
@@ -172,7 +193,7 @@ export default function HomePage() {
           {(actions ?? []).map((action, index) => (
             <article key={action.candidateId} className="card p-3.5">
               <div className="flex items-start gap-3">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-500 text-[13px] font-bold text-navy-900">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-amber-400 to-amber-500 text-[13px] font-bold text-navy-900 shadow-[inset_0_1px_0_rgba(255,255,255,.45),0_4px_10px_-4px_rgba(245,158,11,.6)]">
                   {index + 1}
                 </span>
                 <div className="min-w-0 flex-1">

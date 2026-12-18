@@ -78,10 +78,14 @@ export function BottomNav() {
                 }`}
               >
                 <span
-                  className={`absolute top-0 h-0.5 w-9 rounded-full ${active ? "bg-amber-500" : "bg-transparent"}`}
+                  className={`absolute top-0 h-0.5 w-8 rounded-full ${active ? "bg-amber-500" : "bg-transparent"}`}
                   aria-hidden
                 />
-                <span className={active ? "text-amber-600" : ""}>
+                <span
+                  className={`flex h-7 w-11 items-center justify-center rounded-full transition ${
+                    active ? "bg-amber-100 text-amber-700" : ""
+                  }`}
+                >
                   <Icon name={tab.icon} />
                 </span>
                 {tab.label}
@@ -106,12 +110,14 @@ export function SideNav() {
               <Link
                 href={tab.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm ${
-                  active ? "bg-white font-bold text-navy-900 shadow-sm" : "text-slate-600 hover:bg-white/70"
+                className={`relative flex items-center gap-2.5 rounded-2xl px-3 py-2.5 text-sm transition ${
+                  active ? "bg-white font-bold text-navy-900 shadow-sm ring-1 ring-amber-100" : "text-slate-600 hover:bg-white/70"
                 }`}
               >
                 <span
-                  className={`absolute left-0 h-5 w-1 rounded-full ${active ? "bg-amber-500" : "bg-transparent"}`}
+                  className={`absolute left-0 h-5 w-1 rounded-full ${
+                    active ? "bg-gradient-to-b from-amber-400 to-mint-400" : "bg-transparent"
+                  }`}
                   aria-hidden
                 />
                 <span className={active ? "text-amber-600" : ""}>

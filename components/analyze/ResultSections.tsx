@@ -44,19 +44,19 @@ export function ResultSections({
         </div>
         <p className="mt-2 text-[15px] font-bold leading-relaxed text-navy-900">{result.oneLine}</p>
         <div className="mt-3 grid grid-cols-2 gap-2 text-[12px] sm:grid-cols-4">
-          <div className="rounded-lg bg-[#f7f9fc] p-2">
+          <div className="rounded-lg bg-panel p-2">
             <p className="text-slate-500">보증금</p>
             <p className="font-semibold text-navy-800">{extracted.deposit ? fmtMoney(extracted.deposit) : "미입력"}</p>
           </div>
-          <div className="rounded-lg bg-[#f7f9fc] p-2">
+          <div className="rounded-lg bg-panel p-2">
             <p className="text-slate-500">월세</p>
             <p className="font-semibold text-navy-800">{extracted.monthlyRent ? `${extracted.monthlyRent}만 원` : "없음"}</p>
           </div>
-          <div className="rounded-lg bg-[#f7f9fc] p-2">
+          <div className="rounded-lg bg-panel p-2">
             <p className="text-slate-500">면적</p>
             <p className="font-semibold text-navy-800">{extracted.areaM2 ? `${Math.round(extracted.areaM2 * 10) / 10}㎡` : "미입력"}</p>
           </div>
-          <div className="rounded-lg bg-[#f7f9fc] p-2">
+          <div className="rounded-lg bg-panel p-2">
             <p className="text-slate-500">관리비</p>
             <p className="font-semibold text-navy-800">{extracted.maintenanceFee ? `${extracted.maintenanceFee}만 원` : "미입력"}</p>
           </div>
@@ -68,12 +68,12 @@ export function ResultSections({
           <h2 className="section-title">1. 내 조건 대비 적합도</h2>
           <span className="text-[15px] font-extrabold text-navy-800">{result.fit.score}점</span>
         </div>
-        <div className="mt-2 h-2 w-full rounded-full bg-[#eef1f6]">
+        <div className="mt-2 h-2 w-full rounded-full bg-panel-strong">
           <div
             className="h-2 rounded-full"
             style={{
               width: `${result.fit.score}%`,
-              background: result.fit.score >= 80 ? "#0f7a5a" : result.fit.score >= 60 ? "#c08a25" : "#7d8798",
+              background: result.fit.score >= 80 ? "#0d9488" : result.fit.score >= 60 ? "#f59e0b" : "#94a3b8",
             }}
           />
         </div>
@@ -159,7 +159,7 @@ export function ResultSections({
             { key: "atContract", label: "계약 당일", items: result.checklist.atContract },
             { key: "beforeBalance", label: "잔금 전", items: result.checklist.beforeBalance },
           ].map((group) => (
-            <div key={group.key} className="rounded-xl bg-[#f7f9fc] p-3">
+            <div key={group.key} className="rounded-xl bg-panel p-3">
               <p className="text-[12px] font-bold text-navy-800">{group.label}</p>
               <ul className="mt-1.5 space-y-1 text-[12px] text-slate-600">
                 {group.items.map((item) => (

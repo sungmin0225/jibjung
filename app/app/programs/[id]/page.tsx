@@ -124,7 +124,7 @@ export default function ProgramDetailPage() {
               {program.agency}, {periodText(program.period)}
             </p>
 
-            <div className="mt-3 rounded-xl bg-[#f7f9fc] p-3">
+            <div className="mt-3 rounded-xl bg-panel p-3">
               <div className="flex items-center gap-2">
                 <p className="text-[12px] font-bold text-navy-800">3줄 요약</p>
                 <ModeBadge mode={mode} />
@@ -249,7 +249,7 @@ export default function ProgramDetailPage() {
                 {completed} / {docs.length}
               </span>
             </div>
-            <div className="mt-2 h-2 w-full rounded-full bg-[#eef1f6]">
+            <div className="mt-2 h-2 w-full rounded-full bg-panel-strong">
               <div className="h-2 rounded-full bg-ok" style={{ width: `${percent}%` }} />
             </div>
             <ul className="mt-3 space-y-1.5">
@@ -258,7 +258,7 @@ export default function ProgramDetailPage() {
                 const checked = Boolean(done[doc.docId] || fromVault);
                 return (
                   <li key={doc.docId}>
-                    <label className="flex cursor-pointer items-start gap-2 rounded-lg px-1 py-1.5 hover:bg-[#f8fafc]">
+                    <label className="flex cursor-pointer items-start gap-2 rounded-lg px-1 py-1.5 hover:bg-panel">
                       <input
                         type="checkbox"
                         className="mt-0.5 h-4 w-4 accent-amber-500"

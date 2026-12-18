@@ -1,26 +1,22 @@
+import Image from "next/image";
 import Link from "next/link";
 
 /**
- * 집중 마크: 딥 네이비 바탕 위 집 실루엣 안에 앰버 빛(과녁)이 맺힌 모양.
- * 지붕은 앰버 골드, 집 몸체는 짙은 네이비, 안쪽 원은 따뜻한 불빛을 뜻한다.
+ * 집중 마크: 딥 네이비 라운드 타일 위에 앰버 골드 집 모양 핀을 중심으로
+ * 민트·스카이 블루 핀이 뒤로 겹쳐 있는 3D 맵 핀 클러스터.
+ * 최종 로고 시안 1(downloads/jibjung-logo-multi-1.png)을 규격별로 만든
+ * /brand/jibjung-logo.png를 쓴다.
  */
 export function LogoMark({ className = "h-8 w-8" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 40 40" className={className} aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="jibjung-glow" cx="50%" cy="58%" r="55%">
-          <stop offset="0%" stopColor="#FBBF24" stopOpacity="0.55" />
-          <stop offset="70%" stopColor="#FBBF24" stopOpacity="0.12" />
-          <stop offset="100%" stopColor="#FBBF24" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <rect width="40" height="40" rx="11" fill="#0F172A" />
-      <circle cx="20" cy="24" r="11" fill="url(#jibjung-glow)" />
-      <path d="M20 8.4 7.9 19.4l2.4 2.2L20 12.6l9.7 9 2.4-2.2z" fill="#FBBF24" />
-      <path d="M12.4 17.6 20 10.6l7.6 7v13.2h-2.9v-9.4h-9.4v9.4h-2.9z" fill="#1E293B" stroke="#E2E8F0" strokeWidth="1.1" strokeLinejoin="round" />
-      <circle cx="20" cy="25" r="5" fill="none" stroke="#F59E0B" strokeWidth="1.8" />
-      <circle cx="20" cy="25" r="1.9" fill="#FBBF24" />
-    </svg>
+    <Image
+      src="/brand/jibjung-logo.png"
+      alt=""
+      width={128}
+      height={128}
+      className={`${className} shrink-0 select-none`}
+      aria-hidden="true"
+    />
   );
 }
 

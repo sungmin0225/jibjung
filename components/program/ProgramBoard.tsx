@@ -5,10 +5,10 @@ import { DDayBadge } from "@/components/common/Badges";
 import type { BoardEntry, ProgramMatch } from "@/lib/types";
 
 const COLUMNS = [
-  { code: "interest", label: "관심" },
-  { code: "hope", label: "희망" },
-  { code: "applied", label: "신청완료" },
-  { code: "pass", label: "패스" },
+  { code: "interest", label: "관심", dot: "bg-amber-400" },
+  { code: "hope", label: "희망", dot: "bg-mint-400" },
+  { code: "applied", label: "신청완료", dot: "bg-azure-400" },
+  { code: "pass", label: "패스", dot: "bg-slate-300" },
 ] as const;
 
 export function ProgramBoard({
@@ -27,8 +27,9 @@ export function ProgramBoard({
       {COLUMNS.map((column) => {
         const entries = Object.values(board).filter((entry) => entry.status === column.code);
         return (
-          <section key={column.code} className="rounded-2xl bg-[#eef1f6] p-2">
-            <h2 className="px-1 py-1 text-[12px] font-bold text-slate-600">
+          <section key={column.code} className="rounded-2xl bg-panel-strong p-2">
+            <h2 className="flex items-center gap-1.5 px-1 py-1 text-[12px] font-bold text-slate-600">
+              <span className={`h-2 w-2 rounded-full ${column.dot}`} aria-hidden />
               {column.label} <span className="text-slate-400">{entries.length}</span>
             </h2>
             <div className="space-y-2">
@@ -54,8 +55,8 @@ export function ProgramBoard({
                       </div>
                       {column.code === "hope" || column.code === "applied" ? (
                         <div className="mt-2">
-                          <div className="h-1.5 w-full rounded-full bg-[#eef1f6]">
-                            <div className="h-1.5 rounded-full bg-ok" style={{ width: `${percent}%` }} />
+                          <div className="h-1.5 w-full rounded-full bg-panel-strong">
+                            <div className="h-1.5 rounded-full bg-gradient-to-r from-mint-400 to-azure-400" style={{ width: `${percent}%` }} />
                           </div>
                           <p className="mt-1 text-[10px] text-slate-500">
                             서류 {completed} / {docIds.length}

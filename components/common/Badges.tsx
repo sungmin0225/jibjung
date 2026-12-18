@@ -37,7 +37,7 @@ export function DemoBadge({ children = "데모 샘플" }: { children?: string })
 }
 
 export function NewBadge() {
-  return <span className="badge badge-info">NEW</span>;
+  return <span className="badge badge-new">NEW</span>;
 }
 
 export function DDayBadge({ dDay }: { dDay: number | null }) {

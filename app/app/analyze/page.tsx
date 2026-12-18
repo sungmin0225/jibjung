@@ -262,7 +262,7 @@ export default function AnalyzePage() {
               <ul className="mt-2 space-y-1.5">
                 {analyses.slice(0, 5).map((record) => (
                   <li key={record.id}>
-                    <Link href={`/app/analyze/${record.id}`} className="block rounded-lg border border-line px-3 py-2 text-[12px] hover:bg-[#f8fafc]">
+                    <Link href={`/app/analyze/${record.id}`} className="block rounded-lg border border-line px-3 py-2 text-[12px] hover:bg-panel">
                       <span className="font-semibold text-navy-800">{record.title}</span>
                       <span className="ml-2 text-slate-500">{record.result.fit.score}점</span>
                       <span className="ml-2 text-slate-400">{record.createdAt.slice(0, 10)}</span>

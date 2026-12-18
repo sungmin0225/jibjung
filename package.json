@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "gen:samples": "node scripts/gen-samples.mjs"
+    "gen:samples": "node scripts/gen-samples.mjs",
+    "gen:brand": "python3 scripts/gen-brand-assets.py"
   },
   "dependencies": {
     "@google/genai": "^3.11.1",

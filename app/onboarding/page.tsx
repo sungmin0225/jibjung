@@ -497,7 +497,7 @@ export default function OnboardingPage() {
                 <p className="text-[11px] text-slate-500">자격 충족 또는 가능성 높음</p>
                 <p className="text-xl font-extrabold text-ok">{preview ? `${preview.programs}건` : "..."}</p>
               </div>
-              <div className="rounded-xl bg-[#f4f6fa] p-3">
+              <div className="rounded-xl bg-panel p-3">
                 <p className="text-[11px] text-slate-500">검토할 지원사업</p>
                 <p className="text-xl font-extrabold text-slate-700">{preview ? `${preview.total}건` : "..."}</p>
               </div>
