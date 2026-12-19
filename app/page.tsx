@@ -15,7 +15,7 @@ export default function LandingPage() {
               서비스 소개
             </Link>
             <Link href="/app" className="btn btn-sm border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100">
-              체험 화면
+              체험하기
             </Link>
           </nav>
         </div>
@@ -40,8 +40,8 @@ export default function LandingPage() {
                   집중은 <span className="text-amber-300">나에게 맞는지</span>를 보여줍니다.
                 </h1>
                 <p className="mt-4 max-w-2xl text-[14px] leading-relaxed text-navy-100 sm:text-[15px]">
-                  기존 매물 중심 앱과 달리, 내 조건을 한 번 입력하면 나를 중심으로 집과 지원사업이 모입니다.
-                  반경 탐색, 자격 판정, 매물 분석, 이번 주 할 일까지 한 화면에서 이어집니다.
+                  조건을 한 번 입력하면 나를 중심으로 집과 지원사업이 모입니다.
+                  반경 탐색, 자격 판정, 매물 분석, 이번 주 할 일까지 한 화면에서.
                 </p>
 
                 <div className="mt-7 flex flex-col gap-2 sm:flex-row">
@@ -71,7 +71,7 @@ export default function LandingPage() {
 
             <div id="start" className="mt-8 scroll-mt-20 rounded-2xl border border-white/15 bg-white/5 p-4 backdrop-blur-sm">
               <p className="mb-3 text-[12px] font-semibold text-amber-100">
-                샘플 페르소나로 바로 시작하려면 하나를 고르세요. 가입이 필요 없습니다.
+                샘플 페르소나를 골라 바로 시작하세요. 가입은 필요 없습니다.
               </p>
               <div className="mt-3">
                 <PersonaChoices />
@@ -83,9 +83,9 @@ export default function LandingPage() {
         <section className="mx-auto max-w-5xl px-5 py-10">
           <div className="grid gap-3 sm:grid-cols-3">
             {[
-              { title: "가입 없음", body: "조건은 내 브라우저에만 저장됩니다. 서버에 저장하지 않습니다.", accent: "bg-amber-400" },
-              { title: "판정은 규칙, 설명은 AI", body: "자격과 대출 한도는 규칙 엔진이 계산하고 AI는 근거와 함께 설명합니다.", accent: "bg-mint-400" },
-              { title: "다음 행동 3가지", body: "정보를 나열하지 않고 이번 주에 할 일로 끝냅니다.", accent: "bg-azure-400" },
+              { title: "가입 없음", body: "조건은 내 브라우저에만 저장됩니다. 서버 저장 없음.", accent: "bg-amber-400" },
+              { title: "판정은 규칙, 설명은 AI", body: "자격과 대출 한도는 규칙 엔진이 계산하고, AI는 근거를 설명합니다.", accent: "bg-mint-400" },
+              { title: "다음 행동 3가지", body: "정보 나열 대신 이번 주 할 일로 정리합니다.", accent: "bg-azure-400" },
             ].map((item) => (
               <div key={item.title} className="card card-pad card-interactive">
                 <span className={`mb-2 block h-1.5 w-8 rounded-full ${item.accent}`} aria-hidden />
@@ -96,32 +96,31 @@ export default function LandingPage() {
           </div>
 
           <div className="mt-8 card card-pad">
-            <h2 className="section-title">이렇게 움직입니다</h2>
+            <h2 className="section-title">이렇게 씁니다</h2>
             <ol className="mt-3 space-y-3 text-[13px] leading-relaxed text-slate-600">
               <li className="flex gap-2.5">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-100 text-[11px] font-bold text-amber-800">
                   1
                 </span>
-                기준역과 반경, 예산, 나이와 소득 구간을 입력합니다.
+                기준역, 반경, 예산, 나이, 소득 구간을 입력합니다.
               </li>
               <li className="flex gap-2.5">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-100 text-[11px] font-bold text-amber-800">
                   2
                 </span>
-                조건에 맞는 샘플 매물을 지도에서 반경별로 확인하고 시세와 비교합니다. 탐색 화면에서 중심역은 칩을 눌러 바로
-                바꿀 수 있습니다.
+                반경 안 샘플 매물을 지도에서 보고 시세와 비교합니다. 중심역은 칩으로 바로 바꿉니다.
               </li>
               <li className="flex gap-2.5">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-100 text-[11px] font-bold text-amber-800">
                   3
                 </span>
-                청년 버팀목, 신혼부부 전세자금, 공공임대 같은 지원사업의 자격을 조건별로 판정합니다.
+                청년 버팀목, 신혼부부 전세자금, 공공임대 등 지원사업 자격을 판정합니다.
               </li>
               <li className="flex gap-2.5">
                 <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-100 text-[11px] font-bold text-amber-800">
                   4
                 </span>
-                어느 앱에서 본 매물이든 링크나 설명을 붙여넣으면 위험 신호와 중개사 질문을 정리합니다.
+                다른 앱에서 본 매물도 링크나 설명을 붙여넣으면 위험 신호와 중개사 질문을 정리합니다.
               </li>
             </ol>
           </div>
@@ -129,8 +128,8 @@ export default function LandingPage() {
           <div className="mt-8 rounded-2xl border border-amber-200 bg-amber-50 p-4">
             <p className="text-[13px] font-bold text-amber-800">집중이 지키는 선</p>
             <p className="mt-1 text-[12px] leading-relaxed text-amber-800/90">
-              자격과 한도는 규칙 엔진이 계산하고 AI는 그 근거를 설명만 합니다. 단정하지 않고, 확인해야 할 항목과 확인 방법을
-              함께 보여줍니다. 모든 매물은 데모용 가상 데이터입니다.
+              계산은 규칙 엔진이, AI는 근거 설명만 합니다. 단정하지 않고 확인할 항목과 방법을 함께 보여줍니다. 모든 매물은
+              데모용 가상 데이터입니다.
             </p>
           </div>
 

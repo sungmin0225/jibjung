@@ -138,10 +138,10 @@ export function StationPicker({
                 <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z" strokeLinejoin="round" />
                 <path d="M9 4v14M15 6v14" />
               </svg>
-              지도에서 중심 고르기
+              지도에서 고르기
             </button>
             <p className="mt-1 px-1 text-[10px] leading-relaxed text-slate-500">
-              역을 고르면 지도, 매물 목록, 시세 카드가 그 역 기준으로 바로 바뀝니다.
+              역을 고르면 지도, 매물, 시세가 바로 바뀝니다.
             </p>
           </div>
         </div>

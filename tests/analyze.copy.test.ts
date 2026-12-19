@@ -40,7 +40,7 @@ describe("분석 요약 문구", () => {
 
   it("위험 신호가 있는 매물은 요약에 확인할 항목 수를 밝힌다", () => {
     const result = analyze(personaA.sampleListingId);
-    expect(result.oneLine).toContain("예산 범위에 들어오");
+    expect(result.oneLine).toContain("예산 안");
     expect(result.oneLine.length).toBeLessThanOrEqual(140);
   });
 });

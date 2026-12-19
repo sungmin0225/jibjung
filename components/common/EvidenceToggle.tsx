@@ -4,7 +4,7 @@ import { useState } from "react";
 
 export type EvidenceItem = { ref: string; quote: string; label?: string };
 
-export function EvidenceToggle({ items, sourceLabel = "근거 보기" }: { items: EvidenceItem[]; sourceLabel?: string }) {
+export function EvidenceToggle({ items, sourceLabel = "근거" }: { items: EvidenceItem[]; sourceLabel?: string }) {
   const [open, setOpen] = useState(false);
   if (items.length === 0) return null;
   return (

@@ -303,7 +303,7 @@ export function matchProgram(
   const reasons = checks
     .filter((c) => c.result === "pass")
     .slice(0, 3)
-    .map((c) => `${c.label} 조건 충족`);
+    .map((c) => `${c.label} 충족`);
   return {
     program,
     verdict,

@@ -2,9 +2,9 @@ import { haversineKm, m2ToPyeong } from "@/lib/geo/haversine";
 import type { Conditions, Listing, Station } from "@/lib/types";
 
 export const PRIORITY_OPTIONS = [
-  { code: "station", label: "역에서 가까운 곳" },
+  { code: "station", label: "역 가까운 곳" },
   { code: "new_build", label: "2018년 이후 신축" },
-  { code: "avoid_low_floor", label: "1층과 반지하 피하기" },
+  { code: "avoid_low_floor", label: "1층, 반지하 제외" },
   { code: "low_fee", label: "관리비 낮은 곳" },
   { code: "immediate", label: "즉시 입주" },
 ] as const;

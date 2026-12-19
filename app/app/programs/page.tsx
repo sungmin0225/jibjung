@@ -33,7 +33,7 @@ export default function ProgramsPage() {
   }, [derived, category]);
 
   if (loading || !derived || !view) {
-    return <div className="p-6 text-sm text-slate-500">지원사업 자격을 판정하는 중입니다.</div>;
+    return <div className="p-6 text-sm text-slate-500">지원사업 자격 판정 중입니다.</div>;
   }
 
   return (
@@ -90,7 +90,7 @@ export default function ProgramsPage() {
             ))}
             {view.recommended.length === 0 ? (
               <div className="card card-pad text-center text-[13px] text-slate-600">
-                이 유형에서 조건에 맞는 지원사업이 없습니다. 내 정보에서 소득 구간과 자산 구간을 채우면 판정이 더 정확해집니다.
+                이 유형에 맞는 지원사업이 없습니다. 내 정보에서 소득, 자산 구간을 채우면 더 정확해집니다.
               </div>
             ) : null}
           </div>
@@ -126,7 +126,7 @@ export default function ProgramsPage() {
         <div className="mt-3">
           <ProgramBoard matches={derived.matches} board={board} checklists={checklists} />
           <p className="mt-3 text-[11px] text-slate-500">
-            희망으로 표시한 공고는 마감이 가까워지면 홈 브리핑에 먼저 올라옵니다.
+            희망 공고는 마감이 가까우면 홈 브리핑에 먼저 뜹니다.
           </p>
         </div>
       )}

@@ -16,7 +16,7 @@ export default function SavedAnalysisPage() {
   if (!record) {
     return (
       <div className="p-6">
-        <p className="text-sm text-slate-600">저장한 분석을 찾을 수 없습니다. 이 브라우저에 저장된 기록만 볼 수 있습니다.</p>
+        <p className="text-sm text-slate-600">저장한 분석을 찾을 수 없습니다. 이 브라우저 기록만 볼 수 있습니다.</p>
         <Link href="/app/analyze" className="btn btn-secondary btn-sm mt-3">
           분석 화면으로
         </Link>

@@ -23,7 +23,7 @@ export function AppHeader() {
           <Link
             href="/app/notifications"
             className="relative rounded-lg p-2 text-slate-600 hover:bg-amber-50 hover:text-amber-700"
-            aria-label={`알림 센터${unread > 0 ? `, 읽지 않은 알림 ${unread}건` : ""}`}
+            aria-label={`알림 센터${unread > 0 ? `, 안 읽은 알림 ${unread}건` : ""}`}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
               <path d="M6 9a6 6 0 1 1 12 0c0 4 1.5 5.5 2 6H4c.5-.5 2-2 2-6Z" strokeLinejoin="round" />

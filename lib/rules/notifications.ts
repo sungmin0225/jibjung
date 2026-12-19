@@ -31,7 +31,7 @@ export function buildNotifications(input: {
       kind: "listing",
       title: `새 매물 ${input.newListings.length}건`,
       body: first
-        ? `${first.listing.nearestStation.name} 근처 ${fmtMoney(first.listing.deposit)} 매물부터 확인해 보세요.`
+        ? `${first.listing.nearestStation.name} 근처 ${fmtMoney(first.listing.deposit)} 매물부터 확인하세요.`
         : "조건에 맞는 새 매물이 올라왔습니다.",
       createdAt: input.today,
       read: read.has(`new-listings-${input.today}`),
@@ -49,7 +49,7 @@ export function buildNotifications(input: {
       id: `deadline-${match.program.id}-${d}`,
       kind: "program",
       title: `${match.program.title} 마감 D-${d}`,
-      body: entry.status === "hope" ? "희망으로 표시한 공고입니다. 서류 진행률을 확인하세요." : "관심으로 표시한 공고의 마감이 가까워졌습니다.",
+      body: entry.status === "hope" ? "희망 공고입니다. 서류 진행률을 확인하세요." : "관심 공고 마감이 다가옵니다.",
       createdAt: input.today,
       read: read.has(`deadline-${match.program.id}-${d}`),
       href: `/app/programs/${match.program.id}`,
@@ -67,7 +67,7 @@ export function buildNotifications(input: {
       id: `doc-${doc.docId}`,
       kind: "doc",
       title: `${doc.name} 재발급이 필요할 수 있습니다`,
-      body: `발급일 ${entry.issuedAt} 기준 유효기간이 ${Math.max(0, remaining)}일 남았습니다.`,
+      body: `유효기간 ${Math.max(0, remaining)}일 남았습니다. (발급일 ${entry.issuedAt})`,
       createdAt: input.today,
       read: read.has(`doc-${doc.docId}`),
       href: "/app/me/docs",

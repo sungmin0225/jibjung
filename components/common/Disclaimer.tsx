@@ -8,7 +8,7 @@ export function Disclaimer({ text, compact = false }: { text: string; compact?: 
     return (
       <div className="rounded-xl border border-line bg-white px-3 py-2 text-[11px] leading-relaxed text-slate-500">
         <details>
-          <summary className="cursor-pointer font-semibold text-slate-600">참고 정보 안내와 출처 보기</summary>
+          <summary className="cursor-pointer font-semibold text-slate-600">면책 고지와 출처</summary>
           <p className="mt-2">{text}</p>
         </details>
       </div>

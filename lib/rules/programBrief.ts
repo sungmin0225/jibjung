@@ -29,10 +29,10 @@ export function templateProgramBrief(match: ProgramMatch): ProgramBriefItem {
     programId: program.id,
     headline: program.title,
     summary3,
-    whyFit: passLabels.length > 0 ? `${passLabels.join(", ")} 조건이 맞습니다.` : "내 조건과 맞는 항목을 확인해 보세요.",
+    whyFit: passLabels.length > 0 ? `${passLabels.join(", ")} 조건 충족` : "내 조건과 맞는 항목을 확인하세요.",
     toConfirm: unknown.map((c) => ({
       item: c.label,
-      howToCheck: c.howToCheck || "공고 원문의 해당 자격 항목을 확인하세요.",
+      howToCheck: c.howToCheck || "공고 원문에서 해당 자격을 확인하세요.",
     })),
     evidence: checks
       .map((c) => {
@@ -45,11 +45,11 @@ export function templateProgramBrief(match: ProgramMatch): ProgramBriefItem {
 }
 
 function periodSentence(period?: { announcedAt?: string; applyStart?: string; applyEnd?: string }): string {
-  if (!period) return "상시 신청할 수 있는 상품입니다.";
+  if (!period) return "상시 신청 가능";
   if (period.applyStart && period.applyEnd) {
-    return `접수 기간은 ${period.applyStart}부터 ${period.applyEnd}까지입니다.`;
+    return `접수 기간: ${period.applyStart} ~ ${period.applyEnd}`;
   }
-  return `${period.announcedAt}에 공고되었습니다.`;
+  return `${period.announcedAt} 공고`;
 }
 
 export function programBenefitText(match: ProgramMatch): string {

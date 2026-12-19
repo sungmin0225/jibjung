@@ -65,7 +65,7 @@ export function ResultSections({
 
       <section className="card card-pad">
         <div className="flex items-center justify-between">
-          <h2 className="section-title">1. 내 조건 대비 적합도</h2>
+          <h2 className="section-title">1. 내 조건 적합도</h2>
           <span className="text-[15px] font-extrabold text-navy-800">{result.fit.score}점</span>
         </div>
         <div className="mt-2 h-2 w-full rounded-full bg-panel-strong">
@@ -91,7 +91,7 @@ export function ResultSections({
         <h2 className="section-title">2. 예상 대출과 자기자금</h2>
         {result.loan.length === 0 ? (
           <p className="mt-2 text-[13px] text-slate-600">
-            입력한 조건으로 계산할 수 있는 대출 상품이 없습니다. 보증금을 입력하거나 내 정보의 소득 구간을 채워 보세요.
+            계산할 수 있는 대출 상품이 없습니다. 보증금이나 내 정보의 소득 구간을 입력해 보세요.
           </p>
         ) : (
           <ul className="mt-2 space-y-2">
@@ -119,7 +119,7 @@ export function ResultSections({
           </ul>
         )}
         <p className="mt-2 text-[11px] text-slate-500">
-          한도는 규칙 엔진이 계산한 추정 범위입니다. 실제 한도는 금융기관과 보증기관 심사에 따라 달라집니다.
+          규칙 엔진의 추정 범위입니다. 실제 한도는 금융기관과 보증기관 심사로 정해집니다.
         </p>
       </section>
 
@@ -144,7 +144,7 @@ export function ResultSections({
                 <span className="font-semibold text-navy-700">확인 방법: </span>
                 {risk.howToCheck}
               </p>
-              <EvidenceToggle items={risk.evidence} sourceLabel="근거 보기" />
+              <EvidenceToggle items={risk.evidence} sourceLabel="근거" />
             </li>
           ))}
           {result.risks.length === 0 ? <li className="text-[13px] text-slate-600">표시할 위험 신호가 없습니다.</li> : null}
@@ -152,7 +152,7 @@ export function ResultSections({
       </section>
 
       <section className="card card-pad">
-        <h2 className="section-title">4. 지금 준비할 서류와 체크리스트</h2>
+        <h2 className="section-title">4. 준비할 서류와 체크리스트</h2>
         <div className="mt-2 grid gap-3 sm:grid-cols-3">
           {[
             { key: "beforeContract", label: "계약 전", items: result.checklist.beforeContract },
@@ -196,7 +196,7 @@ export function ResultSections({
 
       {result.unknowns.length > 0 ? (
         <section className="card card-pad">
-          <h2 className="section-title">판단에 필요하지만 확인하지 못한 정보</h2>
+          <h2 className="section-title">판단에 필요한 미확인 정보</h2>
           <ul className="mt-2 flex flex-wrap gap-1.5">
             {result.unknowns.map((item) => (
               <li key={item} className="chip">

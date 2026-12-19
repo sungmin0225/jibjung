@@ -130,7 +130,7 @@ export function SideNav() {
         })}
       </ul>
       <div className="mt-2 rounded-xl border border-line bg-white p-3 text-[11px] leading-relaxed text-slate-500">
-        판정은 규칙 엔진이 하고 AI는 설명만 합니다. 모든 매물은 데모 샘플입니다.
+        판정은 규칙, 설명은 AI. 모든 매물은 데모 샘플입니다.
       </div>
     </nav>
   );

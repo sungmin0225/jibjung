@@ -67,7 +67,7 @@ export default function ProgramDetailPage() {
       .catch(() => setBriefState("done"));
   }, [match, profile, conditions, requested]);
 
-  if (loading || !derived) return <div className="p-6 text-sm text-slate-500">공고를 불러오는 중입니다.</div>;
+  if (loading || !derived) return <div className="p-6 text-sm text-slate-500">공고 불러오는 중입니다.</div>;
   if (!match) {
     return (
       <div className="p-6">
@@ -140,10 +140,10 @@ export default function ProgramDetailPage() {
                   ))}
                 </ol>
               ) : (
-                <p className="mt-2 text-[12px] text-slate-500">요약을 준비하고 있습니다.</p>
+                <p className="mt-2 text-[12px] text-slate-500">요약 준비 중입니다.</p>
               )}
               {brief?.whyFit ? <p className="mt-2 text-[12px] text-ok">{brief.whyFit}</p> : null}
-              <EvidenceToggle items={evidenceItems} sourceLabel="근거 조항 보기" />
+              <EvidenceToggle items={evidenceItems} sourceLabel="근거 조항" />
             </div>
 
             <div className="mt-3 flex flex-wrap gap-1.5">
@@ -164,7 +164,7 @@ export default function ProgramDetailPage() {
           <section className="card card-pad" id="eligibility">
             <h2 className="section-title">자격 판정 표</h2>
             <p className="mt-1 text-[11px] text-slate-500">
-              판정은 규칙 엔진이 계산합니다. 모르는 항목은 확인 필요로 표시됩니다.
+              규칙 엔진이 판정합니다. 모르는 항목은 확인 필요로 표시됩니다.
             </p>
             <div className="mt-3 w-full overflow-x-auto">
               <table className="hidden w-full min-w-[520px] text-[12px] sm:table">
@@ -267,7 +267,7 @@ export default function ProgramDetailPage() {
                       />
                       <span className="text-[13px] text-slate-700">
                         {doc.name}
-                        {fromVault ? <span className="ml-1 badge badge-ok">보관함 보유</span> : null}
+                        {fromVault ? <span className="ml-1 badge badge-ok">보관함에 있음</span> : null}
                         {doc.validDays ? <span className="ml-1 text-[11px] text-slate-400">유효 {doc.validDays}일</span> : null}
                       </span>
                     </label>
@@ -342,11 +342,11 @@ export default function ProgramDetailPage() {
           </section>
 
           <section className="card card-pad">
-            <h2 className="section-title">이 공고의 다음 단계</h2>
+            <h2 className="section-title">다음 단계</h2>
             <ol className="mt-2 space-y-1 text-[12px] text-slate-600">
-              <li>1. 확인 필요 항목을 원문에서 확인합니다.</li>
-              <li>2. 희망으로 표시하고 서류를 준비합니다.</li>
-              <li>3. 마감 전 신청하고 신청완료로 바꿉니다.</li>
+              <li>1. 확인 필요 항목을 원문에서 확인</li>
+              <li>2. 희망 표시 후 서류 준비</li>
+              <li>3. 마감 전 신청, 신청완료로 변경</li>
             </ol>
           </section>
         </aside>

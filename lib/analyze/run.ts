@@ -57,9 +57,9 @@ export function pseudoListing(
 }
 
 function fitExplanation(score: number): string {
-  if (score >= 80) return "내 조건에 잘 맞습니다. 아래 근거 항목을 함께 확인해 보세요.";
-  if (score >= 60) return "조건에 대체로 맞지만 일부 항목은 확인이 필요합니다. 아래 근거를 참고하세요.";
-  return "예산 여유가 크지 않아 보수적으로 계산했습니다. 거리와 시세가 확인되면 점수가 달라질 수 있습니다.";
+  if (score >= 80) return "내 조건에 잘 맞습니다. 근거를 함께 확인하세요.";
+  if (score >= 60) return "대체로 맞지만 일부 항목은 확인이 필요합니다.";
+  return "예산 여유가 적어 보수적으로 계산했습니다. 거리, 시세 확인 후 점수가 바뀔 수 있습니다.";
 }
 
 export function runRulesAnalysis(input: {
@@ -105,10 +105,10 @@ export function runRulesAnalysis(input: {
   const priceLabel =
     listing.dealType === "sale" ? fmtMoney(listing.salePrice ?? 0) : fmtMoney(listing.deposit);
   const oneLine = highest
-    ? `${priceLabel} 조건은 예산 범위에 들어오지만, 먼저 확인할 항목이 있습니다. ${highest.title}.`
+    ? `${priceLabel}, 예산 안이지만 먼저 확인할 항목이 있습니다. ${highest.title}.`
     : risks.length > 0
-      ? `${priceLabel} 조건은 예산 범위에 들어옵니다. 확인할 항목이 ${risks.length}건 있습니다. ${risks[0]!.title}.`
-      : `${priceLabel} 조건은 예산과 입주 시기 모두 무난합니다. 다만 계약 전 서류 확인은 필요합니다.`;
+      ? `${priceLabel}, 예산 안입니다. 확인할 항목 ${risks.length}건. ${risks[0]!.title}.`
+      : `${priceLabel}, 예산과 입주 시기 모두 무난합니다. 계약 전 서류 확인은 필요합니다.`;
 
   const unknowns: string[] = [];
   if (extracted.deposit === null && listing.dealType !== "sale") unknowns.push("보증금");
@@ -116,7 +116,7 @@ export function runRulesAnalysis(input: {
   if (extracted.userKnown.marketSalePrice === undefined) unknowns.push("매매 시세");
   if (extracted.userKnown.seniorDebt === undefined) unknowns.push("선순위 채권(채권최고액)");
   if (!extracted.floor) unknowns.push("층");
-  if (!extracted.moveInDate) unknowns.push("정확한 입주 가능일");
+  if (!extracted.moveInDate) unknowns.push("입주 가능일");
   if (extracted.userKnown.violationBuilding === undefined) unknowns.push("위반건축물 여부");
 
   const evidence = risks.flatMap((risk) =>
@@ -140,9 +140,9 @@ export function runRulesAnalysis(input: {
     loan: loans,
     loanExplanations: loans.map((l) => ({
       productId: l.productId,
-      explanation: `${l.title} 기준으로 예상 한도는 ${fmtMoney(l.estMin)}에서 ${fmtMoney(l.estMax)}이고, 필요 자기자금은 ${fmtMoney(
+      explanation: `${l.title} 기준 예상 한도 ${fmtMoney(l.estMin)} ~ ${fmtMoney(l.estMax)}, 필요 자기자금 ${fmtMoney(
         l.ownFundsMin,
-      )}에서 ${fmtMoney(l.ownFundsMax)}입니다.`,
+      )} ~ ${fmtMoney(l.ownFundsMax)}입니다.`,
       caveat: l.caveat,
     })),
     risks,

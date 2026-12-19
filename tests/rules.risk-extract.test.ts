@@ -121,7 +121,7 @@ describe("적합도 점수와 필터", () => {
     const listing = { ...listings[0]!, scenarioTags: ["violation_building"], deposit: 13000, dealType: "jeonse" as const };
     const fit = fitScore(listing, personaA.conditions, 0.5, null);
     expect(fit.breakdown.penalty).toBeGreaterThanOrEqual(20);
-    expect(fit.chips).toContain("위반건축물 표시 있음");
+    expect(fit.chips).toContain("위반건축물 표시");
   });
 
   it("샘플 매물 데이터는 스키마를 통과하고 120건 이상이다", () => {

@@ -144,7 +144,7 @@ def run_mobile(browser, results):
 
     # 지도에서 중심 고르기: 안내를 띄우고, 지도를 눌러 기준역을 바꾼다
     page.locator('[data-testid="center-station"]').click()
-    page.get_by_role("button", name="지도에서 중심 고르기").click()
+    page.get_by_role("button", name="지도에서 고르기").click()
     page.wait_for_selector("text=가장 가까운 역으로 기준역이 바뀝니다", timeout=5000)
     results["screens"].append(shot(page, "03d-explore-map-pick"))
     page.locator(".leaflet-container").click(position={"x": 30, "y": 250})
@@ -192,7 +192,7 @@ def run_mobile(browser, results):
     results["risk_items"] = page.locator("text=확인 방법:").count()
     page.evaluate("window.scrollTo(0, 0)")
     time.sleep(0.6)
-    summary = page.locator("p", has_text="예산 범위에 들어오").first.inner_text()
+    summary = page.locator("p", has_text="예산 안").first.inner_text()
     results["one_line"] = summary
     check("못했 항목" not in page.content(), "분석 요약에 어색한 어미가 남아 있습니다")
     check(summary.rstrip().endswith("."), f"요약이 문장으로 끝나지 않습니다: {summary}")

@@ -27,7 +27,7 @@ export default function MePage() {
   const vault = useAppStore((s) => s.vault);
   const [confirmReset, setConfirmReset] = useState(false);
 
-  if (!hydrated || !derived) return <div className="p-6 text-sm text-slate-500">내 정보를 불러오는 중입니다.</div>;
+  if (!hydrated || !derived) return <div className="p-6 text-sm text-slate-500">내 정보 불러오는 중입니다.</div>;
 
   const updateProfile = (patch: Partial<Profile>) => setProfile(patch);
   const unknownFields: string[] = [];
@@ -61,7 +61,7 @@ export default function MePage() {
     <div className="px-4 py-4 lg:px-0">
       <h1 className="text-lg font-extrabold text-navy-900">내 정보</h1>
       <p className="mt-1 text-[12px] text-slate-500">
-        입력한 정보는 이 브라우저(localStorage)에만 저장됩니다. 서버로 보내지 않고, AI 호출에는 구간 값만 씁니다.
+        입력 정보는 이 브라우저(localStorage)에만 저장됩니다. 서버로 보내지 않고, AI에는 구간 값만 씁니다.
       </p>
 
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -193,7 +193,7 @@ export default function MePage() {
         </div>
         {unknownFields.length > 0 ? (
           <p className="mt-1 text-[12px] text-warn">
-            {unknownFields.join(", ")}을(를) 채우면 판정이 정확해집니다. 모르는 항목은 확인 필요로 남습니다.
+            {unknownFields.join(", ")}을(를) 채우면 판정이 정확해집니다. 모르면 확인 필요로 남습니다.
           </p>
         ) : null}
 
@@ -396,11 +396,11 @@ export default function MePage() {
         </Link>
         <Link href="/app/notifications" className="card card-pad block">
           <p className="text-[13px] font-bold text-navy-800">알림 센터</p>
-          <p className="mt-1 text-[11px] text-slate-500">신규 매물, 마감 임박 공고, 서류 만료를 모아 봅니다.</p>
+          <p className="mt-1 text-[11px] text-slate-500">신규 매물, 마감 임박 공고, 서류 만료를 한곳에서.</p>
         </Link>
         <Link href="/about" className="card card-pad block">
           <p className="text-[13px] font-bold text-navy-800">데이터 출처와 면책</p>
-          <p className="mt-1 text-[11px] text-slate-500">어떤 데이터를 언제 기준으로 쓰는지 확인합니다.</p>
+          <p className="mt-1 text-[11px] text-slate-500">어떤 데이터를 언제 기준으로 쓰는지 봅니다.</p>
         </Link>
       </section>
 
@@ -444,7 +444,7 @@ export default function MePage() {
           )}
         </div>
         <p className="mt-2 text-[11px] text-slate-500">
-          삭제하면 찜, 보드, 체크리스트, 분석 기록, 입력한 조건이 이 브라우저에서 사라집니다.
+          찜, 보드, 체크리스트, 분석 기록, 입력 조건이 이 브라우저에서 모두 사라집니다.
         </p>
       </section>
     </div>

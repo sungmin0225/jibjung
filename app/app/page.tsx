@@ -126,7 +126,7 @@ export default function HomePage() {
   }, [derived]);
 
   if (loading || !derived) {
-    return <div className="p-6 text-sm text-slate-500">브리핑을 준비하는 중입니다.</div>;
+    return <div className="p-6 text-sm text-slate-500">브리핑 준비 중입니다.</div>;
   }
 
   const persona = PERSONAS.find((p) => p.id === personaId);
@@ -186,7 +186,7 @@ export default function HomePage() {
           <ModeBadge mode={mode} />
         </div>
         <p className="mt-1 text-[11px] text-slate-500">
-          규칙으로 후보를 만들고, AI는 후보 안에서 고르고 문장만 다듬습니다.
+          규칙이 후보를 만들고, AI는 그중 골라 다듬습니다.
         </p>
 
         <div className="mt-2 space-y-2">
@@ -208,7 +208,7 @@ export default function HomePage() {
           ))}
           {actions !== null && actions.length === 0 ? (
             <div className="card card-pad text-[13px] text-slate-600">
-              지금 바로 해야 할 일은 없습니다. 조건을 넓히거나 지원사업을 살펴보세요.
+              지금 급한 일은 없습니다. 조건을 넓히거나 지원사업을 둘러보세요.
             </div>
           ) : null}
         </div>
@@ -251,11 +251,11 @@ export default function HomePage() {
                 중위값 <strong className="text-navy-800">{fmtMoneyShort(market.medianDeposit)}</strong>
               </p>
               <p className="mt-1 text-[11px] text-slate-500">
-                표본 {market.sampleCount}건, 기준일 {market.asOf}. 개별 매물 감정가가 아닙니다.
+                표본 {market.sampleCount}건, {market.asOf} 기준. 개별 매물 감정가 아님.
               </p>
             </>
           ) : (
-            <p className="mt-2 text-[12px] text-slate-500">기준역을 선택하면 시세를 보여드립니다.</p>
+            <p className="mt-2 text-[12px] text-slate-500">기준역을 고르면 시세가 보입니다.</p>
           )}
           <p className="mt-2 text-[11px] text-slate-500">
             내 예산 {fmtMoney(conditions.dealType === "sale" ? conditions.salePriceMax : conditions.depositMax)}
@@ -272,7 +272,7 @@ export default function HomePage() {
         </div>
         {Object.keys(board).length === 0 ? (
           <p className="mt-2 text-[12px] text-slate-500">
-            아직 표시한 공고가 없습니다. 지원 탭에서 관심과 희망을 표시하면 마감 관리가 시작됩니다.
+            표시한 공고가 없습니다. 지원 탭에서 관심, 희망을 누르면 마감 관리가 시작됩니다.
           </p>
         ) : (
           <ul className="mt-2 space-y-1.5">

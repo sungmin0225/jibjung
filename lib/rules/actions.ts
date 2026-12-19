@@ -51,7 +51,7 @@ export function buildActionCandidates(input: ActionInput): ActionCandidate[] {
         type: "deadline_docs",
         priority: 100,
         title: `${match.program.title} 서류 ${missing}개 준비하기`,
-        reason: `마감까지 ${d}일 남았고 아직 ${missing}개 서류가 체크되지 않았어요.`,
+        reason: `마감까지 ${d}일, 아직 서류 ${missing}개가 남았어요.`,
         cta: "체크리스트 열기",
         deepLink: `/app/programs/${match.program.id}#checklist`,
         facts: { programTitle: match.program.title, dDay: d, missingDocs: missing },
@@ -62,7 +62,7 @@ export function buildActionCandidates(input: ActionInput): ActionCandidate[] {
         type: "deadline",
         priority: missing > 0 ? 70 : 68,
         title: `${match.program.title} 마감 ${d}일 전 점검하기`,
-        reason: `접수 마감이 ${match.program.period?.applyEnd}이에요. 남은 서류 ${missing}개를 확인해 보세요.`,
+        reason: `${match.program.period?.applyEnd} 마감이에요. 남은 서류 ${missing}개를 확인하세요.`,
         cta: "체크리스트 열기",
         deepLink: `/app/programs/${match.program.id}#checklist`,
         facts: { programTitle: match.program.title, dDay: d, missingDocs: missing },
@@ -79,7 +79,7 @@ export function buildActionCandidates(input: ActionInput): ActionCandidate[] {
       type: "new_program",
       priority: 85,
       title: `새 공고 ${match.program.title} 확인하기`,
-      reason: `내 조건 적합도 ${match.score}점, ${match.dDay !== null ? `마감까지 ${match.dDay}일` : "상시 접수"}이에요.`,
+      reason: `적합도 ${match.score}점, ${match.dDay !== null ? `마감까지 ${match.dDay}일이에요.` : "상시 접수예요."}`,
       cta: "3줄 요약 보기",
       deepLink: `/app/programs/${match.program.id}`,
       facts: { programTitle: match.program.title, score: match.score, dDay: match.dDay ?? -1 },
@@ -96,8 +96,8 @@ export function buildActionCandidates(input: ActionInput): ActionCandidate[] {
       candidateId: `risk_unchecked:${item.listing.id}`,
       type: "risk_unchecked",
       priority: 80,
-      title: "찜한 매물의 위험 신호 확인하기",
-      reason: `${item.listing.nearestStation.name} 근처 ${fmtMoney(item.listing.deposit)} 매물이에요. 분석으로 권리관계 확인 항목을 받아보세요.`,
+      title: "찜한 매물 위험 신호 확인하기",
+      reason: `${item.listing.nearestStation.name} 근처 ${fmtMoney(item.listing.deposit)} 매물이에요. 분석으로 권리관계를 확인하세요.`,
       cta: "분석 결과 보기",
       deepLink: `/app/analyze?listing=${item.listing.id}`,
       facts: { listingId: item.listing.id, score: item.fit.score },
@@ -111,7 +111,7 @@ export function buildActionCandidates(input: ActionInput): ActionCandidate[] {
       candidateId: `new_listing:${item.listing.id}`,
       type: "new_listing",
       priority: 65,
-      title: `새 매물 ${item.listing.nearestStation.name} 근처 ${fmtMoney(item.listing.deposit)} 살펴보기`,
+      title: `새 매물 ${item.listing.nearestStation.name} 근처 ${fmtMoney(item.listing.deposit)} 보기`,
       reason: `적합도 ${item.fit.score}점, 역까지 ${item.listing.nearestStation.distanceM}m예요.`,
       cta: "매물 보기",
       deepLink: `/app/explore/${item.listing.id}`,
@@ -132,7 +132,7 @@ export function buildActionCandidates(input: ActionInput): ActionCandidate[] {
         type: "doc_expiry",
         priority: 60,
         title: `${doc.name} 재발급 준비하기`,
-        reason: `발급 후 ${doc.validDays}일이 지나면 다시 떼야 해요. 남은 기간은 ${Math.max(0, remaining)}일입니다.`,
+        reason: `유효기간이 ${Math.max(0, remaining)}일 남았어요. (발급 후 ${doc.validDays}일 유효)`,
         cta: "서류 보관함 열기",
         deepLink: `/app/me/docs`,
         facts: { docName: doc.name, remaining },
@@ -152,7 +152,7 @@ export function buildActionCandidates(input: ActionInput): ActionCandidate[] {
       type: "profile_unknown",
       priority: 40,
       title: `내 정보 ${unknownFields.length}개 채우기`,
-      reason: `${unknownFields.join(", ")}을 입력하면 자격 판정 정확도가 올라가요.`,
+      reason: `${unknownFields.join(", ")}을 채우면 판정이 더 정확해져요.`,
       cta: "내 정보 열기",
       deepLink: `/app/me`,
       facts: { count: unknownFields.length, fields: unknownFields.join(", ") },
@@ -165,8 +165,8 @@ export function buildActionCandidates(input: ActionInput): ActionCandidate[] {
       candidateId: "widen_radius",
       type: "widen_radius",
       priority: 35,
-      title: "반경을 조금 넓혀보기",
-      reason: `반경 ${input.radiusKm}km 안에 조건에 맞는 매물이 없어요. 0.5km 넓히면 후보가 생길 수 있습니다.`,
+      title: "반경 조금 넓혀보기",
+      reason: `반경 ${input.radiusKm}km 안에 맞는 매물이 없어요. 0.5km 넓히면 후보가 생길 수 있어요.`,
       cta: "탐색 열기",
       deepLink: `/app/explore`,
       facts: { radiusKm: input.radiusKm },
@@ -182,7 +182,7 @@ export function buildActionCandidates(input: ActionInput): ActionCandidate[] {
         type: "new_listing",
         priority: 30,
         title: `조건에 맞는 매물 ${input.listings.length}건 비교하기`,
-        reason: `가장 높은 적합도는 ${best.fit.score}점이에요. 가격과 거리를 나란히 비교해 보세요.`,
+        reason: `최고 적합도 ${best.fit.score}점. 가격과 거리를 비교해 보세요.`,
         cta: "탐색 열기",
         deepLink: `/app/explore`,
         facts: { count: input.listings.length, score: best.fit.score },
@@ -198,7 +198,7 @@ export function buildActionCandidates(input: ActionInput): ActionCandidate[] {
         type: "new_program",
         priority: 28,
         title: `자격 충족 지원사업 ${eligible.length}건 확인하기`,
-        reason: "지금 조건으로 신청할 수 있는 사업부터 준비 순서를 정해 보세요.",
+        reason: "지금 신청할 수 있는 사업부터 준비해 보세요.",
         cta: "지원사업 보기",
         deepLink: "/app/programs",
         facts: { count: eligible.length },
@@ -212,7 +212,7 @@ export function buildActionCandidates(input: ActionInput): ActionCandidate[] {
       type: "profile_unknown",
       priority: 25,
       title: "내 조건과 자격 정보 점검하기",
-      reason: "입력한 조건이 실제 상황과 맞는지 확인하면 추천 정확도가 올라갑니다.",
+      reason: "실제 상황과 맞으면 추천이 더 정확해져요.",
       cta: "내 정보 열기",
       deepLink: "/app/me",
       facts: {},
@@ -248,9 +248,9 @@ export function pickFallbackActions(candidates: ActionCandidate[]): BriefingActi
 
 export function greetingFor(today: string): string {
   const hour = Number(today.length > 0 ? new Date().getHours() : 0);
-  if (hour < 11) return "좋은 아침이에요. 오늘의 집중 브리핑이에요.";
+  if (hour < 11) return "좋은 아침이에요. 오늘의 브리핑이에요.";
   if (hour < 18) return "오늘의 집중 브리핑이에요.";
-  return "오늘 하루도 수고 많았어요. 집중 브리핑이에요.";
+  return "오늘도 수고했어요. 집중 브리핑이에요.";
 }
 
 export type { ActionCandidateType };

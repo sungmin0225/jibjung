@@ -51,7 +51,7 @@ export function DDayBadge({ dDay }: { dDay: number | null }) {
 export function FreshnessBadge({ asOf, label }: { asOf: string; label: string }) {
   const days = Math.floor((Date.now() - new Date(`${asOf}T00:00:00+09:00`).getTime()) / 86400000);
   const cls = days <= 7 ? "badge badge-ok" : days <= 30 ? "badge badge-warn" : "badge badge-neutral";
-  const text = days <= 7 ? `${asOf} 기준` : days <= 30 ? `${asOf} 기준, 갱신 확인 필요` : `${asOf} 기준, 오래된 정보`;
+  const text = days <= 7 ? `${asOf} 기준` : days <= 30 ? `${asOf} 기준, 갱신 필요` : `${asOf} 기준, 오래된 정보`;
   return (
     <span className={cls}>
       <span aria-hidden>●</span>

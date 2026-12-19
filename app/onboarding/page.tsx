@@ -215,7 +215,7 @@ export default function OnboardingPage() {
             </div>
 
             <div className="mt-4">
-              <span className="field-label">건물 유형 (선택하지 않으면 전체)</span>
+              <span className="field-label">건물 유형 (미선택 시 전체)</span>
               <div className="flex flex-wrap gap-2">
                 {(
                   [
@@ -266,7 +266,7 @@ export default function OnboardingPage() {
           <section className="card card-pad">
             <h1 className="text-lg font-bold text-navy-900">나는 누구인가요?</h1>
             <p className="mt-1 text-[12px] text-slate-500">
-              모르는 항목은 비워 두셔도 됩니다. 비운 항목은 판정에서 확인 필요로 표시됩니다.
+              모르면 비워 두세요. 판정에 확인 필요로 표시됩니다.
             </p>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -494,7 +494,7 @@ export default function OnboardingPage() {
                 <p className="text-xl font-extrabold text-navy-800">{preview ? `${preview.listings}건` : "..."}</p>
               </div>
               <div className="rounded-xl bg-ok-soft p-3">
-                <p className="text-[11px] text-slate-500">자격 충족 또는 가능성 높음</p>
+                <p className="text-[11px] text-slate-500">자격 충족, 가능성 높음</p>
                 <p className="text-xl font-extrabold text-ok">{preview ? `${preview.programs}건` : "..."}</p>
               </div>
               <div className="rounded-xl bg-panel p-3">

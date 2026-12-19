@@ -72,11 +72,11 @@ export function fitScore(
   }
   if (tags.includes("violation_building")) {
     penalty += 20;
-    chips.push("위반건축물 표시 있음");
+    chips.push("위반건축물 표시");
   }
   if (tags.includes("high_fee")) {
     penalty += 5;
-    chips.push("관리비 높은 편");
+    chips.push("관리비 높음");
   }
 
   const score = Math.round(

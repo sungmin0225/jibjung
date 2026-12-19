@@ -67,7 +67,7 @@ export default function AnalyzePage() {
     setResult(null);
     setSaved(false);
     setStep("confirm");
-    setStatusMessage("샘플 매물 정보를 불러왔습니다. 값을 확인하고 분석하세요.");
+    setStatusMessage("샘플 매물을 불러왔습니다. 값을 확인하고 분석하세요.");
   };
 
   useEffect(() => {
@@ -84,7 +84,7 @@ export default function AnalyzePage() {
   const fetchPreview = async () => {
     if (!url.trim()) return;
     setBusy(true);
-    setStatusMessage("링크에서 제목과 설명을 가져오는 중입니다.");
+    setStatusMessage("링크 읽는 중입니다.");
     try {
       const response = await fetch("/api/og-preview", {
         method: "POST",
@@ -97,12 +97,12 @@ export default function AnalyzePage() {
         const merged = [preview.title, preview.description].filter(Boolean).join("\n");
         setText((current) => (current ? `${current}\n${merged}` : merged));
         setSourceKind("url");
-        setStatusMessage("링크 설명을 가져왔습니다. 내용을 확인한 뒤 분석하세요. 설명이 부족하면 매물 설명을 직접 붙여넣어 주세요.");
+        setStatusMessage("링크 설명을 가져왔습니다. 확인 후 분석하세요. 부족하면 설명을 직접 붙여넣으세요.");
       } else {
-        setStatusMessage("링크에서 정보를 충분히 가져오지 못했습니다. 매물 설명을 복사해 붙여넣어 주세요.");
+        setStatusMessage("링크 정보가 부족합니다. 매물 설명을 붙여넣어 주세요.");
       }
     } catch {
-      setStatusMessage("링크를 읽지 못했습니다. 매물 설명을 복사해 붙여넣어 주세요.");
+      setStatusMessage("링크를 읽지 못했습니다. 매물 설명을 붙여넣어 주세요.");
     } finally {
       setBusy(false);
     }
@@ -119,13 +119,13 @@ export default function AnalyzePage() {
     setActiveSampleId(null);
     if (sourceKind !== "url") setSourceKind("text");
     setStep("confirm");
-    setStatusMessage("추출한 값을 확인해 주세요. 틀린 값은 직접 고칠 수 있습니다.");
+    setStatusMessage("추출한 값을 확인하세요. 틀리면 직접 고칠 수 있습니다.");
   };
 
   const runAnalysis = async () => {
     if (!extracted) return;
     setBusy(true);
-    setStatusMessage("규칙 엔진이 적합도, 대출, 위험 신호를 계산하고 있습니다.");
+    setStatusMessage("적합도, 대출, 위험 신호 계산 중입니다.");
     try {
       const response = await fetch("/api/analyze-listing", {
         method: "POST",
@@ -144,9 +144,9 @@ export default function AnalyzePage() {
       }
       setResult(payload.result);
       setStep("result");
-      setStatusMessage(payload.result.mode === "llm" ? "AI가 설명을 더해 분석을 마쳤습니다." : "규칙 기반으로 분석을 마쳤습니다.");
+      setStatusMessage(payload.result.mode === "llm" ? "AI 설명까지 더해 분석을 마쳤습니다." : "규칙 기반으로 분석을 마쳤습니다.");
     } catch {
-      setStatusMessage("분석 요청이 실패했습니다. 네트워크를 확인하고 다시 시도해 주세요.");
+      setStatusMessage("요청에 실패했습니다. 네트워크 확인 후 다시 시도해 주세요.");
     } finally {
       setBusy(false);
     }
@@ -199,7 +199,7 @@ export default function AnalyzePage() {
               </button>
             </div>
             <p className="mt-1 text-[11px] text-slate-500">
-              사용자가 입력한 한 페이지의 제목과 설명만 읽습니다. 로그인 우회나 링크 추적은 하지 않습니다.
+              입력한 페이지의 제목과 설명만 읽습니다. 로그인 우회, 링크 추적 없음.
             </p>
 
             <label className="field-label mt-4" htmlFor="listing-text">
@@ -228,7 +228,7 @@ export default function AnalyzePage() {
 
           <section className="card card-pad">
             <h2 className="section-title">샘플 매물로 분석해보기</h2>
-            <p className="mt-1 text-[12px] text-slate-500">위험 신호가 들어 있는 데모 매물입니다. 클릭하면 확인 화면으로 넘어갑니다.</p>
+            <p className="mt-1 text-[12px] text-slate-500">위험 신호가 담긴 데모 매물입니다. 누르면 확인 화면으로 넘어갑니다.</p>
             <ul className="mt-2 space-y-2">
               {samples.map((listing) => (
                 <li key={listing.id}>
@@ -280,7 +280,7 @@ export default function AnalyzePage() {
           <section className="card card-pad">
             <h2 className="section-title">추출 결과 확인</h2>
             <p className="mt-1 text-[12px] text-slate-500">
-              자동 추출 값입니다. 틀린 값은 고쳐 주세요. 이 단계가 잘못된 분석을 막는 첫 번째 방어선입니다.
+              자동 추출 값입니다. 틀린 값은 고쳐 주세요. 정확한 분석의 첫 단계입니다.
             </p>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">
               <label className="block">
@@ -320,7 +320,7 @@ export default function AnalyzePage() {
                 />
               </label>
               <label className="block">
-                <span className="field-label">매매 시세 (만 원, 알면 입력)</span>
+                <span className="field-label">매매 시세 (만 원, 선택)</span>
                 <input
                   type="number"
                   className="input"

@@ -71,7 +71,7 @@ export default function ExplorePage() {
   }, [derived]);
 
   if (loading || !derived) {
-    return <div className="p-6 text-sm text-slate-500">조건에 맞는 매물을 계산하는 중입니다.</div>;
+    return <div className="p-6 text-sm text-slate-500">매물 계산 중입니다.</div>;
   }
 
   const centerStations = derived.data.stations.filter((s) => conditions.anchors.includes(s.id));
@@ -166,7 +166,7 @@ export default function ExplorePage() {
         {showFilters ? (
           <div className="mt-3 grid gap-3 border-t border-line pt-3 sm:grid-cols-2">
             <div>
-              <span className="field-label">기준역 (최대 3곳, 중심 칩은 한 곳으로 바뀝니다)</span>
+              <span className="field-label">기준역 (최대 3곳, 중심은 1곳)</span>
               <div className="flex flex-wrap gap-1.5">
                 {derived.data.stations.map((station) => {
                   const active = conditions.anchors.includes(station.id);
@@ -237,7 +237,7 @@ export default function ExplorePage() {
               </div>
             </div>
             <div>
-              <span className="field-label">건물 유형 전체로 두려면 선택을 모두 해제하세요</span>
+              <span className="field-label">건물 유형 (모두 해제하면 전체)</span>
               <div className="flex flex-wrap gap-1.5">
                 {Object.entries(BUILDING_LABELS).map(([code, label]) => {
                   const active = conditions.buildingTypes.includes(code as never);
@@ -294,7 +294,7 @@ export default function ExplorePage() {
               <p className="text-sm font-semibold text-navy-800">반경 {conditions.radiusKm}km 안에 조건에 맞는 매물이 없습니다.</p>
               {widenCount > 0 ? (
                 <>
-                  <p className="mt-1 text-[12px] text-slate-600">반경을 0.5km 넓히면 {widenCount}건이 보입니다.</p>
+                  <p className="mt-1 text-[12px] text-slate-600">0.5km 넓히면 {widenCount}건이 보입니다.</p>
                   <button
                     type="button"
                     className="btn btn-primary btn-sm mt-3"
@@ -304,7 +304,7 @@ export default function ExplorePage() {
                   </button>
                 </>
               ) : (
-                <p className="mt-1 text-[12px] text-slate-600">예산을 조금 올리거나 건물 유형을 전체로 바꿔 보세요.</p>
+                <p className="mt-1 text-[12px] text-slate-600">예산을 올리거나 건물 유형을 전체로 바꿔 보세요.</p>
               )}
             </div>
           ) : (
@@ -342,8 +342,7 @@ export default function ExplorePage() {
           <div className="mt-3 card p-3">
             <p className="text-[12px] font-bold text-navy-900">{centerName} 반경 {conditions.radiusKm}km 참고 시세</p>
             <p className="mt-0.5 text-[11px] text-slate-500">
-              실거래 통계 기준일 {derived.data.meta.tradesAsOf}. 개별 매물 가격이 아닙니다. 중심역을 바꾸면 이 카드도 바로
-              갱신됩니다.
+              실거래 통계 {derived.data.meta.tradesAsOf} 기준. 개별 매물 가격 아님. 중심역을 바꾸면 바로 갱신됩니다.
             </p>
             <ul className="mt-2 space-y-1 text-[12px]">
               {marketRows.map((row) => (
@@ -359,7 +358,7 @@ export default function ExplorePage() {
       </div>
 
       <p className="mt-4 text-[11px] text-slate-400">
-        지도 타일 © OpenStreetMap contributors. 매물 좌표는 법정동 안 임의 위치로 만든 가상 좌표입니다.
+        지도 © OpenStreetMap contributors. 매물 위치는 법정동 안 가상 좌표입니다.
       </p>
     </div>
   );

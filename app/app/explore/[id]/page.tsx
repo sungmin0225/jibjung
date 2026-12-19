@@ -19,7 +19,7 @@ export default function ListingDetailPage() {
   const savedListings = useAppStore((s) => s.savedListings);
   const toggleSavedListing = useAppStore((s) => s.toggleSavedListing);
 
-  if (!data) return <div className="p-6 text-sm text-slate-500">매물을 불러오는 중입니다.</div>;
+  if (!data) return <div className="p-6 text-sm text-slate-500">매물 불러오는 중입니다.</div>;
   const listing = data.listings.find((l) => l.id === id);
   if (!listing) {
     return (
@@ -45,14 +45,14 @@ export default function ListingDetailPage() {
   if (listing.scenarioTags.includes("high_jeonse_ratio")) {
     riskNotes.push({
       title: "전세가율 확인 필요",
-      body: `참고 매매 시세 ${fmtMoney(listing.marketSalePriceRef ?? 0)} 대비 보증금 비율이 ${saleRatio ?? "?"}%입니다. 등기부등본과 시세를 함께 확인하세요.`,
+      body: `보증금이 참고 매매 시세 ${fmtMoney(listing.marketSalePriceRef ?? 0)}의 ${saleRatio ?? "?"}%입니다. 등기부등본과 시세를 함께 확인하세요.`,
       level: "high",
     });
   }
   if (listing.scenarioTags.includes("violation_building")) {
     riskNotes.push({
       title: "위반건축물 표시 의심",
-      body: "건축물대장에서 위반건축물 표시를 확인해야 합니다. 대출과 보증보험이 제한될 수 있습니다.",
+      body: "건축물대장에서 확인하세요. 대출, 보증보험이 제한될 수 있습니다.",
       level: "high",
     });
   }
@@ -60,13 +60,13 @@ export default function ListingDetailPage() {
     riskNotes.push({ title: "특약 문구 주의", body: listing.specialTerms[0] ?? "특약 문구를 확인하세요.", level: "medium" });
   }
   if (listing.scenarioTags.includes("high_fee")) {
-    riskNotes.push({ title: "관리비 높은 편", body: `관리비 ${listing.maintenanceFee}만 원입니다. 포함 항목을 확인하세요.`, level: "low" });
+    riskNotes.push({ title: "관리비 높은 편", body: `관리비 ${listing.maintenanceFee}만 원. 포함 항목을 확인하세요.`, level: "low" });
   }
   if (listing.scenarioTags.includes("low_price_vs_market")) {
-    riskNotes.push({ title: "시세보다 낮은 보증금", body: "저렴한 이유를 중개사에게 확인해야 합니다.", level: "medium" });
+    riskNotes.push({ title: "시세보다 낮은 보증금", body: "싼 이유를 중개사에게 확인하세요.", level: "medium" });
   }
   if (riskNotes.length === 0) {
-    riskNotes.push({ title: "두드러진 위험 신호 없음", body: "그래도 계약 전 등기부등본과 건축물대장 확인은 필요합니다.", level: "low" });
+    riskNotes.push({ title: "두드러진 위험 신호 없음", body: "계약 전 등기부등본, 건축물대장은 꼭 확인하세요.", level: "low" });
   }
 
   return (
@@ -127,7 +127,7 @@ export default function ListingDetailPage() {
                 <p className="font-semibold text-navy-800">{fmtDistance(listing.nearestStation.distanceM)}</p>
               </div>
               <div className="rounded-lg bg-panel p-2">
-                <p className="text-slate-500">전세가율 참고</p>
+                <p className="text-slate-500">전세가율(참고)</p>
                 <p className="font-semibold text-navy-800">{saleRatio !== null ? `${saleRatio}%` : "확인 필요"}</p>
               </div>
             </div>
@@ -148,7 +148,7 @@ export default function ListingDetailPage() {
           </section>
 
           <section className="card card-pad">
-            <h2 className="section-title">이 매물의 설명</h2>
+            <h2 className="section-title">매물 설명</h2>
             <p className="mt-2 whitespace-pre-line text-[13px] leading-relaxed text-slate-700">{listing.description}</p>
             {listing.specialTerms.length > 0 ? (
               <div className="mt-3 rounded-xl border border-line p-3">
@@ -200,7 +200,7 @@ export default function ListingDetailPage() {
                   />
                 </div>
                 <p className="mt-1 text-[11px] text-slate-500">
-                  표본 {market.sampleCount}건, 기준일 {market.asOf}. 개별 매물의 감정가가 아닙니다.
+                  표본 {market.sampleCount}건, {market.asOf} 기준. 감정가 아님.
                 </p>
               </>
             ) : (
@@ -209,11 +209,11 @@ export default function ListingDetailPage() {
           </section>
 
           <section className="card card-pad">
-            <h2 className="section-title">이 매물로 할 수 있는 일</h2>
+            <h2 className="section-title">다음 할 일</h2>
             <ul className="mt-2 space-y-1.5 text-[12px] text-slate-600">
-              <li>AI 정밀 분석으로 예상 대출과 자기자금, 중개사 질문을 확인합니다.</li>
-              <li>찜해 두면 홈 브리핑에 위험 확인 후보로 올라갑니다.</li>
-              <li>지원사업 탭에서 이 보증금으로 쓸 수 있는 대출을 확인합니다.</li>
+              <li>AI 정밀 분석으로 예상 대출, 자기자금, 중개사 질문을 확인합니다.</li>
+              <li>찜하면 홈 브리핑의 위험 확인 후보에 올라갑니다.</li>
+              <li>이 보증금으로 쓸 수 있는 대출을 지원사업 탭에서 확인합니다.</li>
             </ul>
             <Link href="/app/programs" className="btn btn-secondary btn-sm mt-3 w-full">
               지원사업 보기

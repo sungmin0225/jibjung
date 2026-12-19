@@ -9,13 +9,13 @@ export default function DocsPage() {
   const vault = useAppStore((s) => s.vault);
   const setVaultEntry = useAppStore((s) => s.setVaultEntry);
 
-  if (!hydrated || !derived) return <div className="p-6 text-sm text-slate-500">서류 보관함을 불러오는 중입니다.</div>;
+  if (!hydrated || !derived) return <div className="p-6 text-sm text-slate-500">서류 보관함 불러오는 중입니다.</div>;
 
   return (
     <div className="px-4 py-4 lg:px-0">
       <h1 className="text-lg font-extrabold text-navy-900">서류 보관함</h1>
       <p className="mt-1 text-[12px] text-slate-500">
-        서류 이름과 발급일만 저장합니다. 파일 업로드는 받지 않으며, 체크리스트의 보유 서류는 자동으로 체크됩니다.
+        서류 이름과 발급일만 저장합니다. 파일 업로드는 받지 않고, 보유 서류는 체크리스트에 자동 체크됩니다.
       </p>
 
       <ul className="mt-3 space-y-2">
@@ -63,8 +63,7 @@ export default function DocsPage() {
       </ul>
 
       <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
-        발급일은 유효기간이 지난 서류를 알려드리기 위한 정보입니다. 공고마다 요구하는 서류와 유효기간이 다를 수 있으니
-        신청 전 공고 원문을 확인하세요.
+        발급일로 유효기간 지난 서류를 알려드립니다. 공고마다 요구 서류와 유효기간이 다르니 신청 전 원문을 확인하세요.
       </p>
     </div>
   );
