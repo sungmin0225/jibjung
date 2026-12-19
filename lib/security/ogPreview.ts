@@ -1,7 +1,7 @@
 import { checkPublicUrl } from "@/lib/security/ssrf";
 import type { OgPreview } from "@/lib/types";
 
-const UA = "JibJungBot/0.1 (metadata preview; +https://jibjung-demo.vercel.app/about)";
+const UA = "ZipJungBot/0.1 (metadata preview; +https://jibjung-demo.vercel.app/about)";
 const MAX_BYTES = 512 * 1024;
 
 function extractMeta(html: string, property: string): string | undefined {

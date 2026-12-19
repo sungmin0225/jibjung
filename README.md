@@ -1,4 +1,4 @@
-# 집중 (JibJung)
+# 집중 (ZipJung)
 
 내 집 찾기에 집중. 내 주거 조건을 한 번 입력하면 나를 중심으로 매물과 주택 지원사업이 모여, 반경 탐색, 자격 판정, 매물 분석, 다음 행동 브리핑까지 안내하는 주거 탐색 웹앱 MVP입니다.
 
@@ -12,7 +12,7 @@
 ## 브랜드
 
 - **로고**: 시안 1번 `모던 맵 멀티` — 딥 네이비 라운드 타일 위에 앰버 골드 집 모양 핀(가운데)을 중심으로 민트·스카이 블루 핀이 뒤로 겹쳐 있는 3D 지도 핀 클러스터. 원본은 `downloads/jibjung-logo-multi-1.png`이고, `scripts/gen-brand-assets.py`가 규격별 파일을 만든다.
-  - 헤더·랜딩: `components/common/Logo.tsx`가 `/brand/jibjung-logo.png`(512×512)를 워드마크 `집중 JibJung`과 함께 쓴다.
+  - 헤더·랜딩: `components/common/Logo.tsx`가 `/brand/jibjung-logo.png`(512×512)를 워드마크 `집중 ZipJung`과 함께 쓴다.
   - 파비콘·앱 아이콘: `app/favicon.ico`, `app/icon.png`(192), `app/apple-icon.png`(180, 둥근 모서리를 네이비로 채움), `app/manifest.ts`, `public/brand/icon-192.png`, `public/brand/icon-maskable-512.png`
   - 공유 이미지: `app/opengraph-image.png`(1200×630)와 `app/opengraph-image.alt.txt`. `npm run gen:brand`로 다시 만든다.
 - **색**: 딥 네이비 `#0F172A` / `#1E293B` 바탕, 메인 포인트 앰버 골드 `#F59E0B` / `#FBBF24`, 서브 포인트 민트 `#2DD4BF`(로고 중간 핀)와 스카이 블루 `#38BDF8`(로고 뒤 핀). 토큰은 `app/globals.css`의 `@theme`에 있습니다.

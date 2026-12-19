@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "집중 (JibJung) - 내 집 찾기에 집중",
+    name: "집중 (ZipJung) - 내 집 찾기에 집중",
     short_name: "집중",
     description: "나를 중심으로 매물과 주택 지원사업이 모이는 주거 탐색 웹앱",
     start_url: "/",

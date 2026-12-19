@@ -2,7 +2,7 @@
   "name": "jibjung",
   "version": "0.1.0",
   "private": true,
-  "description": "집중 (JibJung) - 내 조건 중심 주거 탐색 웹앱 MVP",
+  "description": "집중 (ZipJung) - 내 조건 중심 주거 탐색 웹앱 MVP",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
