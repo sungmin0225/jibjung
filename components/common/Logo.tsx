@@ -46,7 +46,7 @@ export function Logo({
               tone === "dark" ? "text-navy-200" : "text-slate-400"
             }`}
           >
-            ZipJung
+            Zip-ing
           </span>
         ) : null}
       </span>

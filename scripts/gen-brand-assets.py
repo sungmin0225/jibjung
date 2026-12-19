@@ -1,4 +1,4 @@
-"""집중(ZipJung) 로고 이미지에서 앱 아이콘·파비콘·OG 이미지를 만든다.
+"""집중(Zip-ing) 로고 이미지에서 앱 아이콘·파비콘·OG 이미지를 만든다.
 
 원본: downloads/jibjung-logo-multi-1.png (시안 1 · 모던 맵 멀티, 1024x1024 RGBA)
 사용 예: python3 scripts/gen-brand-assets.py --source ../downloads/jibjung-logo-multi-1.png
@@ -91,7 +91,7 @@ def build_og(src: Image.Image, fonts_dir: str) -> Image.Image:
 
     # 작은 영문 아이브로우
     eyebrow_font = load_font(fonts_dir, "bold", 24)
-    draw_tracked(draw, (tx, 168), "ZIPJUNG", eyebrow_font, SLATE_400, 9)
+    draw_tracked(draw, (tx, 168), "ZIP-ING", eyebrow_font, SLATE_400, 9)
 
     # 제목: 집(흰색) + 중(앰버)
     title_font = load_font(fonts_dir, "extra", 128)
@@ -152,7 +152,7 @@ def main():
     og = build_og(src, args.fonts)
     og.save(os.path.join(app_dir, "opengraph-image.png"), optimize=True)
     with open(os.path.join(app_dir, "opengraph-image.alt.txt"), "w", encoding="utf-8") as f:
-        f.write("집중 (ZipJung) 로고. 딥 네이비 바탕 위에 앰버 골드 집 모양 핀을 중심으로 에메랄드 민트와 스카이 블루 핀이 겹친 3D 지도 핀 클러스터와 '집중 - 내 집 찾기에 집중' 문구.\n")
+        f.write("집중 (Zip-ing) 로고. 딥 네이비 바탕 위에 앰버 골드 집 모양 핀을 중심으로 에메랄드 민트와 스카이 블루 핀이 겹친 3D 지도 핀 클러스터와 '집중 - 내 집 찾기에 집중' 문구.\n")
 
     print("생성 완료:")
     for path in [

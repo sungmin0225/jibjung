@@ -4,7 +4,7 @@ import { DISCLAIMER_TEXT } from "@/lib/constants";
 import { META } from "@/lib/data/server";
 
 export const metadata = {
-  title: "집중 (ZipJung) 소개와 데이터 출처",
+  title: "집중 (Zip-ing) 소개와 데이터 출처",
 };
 
 export default function AboutPage() {
@@ -20,7 +20,7 @@ export default function AboutPage() {
       </header>
 
       <main className="mx-auto max-w-3xl px-4 py-6">
-        <h1 className="text-2xl font-extrabold text-navy-900">집중 (ZipJung)</h1>
+        <h1 className="text-2xl font-extrabold text-navy-900">집중 (Zip-ing)</h1>
         <p className="mt-1 text-[13px] text-slate-500">내 집 찾기에 집중</p>
 
         <section className="mt-5 card card-pad">
