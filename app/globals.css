@@ -370,7 +370,7 @@ button {
     min-height: 44px;
   }
   .btn-sm {
-    min-height: 40px;
+    min-height: 44px;
     padding: 8px 12px;
   }
   .chip-button {
@@ -401,7 +401,8 @@ button {
   font-family: var(--font-sans);
   z-index: 0;
 }
-.leaflet-container.map-picking {
+.leaflet-container.map-picking,
+.leaflet-container.map-picking .leaflet-interactive {
   cursor: crosshair;
 }
 

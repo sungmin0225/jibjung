@@ -34,7 +34,7 @@ export function Logo({
   const markClass = size === "sm" ? "h-7 w-7" : "h-8 w-8";
   const wordClass = size === "sm" ? "text-[17px]" : "text-lg";
   return (
-    <Link href={href} className="flex items-center gap-2" aria-label="집중 홈으로">
+    <Link href={href} className="-my-2 flex min-h-11 items-center gap-2 py-2" aria-label="집중 홈으로">
       <LogoMark className={markClass} />
       <span className="flex items-baseline gap-1.5">
         <span className={`${wordClass} font-extrabold tracking-tight ${tone === "dark" ? "text-white" : "text-navy-900"}`}>

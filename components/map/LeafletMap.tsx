@@ -79,6 +79,22 @@ function PickHandler({ allStations, onPick }: { allStations: Station[]; onPick: 
   return null;
 }
 
+/**
+ * react-leaflet의 MapContainer는 마운트 시점의 className만 컨테이너에 반영하므로,
+ * 고르기 모드가 바뀔 때마다 Leaflet 컨테이너 DOM에 직접 클래스를 붙이고 뗀다.
+ */
+function PickModeClass({ active }: { active: boolean }) {
+  const map = useMap();
+  useEffect(() => {
+    const container = map.getContainer();
+    container.classList.toggle("map-picking", active);
+    return () => {
+      container.classList.remove("map-picking");
+    };
+  }, [active, map]);
+  return null;
+}
+
 export default function LeafletMap({
   stations,
   allStations = [],
@@ -109,11 +125,12 @@ export default function LeafletMap({
       center={center}
       zoom={zoom}
       scrollWheelZoom={false}
-      className={pickMode ? "map-picking h-full w-full" : "h-full w-full"}
+      className="h-full w-full"
       attributionControl
     >
       <TileLayer url={TILE_URL} attribution={TILE_ATTRIBUTION} maxZoom={19} />
       <ViewController center={center} zoom={zoom} />
+      <PickModeClass active={pickMode} />
       {pickMode && onPickStation ? <PickHandler allStations={allStations} onPick={onPickStation} /> : null}
       {active.map((station) => (
         <Circle
