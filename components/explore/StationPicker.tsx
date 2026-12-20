@@ -83,8 +83,8 @@ export function StationPicker({
           <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" strokeLinejoin="round" />
           <circle cx="12" cy="10" r="2.4" />
         </svg>
-        <span className="max-w-[190px] truncate">{label}</span>
-        <span className="text-[10px] font-semibold text-amber-700">중심 변경</span>
+        <span className="max-w-[150px] truncate sm:max-w-[210px]">{label}</span>
+        <span className="shrink-0 text-[10px] font-semibold text-amber-700">중심 변경</span>
         <svg
           width="12"
           height="12"

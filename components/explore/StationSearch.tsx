@@ -144,7 +144,8 @@ export function StationSearch({
                           {stationLabel(station)}
                         </span>
                         <span className="block text-[10px] text-slate-500">
-                          {station.region ?? "서울"} {station.area ?? ""}
+                          {station.region ?? "서울"}
+                          {station.area && station.area !== station.region ? ` ${station.area}` : ""}
                         </span>
                       </span>
                       {selected ? <span className="badge badge-brand">선택됨</span> : null}
