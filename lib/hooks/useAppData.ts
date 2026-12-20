@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ALL_STATIONS } from "@/lib/data/koreanStations";
 import type { Listing, MarketStat, Program, Station } from "@/lib/types";
 
 export type DocDef = { docId: string; name: string; validDays?: number; note?: string };
@@ -36,9 +37,8 @@ async function fetchJson<T>(path: string): Promise<T> {
 function loadData(): Promise<AppData> {
   if (cache) return cache;
   cache = (async () => {
-    const [listings, stations, programs, docs, stats, meta] = await Promise.all([
+    const [listings, programs, docs, stats, meta] = await Promise.all([
       fetchJson<{ listings: Listing[] }>("/data/listings/sample.json"),
-      fetchJson<{ stations: Station[] }>("/data/stations.json"),
       fetchJson<{ programs: Program[] }>("/data/programs/programs.json"),
       fetchJson<{ docs: DocDef[] }>("/data/docs.json"),
       fetchJson<{ stats: MarketStat[] }>("/data/trades/stats.json"),
@@ -46,7 +46,7 @@ function loadData(): Promise<AppData> {
     ]);
     return {
       listings: listings.listings,
-      stations: stations.stations,
+      stations: ALL_STATIONS,
       programs: programs.programs,
       docs: docs.docs,
       stats: stats.stats,

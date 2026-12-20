@@ -5,6 +5,8 @@ import Link from "next/link";
 import { MapPanel } from "@/components/map/MapPanel";
 import { ListingCard } from "@/components/listing/ListingCard";
 import { StationPicker } from "@/components/explore/StationPicker";
+import { StationMultiSelect } from "@/components/explore/StationMultiSelect";
+import { PRESET_STATION_IDS, stationLabel } from "@/lib/data/koreanStations";
 import { FreshnessBadge } from "@/components/common/Badges";
 import { useDerived } from "@/lib/hooks/useDerived";
 import { useAppStore } from "@/lib/store/useAppStore";
@@ -21,6 +23,8 @@ export default function ExplorePage() {
   const setConditions = useAppStore((s) => s.setConditions);
   const savedListings = useAppStore((s) => s.savedListings);
   const toggleSavedListing = useAppStore((s) => s.toggleSavedListing);
+  const recentStations = useAppStore((s) => s.recentStations ?? []);
+  const addRecentStation = useAppStore((s) => s.addRecentStation);
   const [sort, setSort] = useState<SortKey>("fit");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [showFilters, setShowFilters] = useState(false);
@@ -75,10 +79,12 @@ export default function ExplorePage() {
   }
 
   const centerStations = derived.data.stations.filter((s) => conditions.anchors.includes(s.id));
-  const centerName = centerStations.length === 0 ? "기준역" : centerStations.length === 1 ? centerStations[0]!.name : `${centerStations[0]!.name} 외 ${centerStations.length - 1}곳`;
+  const centerName = centerStations.length === 0 ? "기준역" : centerStations.length === 1 ? stationLabel(centerStations[0]!) : `${stationLabel(centerStations[0]!)} 외 ${centerStations.length - 1}곳`;
+  const hasDemoAnchor = conditions.anchors.some((id) => (PRESET_STATION_IDS as readonly string[]).includes(id));
 
   const changeCenter = (stationId: string) => {
     setConditions({ anchors: [stationId] });
+    addRecentStation(stationId);
     setSelectedId(null);
     setPickerOpen(false);
     setPickMode(false);
@@ -110,6 +116,7 @@ export default function ExplorePage() {
           <StationPicker
             stations={derived.data.stations}
             anchors={conditions.anchors}
+            recentIds={recentStations}
             radiusKm={conditions.radiusKm}
             open={pickerOpen}
             picking={pickMode}
@@ -167,28 +174,11 @@ export default function ExplorePage() {
           <div className="mt-3 grid gap-3 border-t border-line pt-3 sm:grid-cols-2">
             <div>
               <span className="field-label">기준역 (최대 3곳, 중심은 1곳)</span>
-              <div className="flex flex-wrap gap-1.5">
-                {derived.data.stations.map((station) => {
-                  const active = conditions.anchors.includes(station.id);
-                  return (
-                    <button
-                      key={station.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() =>
-                        setConditions({
-                          anchors: active
-                            ? conditions.anchors.filter((id) => id !== station.id)
-                            : [...conditions.anchors, station.id].slice(0, 3),
-                        })
-                      }
-                      className={`btn btn-sm ${active ? "btn-selected" : "btn-secondary"}`}
-                    >
-                      {station.name}
-                    </button>
-                  );
-                })}
-              </div>
+              <StationMultiSelect
+                anchors={conditions.anchors}
+                onChange={(next) => setConditions({ anchors: next })}
+                searchTestId="explore-station-search"
+              />
             </div>
             <div>
               <span className="field-label">방 수</span>
@@ -304,7 +294,11 @@ export default function ExplorePage() {
                   </button>
                 </>
               ) : (
-                <p className="mt-1 text-[12px] text-slate-600">예산을 올리거나 건물 유형을 전체로 바꿔 보세요.</p>
+                <p className="mt-1 text-[12px] text-slate-600">
+                  {hasDemoAnchor
+                    ? "예산을 올리거나 건물 유형을 전체로 바꿔 보세요."
+                    : "선택한 기준역 주변에는 데모 샘플 매물이 없습니다. 샘플 매물은 신도림, 영등포구청, 당산, 사당, 홍대입구 주변에만 있어요."}
+                </p>
               )}
             </div>
           ) : (
@@ -351,7 +345,11 @@ export default function ExplorePage() {
                   <span className="font-semibold text-navy-800">중위 {fmtMoneyShort(row.value)}</span>
                 </li>
               ))}
-              {marketRows.length === 0 ? <li className="text-slate-500">표시할 통계가 없습니다.</li> : null}
+              {marketRows.length === 0 ? (
+                <li className="text-slate-500">
+                  {hasDemoAnchor ? "표시할 통계가 없습니다." : "이 기준역은 데모 시세 통계가 없습니다. 샘플 통계는 신도림, 영등포구청, 당산, 사당, 홍대입구에만 있어요."}
+                </li>
+              ) : null}
             </ul>
           </div>
         </div>

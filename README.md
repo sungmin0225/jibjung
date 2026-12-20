@@ -29,6 +29,7 @@ npm start          # 프로덕션 서버
 npm test           # 규칙 엔진, 추출기, 스키마 단위 테스트 (vitest)
 npm run typecheck  # 타입 검사
 npm run gen:samples  # 샘플 매물과 시세 통계 재생성
+npm run gen:stations # 전국 도시철도 역 데이터셋(lib/data/stations-korea.json) 재생성
 npm run gen:brand    # 확정 로고에서 파비콘·앱 아이콘·OG 이미지 재생성 (Pillow 필요)
 ```
 
@@ -53,7 +54,7 @@ npm run gen:brand    # 확정 로고에서 파비콘·앱 아이콘·OG 이미�
 | `/` | 랜딩, 샘플 페르소나 3종으로 30초 체험 |
 | `/onboarding` | 3단계 조건 입력 (모름 허용) |
 | `/app` | 홈 브리핑, 이번 주 할 일 3가지 |
-| `/app/explore` | 기준역 반경 탐색, 지도와 리스트, 시세 패널. 상단 중심 위치 칩으로 기준역 5곳을 바로 전환하거나 지도에서 골라 중심을 바꿉니다 |
+| `/app/explore` | 기준역 반경 탐색, 지도와 리스트, 시세 패널. 상단 중심 위치 칩에서 역을 검색해 고르거나, 빠른 선택 칩·지도 클릭으로 중심을 바꿉니다 |
 | `/app/explore/[id]` | 매물 상세와 위험 신호 요약 |
 | `/app/programs` | 지원사업 추천, 내 공고 보드(칸반) |
 | `/app/programs/[id]` | 자격 판정 표, 3줄 요약, 서류 체크리스트 |
@@ -80,13 +81,15 @@ npm run gen:brand    # 확정 로고에서 파비콘·앱 아이콘·OG 이미�
 - `public/data/listings/sample.json`: 가상 매물 250건 (기준역 5곳 x 50건). 위험 시나리오 태그 약 41%.
 - `public/data/programs/programs.json`: 지원사업 18건. 정책대출 4종은 2026-12-18 주택도시기금 공식 상품안내 값이고, 공고형 항목은 데모용 샘플입니다.
 - `public/data/trades/stats.json`: 반경 시세 참고 통계 (데모).
-- `public/data/stations.json`, `docs.json`, `meta.json`: 기준역, 서류 사전, 기준일과 출처.
+- `public/data/stations.json`: 데모 매물·시세가 붙은 대표 기준역 5곳(신도림, 영등포구청, 당산, 사당, 홍대입구)의 메타데이터.
+- `lib/data/stations-korea.json`: 전국 도시철도 859개 역의 이름·지역·노선·위경도. `scripts/build-korean-stations.mjs`가 CC0 원본([nemorize gist](https://gist.github.com/nemorize/ac5f39ff62b6bf82dc496d10c69b2b46))을 정규화하고 빠진 주요 역을 보충해 만든다. 같은 이름의 역은 `교대 (서울 2, 3호선)` / `교대 (부산 1호선, 동해선)`처럼 도시·노선으로 구분한다.
+- `public/data/docs.json`, `meta.json`: 서류 사전, 기준일과 출처.
 
 정책대출 4종의 기준값은 `tests/rules.loan.test.ts`와 `tests/rules.eligibility.test.ts`에서 검증합니다. 순자산 기준은 2026-12-31 접수분까지 3억 4,500만 원(전월세), 2027-01-01 접수분부터 3억 7,400만 원으로 자동 분기합니다.
 
 ## 검증
 
-- 단위 테스트 48건 (`npm test`)
+- 단위 테스트 57건 (`npm test`)
 - `npm run build` 성공
 - 헤드리스 브라우저 검증: `BASE_URL=http://127.0.0.1:3000 SHOT_DIR=/workspace/downloads python3 scripts/e2e-check.py`
   - 모바일 390x844와 데스크톱 1280x800에서 랜딩, 30초 체험, 홈, 탐색(반경 변경, 중심역 칩 전환, 지도에서 중심 고르기), 지원사업(판정 표, 희망 표시), 매물 분석(샘플, 요약 문구, 결과 저장), 내 정보, 서류 보관함을 클릭으로 확인

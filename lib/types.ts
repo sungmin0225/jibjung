@@ -2,10 +2,17 @@ export type DealType = "jeonse" | "monthly" | "sale";
 export type BuildingType = "apt" | "officetel" | "villa" | "house";
 export type RoomsFilter = "any" | "1" | "2" | "3plus";
 
+export type StationRegion = "서울" | "경기" | "인천" | "부산" | "대구" | "대전" | "광주";
+
 export type Station = {
   id: string;
   name: string;
+  /** 검색 결과·칩에 보여 주는 구분 라벨. 예: 교대 (서울 2, 3호선) */
+  label?: string;
+  region?: StationRegion;
   lines: string;
+  area?: string;
+  isDemo?: boolean;
   lat: number;
   lng: number;
   dongs: string[];

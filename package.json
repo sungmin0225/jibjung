@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "gen:samples": "node scripts/gen-samples.mjs",
+    "gen:stations": "node scripts/build-korean-stations.mjs",
     "gen:brand": "python3 scripts/gen-brand-assets.py"
   },
   "dependencies": {

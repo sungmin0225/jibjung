@@ -136,8 +136,8 @@ def run_mobile(browser, results):
     page.locator('[data-testid="station-option-st-dangsan"]').click()
     time.sleep(1.5)
     center_label = page.locator('[data-testid="center-station"]').inner_text()
-    check("당산역" in center_label, f"중심역이 바뀌지 않았습니다: {center_label}")
-    check(page.get_by_text("당산역 반경").count() > 0, "시세 카드 제목이 중심역으로 갱신되지 않았습니다")
+    check("당산" in center_label, f"중심역이 바뀌지 않았습니다: {center_label}")
+    check(page.get_by_text("당산 (서울 2, 9호선) 반경").count() > 0, "시세 카드 제목이 중심역으로 갱신되지 않았습니다")
     results["explore_center"] = center_label
     results["explore_counts_after_center"] = page.get_by_test_id("listing-count").inner_text()
     results["screens"].append(shot(page, "03c-explore-center-dangsan"))
@@ -155,7 +155,7 @@ def run_mobile(browser, results):
     )
     center_after_pick = page.locator('[data-testid="center-station"]').inner_text()
     results["explore_center_after_map_pick"] = center_after_pick
-    check("당산역" not in center_after_pick, f"지도에서 고른 뒤 중심역이 바뀌지 않았습니다: {center_after_pick}")
+    check("당산" not in center_after_pick, f"지도에서 고른 뒤 중심역이 바뀌지 않았습니다: {center_after_pick}")
     results["screens"].append(shot(page, "03e-explore-map-picked"))
 
     # 매물 상세

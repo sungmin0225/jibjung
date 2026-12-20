@@ -44,6 +44,7 @@ type AppState = {
   conditions: Conditions;
   profile: Profile;
   savedListings: string[];
+  recentStations: string[];
   board: Record<string, BoardEntry>;
   checklists: Record<string, Record<string, boolean>>;
   vault: Record<string, DocVaultEntry>;
@@ -58,6 +59,7 @@ type AppState = {
   resetConditions: () => void;
   resetAll: () => void;
   toggleSavedListing: (listingId: string) => void;
+  addRecentStation: (stationId: string) => void;
   setProgramStatus: (programId: string, status: ProgramStatus, reason?: string) => void;
   toggleDoc: (programId: string, docId: string) => void;
   setVaultEntry: (docId: string, entry: DocVaultEntry) => void;
@@ -75,6 +77,7 @@ export const useAppStore = create<AppState>()(
       conditions: PERSONAS[0]?.conditions ?? defaultConditions(),
       profile: PERSONAS[0]?.profile ?? defaultProfile(),
       savedListings: [],
+      recentStations: [],
       board: {},
       checklists: {},
       vault: {},
@@ -106,6 +109,7 @@ export const useAppStore = create<AppState>()(
           conditions: PERSONAS[0]?.conditions ?? defaultConditions(),
           profile: PERSONAS[0]?.profile ?? defaultProfile(),
           savedListings: [],
+          recentStations: [],
           board: {},
           checklists: {},
           vault: {},
@@ -118,6 +122,10 @@ export const useAppStore = create<AppState>()(
           savedListings: state.savedListings.includes(listingId)
             ? state.savedListings.filter((id) => id !== listingId)
             : [...state.savedListings, listingId],
+        })),
+      addRecentStation: (stationId) =>
+        set((state) => ({
+          recentStations: [stationId, ...(state.recentStations ?? []).filter((id) => id !== stationId)].slice(0, 8),
         })),
       setProgramStatus: (programId, status, reason) =>
         set((state) => ({
@@ -164,6 +172,7 @@ export const useAppStore = create<AppState>()(
         conditions: state.conditions,
         profile: state.profile,
         savedListings: state.savedListings,
+        recentStations: state.recentStations,
         board: state.board,
         checklists: state.checklists,
         vault: state.vault,

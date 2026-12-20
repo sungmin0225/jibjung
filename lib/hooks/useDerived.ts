@@ -90,9 +90,13 @@ export function conditionsSummary(conditions: {
   depositMax: number;
   monthlyRentMax: number;
   salePriceMax: number;
-}, stations: Array<{ id: string; name: string }>): string {
+}, stations: Array<{ id: string; name: string; label?: string }>): string {
   const names = conditions.anchors
-    .map((id) => stations.find((s) => s.id === id)?.name ?? id)
+    .map((id) => {
+      const station = stations.find((s) => s.id === id);
+      if (!station) return id;
+      return station.label ?? station.name;
+    })
     .join(", ");
   const deal = { jeonse: "전세", monthly: "월세", sale: "매매" }[conditions.dealType] ?? conditions.dealType;
   const budget =

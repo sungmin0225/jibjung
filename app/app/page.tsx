@@ -255,7 +255,11 @@ export default function HomePage() {
               </p>
             </>
           ) : (
-            <p className="mt-2 text-[12px] text-slate-500">기준역을 고르면 시세가 보입니다.</p>
+            <p className="mt-2 text-[12px] text-slate-500">
+              {conditions.anchors.length > 0
+                ? "이 기준역은 데모 시세 통계가 없습니다. 샘플 통계는 신도림, 영등포구청, 당산, 사당, 홍대입구에만 있어요."
+                : "기준역을 고르면 시세가 보입니다."}
+            </p>
           )}
           <p className="mt-2 text-[11px] text-slate-500">
             내 예산 {fmtMoney(conditions.dealType === "sale" ? conditions.salePriceMax : conditions.depositMax)}

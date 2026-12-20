@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { StationMultiSelect } from "@/components/explore/StationMultiSelect";
 import { ASSET_BANDS, CAR_BANDS, HOUSEHOLD_LABELS, INCOME_BANDS, MARRIAGE_LABELS, SPECIAL_FLAGS } from "@/lib/data/bands";
 import { useDerived, conditionsSummary } from "@/lib/hooks/useDerived";
 import { useAppStore, useHydrated } from "@/lib/store/useAppStore";
@@ -144,29 +145,13 @@ export default function MePage() {
         </div>
 
         <div className="mt-3">
-          <span className="field-label">기준역</span>
-          <div className="flex flex-wrap gap-1.5">
-            {derived.data.stations.map((station) => {
-              const active = conditions.anchors.includes(station.id);
-              return (
-                <button
-                  key={station.id}
-                  type="button"
-                  aria-pressed={active}
-                  className={`btn btn-sm ${active ? "btn-selected" : "btn-secondary"}`}
-                  onClick={() =>
-                    setConditions({
-                      anchors: active
-                        ? conditions.anchors.filter((id) => id !== station.id)
-                        : [...conditions.anchors, station.id].slice(0, 3),
-                    })
-                  }
-                >
-                  {station.name}
-                </button>
-              );
-            })}
-          </div>
+          <span className="field-label">기준역 (최대 3곳)</span>
+          <StationMultiSelect
+            anchors={conditions.anchors}
+            onChange={(anchors) => setConditions({ anchors })}
+            searchTestId="me-station-search"
+            searchPlaceholder="역 이름 검색해서 추가 (예: 교대)"
+          />
         </div>
 
         <div className="mt-3">

@@ -3,7 +3,9 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Logo } from "@/components/common/Logo";
+import { StationMultiSelect } from "@/components/explore/StationMultiSelect";
 import { ASSET_BANDS, CAR_BANDS, HOUSEHOLD_LABELS, INCOME_BANDS, SPECIAL_FLAGS } from "@/lib/data/bands";
+import { stationById, stationLabel } from "@/lib/data/koreanStations";
 import { useAppData } from "@/lib/hooks/useAppData";
 import { PERSONAS } from "@/lib/demo/personas";
 import { useAppStore } from "@/lib/store/useAppStore";
@@ -83,32 +85,17 @@ export default function OnboardingPage() {
         {step === 1 ? (
           <section className="card card-pad">
             <h1 className="text-lg font-bold text-navy-900">어디서, 어떤 집을 찾나요?</h1>
-            <p className="mt-1 text-[12px] text-slate-500">기준역은 최대 3개까지 고를 수 있습니다.</p>
+            <p className="mt-1 text-[12px] text-slate-500">기준역은 검색해서 최대 3곳까지 고를 수 있습니다.</p>
 
             <div className="mt-4">
               <span className="field-label">기준역</span>
-              <div className="flex flex-wrap gap-2">
-                {stationList.map((station) => {
-                  const active = conditions.anchors.includes(station.id);
-                  return (
-                    <button
-                      key={station.id}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() =>
-                        updateConditions({
-                          anchors: active
-                            ? conditions.anchors.filter((id) => id !== station.id)
-                            : [...conditions.anchors, station.id].slice(0, 3),
-                        })
-                      }
-                      className={`btn btn-sm ${active ? "btn-selected" : "btn-secondary"}`}
-                    >
-                      {station.name}
-                    </button>
-                  );
-                })}
-              </div>
+              <StationMultiSelect
+                anchors={conditions.anchors}
+                onChange={(anchors) => updateConditions({ anchors })}
+                searchTestId="onboarding-station-search"
+                searchPlaceholder="역 이름 검색해서 추가 (예: 교대)"
+                hint="검색 결과에서 고르면 기준역 칩으로 추가됩니다. 예: 교대 (서울), 교대 (부산)"
+              />
             </div>
 
             <div className="mt-4">
@@ -508,7 +495,10 @@ export default function OnboardingPage() {
                 <dt className="text-slate-500">기준</dt>
                 <dd className="text-right font-semibold text-navy-800">
                   {conditions.anchors
-                    .map((id) => stationList.find((s) => s.id === id)?.name ?? id)
+                    .map((id) => {
+                      const station = stationList.find((s) => s.id === id) ?? stationById(id);
+                      return station ? stationLabel(station) : id;
+                    })
                     .join(", ")}{" "}
                   반경 {conditions.radiusKm}km
                 </dd>
