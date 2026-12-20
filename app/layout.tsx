@@ -1,13 +1,6 @@
 import type { Metadata, Viewport } from "next";
+import { resolveSiteUrl } from "@/lib/site";
 import "./globals.css";
-
-function resolveSiteUrl(): URL {
-  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
-  if (explicit) return new URL(explicit);
-  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  if (vercel) return new URL(`https://${vercel}`);
-  return new URL("http://localhost:3000");
-}
 
 const TITLE = "집중 (Zip-ing) - 내 집 찾기에 집중";
 const DESCRIPTION =

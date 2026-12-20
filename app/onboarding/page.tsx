@@ -1,18 +1,31 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Logo } from "@/components/common/Logo";
 import { StationMultiSelect } from "@/components/explore/StationMultiSelect";
 import { ASSET_BANDS, CAR_BANDS, HOUSEHOLD_LABELS, INCOME_BANDS, SPECIAL_FLAGS } from "@/lib/data/bands";
 import { stationById, stationLabel } from "@/lib/data/koreanStations";
 import { useAppData } from "@/lib/hooks/useAppData";
-import { PERSONAS } from "@/lib/demo/personas";
-import { useAppStore } from "@/lib/store/useAppStore";
+import { defaultProfile, neutralConditions, PERSONAS } from "@/lib/demo/personas";
+import { initialBudgetInput, initialRentInput, onboardingInitialState } from "@/lib/onboarding";
+import { useAppStore, useHydrated } from "@/lib/store/useAppStore";
 import { passesHardFilters } from "@/lib/rules/filter";
 import { matchProgram, sortMatches } from "@/lib/rules/eligibility";
 import { todayISO } from "@/lib/demo/clock";
 import { fmtMoney } from "@/lib/format";
+import {
+  BIRTH_YEAR_MIN,
+  MARRIAGE_YEAR_MIN,
+  MONEY_LIMITS,
+  maxBirthYear,
+  maxMarriageYear,
+  parseNumberInput,
+  validateBirthYear,
+  validateMarriageYear,
+  validateMoney,
+  type MoneyField,
+} from "@/lib/validation";
 import type { BuildingType, Conditions, DealType, Profile, Sido } from "@/lib/types";
 
 const SIDOS: Sido[] = ["서울", "경기", "인천", "부산", "대전", "대구", "광주", "기타"];
@@ -20,15 +33,47 @@ const SIDOS: Sido[] = ["서울", "경기", "인천", "부산", "대전", "대구
 export default function OnboardingPage() {
   const router = useRouter();
   const { data } = useAppData();
-  const storedConditions = useAppStore((s) => s.conditions);
-  const storedProfile = useAppStore((s) => s.profile);
+  const hydrated = useHydrated();
   const setConditions = useAppStore((s) => s.setConditions);
   const setProfile = useAppStore((s) => s.setProfile);
   const applyPersona = useAppStore((s) => s.applyPersona);
 
   const [step, setStep] = useState(1);
-  const [conditions, setLocalConditions] = useState<Conditions>(storedConditions);
-  const [profile, setLocalProfile] = useState<Profile>(storedProfile);
+  // "내 조건으로 시작"은 샘플 페르소나 값으로 미리 채우지 않는다.
+  const [conditions, setLocalConditions] = useState<Conditions>(() => neutralConditions());
+  const [profile, setLocalProfile] = useState<Profile>(() => defaultProfile());
+  const [budgetInput, setBudgetInput] = useState("");
+  const [rentInput, setRentInput] = useState("");
+  const [birthYearInput, setBirthYearInput] = useState("");
+  const [marriageYearInput, setMarriageYearInput] = useState("");
+  const [fromStored, setFromStored] = useState(false);
+  const [initialized, setInitialized] = useState(false);
+
+  useEffect(() => {
+    if (!hydrated || initialized) return;
+    setInitialized(true);
+    const state = useAppStore.getState();
+    const initial = onboardingInitialState(state.personaId, state.conditions, state.profile);
+    setLocalConditions(initial.conditions);
+    setLocalProfile(initial.profile);
+    setBudgetInput(initialBudgetInput(initial.conditions));
+    setRentInput(initialRentInput(initial.conditions));
+    setBirthYearInput(initial.profile.birthYear ? String(initial.profile.birthYear) : "");
+    setMarriageYearInput(initial.profile.marriageYear ? String(initial.profile.marriageYear) : "");
+    setFromStored(initial.loadedFromStored);
+  }, [hydrated, initialized]);
+
+  const budgetField: MoneyField = conditions.dealType === "sale" ? "salePrice" : "deposit";
+  const parsedBudget = parseNumberInput(budgetInput);
+  const budgetError = validateMoney(budgetField, parsedBudget);
+  const parsedRent = parseNumberInput(rentInput);
+  const rentError = conditions.dealType === "monthly" ? validateMoney("monthlyRent", parsedRent) : null;
+  const parsedBirthYear = parseNumberInput(birthYearInput);
+  const birthYearError = validateBirthYear(parsedBirthYear);
+  const parsedMarriageYear = parseNumberInput(marriageYearInput);
+  const marriageYearError = validateMarriageYear(parsedMarriageYear);
+  const step1Valid = conditions.anchors.length > 0 && budgetError === null && rentError === null;
+  const step2Valid = birthYearError === null && marriageYearError === null;
 
   const preview = useMemo(() => {
     if (!data) return null;
@@ -47,6 +92,7 @@ export default function OnboardingPage() {
   }, [data, conditions, profile]);
 
   const finish = () => {
+    if (!step1Valid || !step2Valid) return;
     setConditions(conditions);
     setProfile(profile);
     router.push("/app");
@@ -54,6 +100,47 @@ export default function OnboardingPage() {
 
   const updateConditions = (patch: Partial<Conditions>) => setLocalConditions((c) => ({ ...c, ...patch }));
   const updateProfile = (patch: Partial<Profile>) => setLocalProfile((p) => ({ ...p, ...patch }));
+
+  const changeBudgetInput = (raw: string) => {
+    setBudgetInput(raw);
+    const parsed = parseNumberInput(raw);
+    if (conditions.dealType === "sale") updateConditions({ salePriceMax: parsed ?? 0 });
+    else updateConditions({ depositMax: parsed ?? 0 });
+  };
+
+  const changeRentInput = (raw: string) => {
+    setRentInput(raw);
+    updateConditions({ monthlyRentMax: parseNumberInput(raw) ?? 0 });
+  };
+
+  const changeDealType = (deal: DealType) => {
+    if (deal === conditions.dealType) return;
+    updateConditions({ dealType: deal });
+    const nextBudget = deal === "sale" ? conditions.salePriceMax : conditions.depositMax;
+    setBudgetInput(nextBudget > 0 ? String(nextBudget) : "");
+    setRentInput(deal === "monthly" && conditions.monthlyRentMax > 0 ? String(conditions.monthlyRentMax) : "");
+  };
+
+  const changeBirthYearInput = (raw: string) => {
+    setBirthYearInput(raw);
+    updateProfile({ birthYear: parseNumberInput(raw) });
+  };
+
+  const changeMarriageYearInput = (raw: string) => {
+    setMarriageYearInput(raw);
+    updateProfile({ marriageYear: parseNumberInput(raw) });
+  };
+
+  const clearInputs = () => {
+    setLocalConditions(neutralConditions());
+    setLocalProfile(defaultProfile());
+    setBudgetInput("");
+    setRentInput("");
+    setBirthYearInput("");
+    setMarriageYearInput("");
+    setFromStored(false);
+    setStep(1);
+  };
 
   const stationList = data?.stations ?? [];
 
@@ -67,6 +154,15 @@ export default function OnboardingPage() {
       </header>
 
       <main className="mx-auto max-w-2xl px-4 py-5">
+        {fromStored ? (
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-[12px] text-amber-800">
+            <span>이전에 입력한 조건을 불러왔어요.</span>
+            <button type="button" className="btn btn-secondary btn-sm" onClick={clearInputs}>
+              새로 입력
+            </button>
+          </div>
+        ) : null}
+
         <div className="mb-4 flex items-center gap-2" aria-label={`진행 단계 ${step} / 3`}>
           {[1, 2, 3].map((n) => (
             <div key={n} className="flex flex-1 items-center gap-2">
@@ -126,7 +222,7 @@ export default function OnboardingPage() {
                     key={deal}
                     type="button"
                     aria-pressed={conditions.dealType === deal}
-                    onClick={() => updateConditions({ dealType: deal })}
+                    onClick={() => changeDealType(deal)}
                     className={`btn btn-sm ${conditions.dealType === deal ? "btn-selected" : "btn-secondary"}`}
                   >
                     {{ jeonse: "전세", monthly: "월세", sale: "매매" }[deal]}
@@ -136,45 +232,57 @@ export default function OnboardingPage() {
             </div>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
-              {conditions.dealType !== "sale" ? (
-                <label className="block">
-                  <span className="field-label">보증금 상한 (만 원)</span>
-                  <input
-                    type="number"
-                    className="input"
-                    value={conditions.depositMax}
-                    min={0}
-                    step={500}
-                    onChange={(e) => updateConditions({ depositMax: Number(e.target.value) })}
-                  />
-                  <span className="mt-1 block text-[11px] text-slate-400">{fmtMoney(conditions.depositMax)}</span>
-                </label>
-              ) : (
-                <label className="block">
-                  <span className="field-label">매매가 상한 (만 원)</span>
-                  <input
-                    type="number"
-                    className="input"
-                    value={conditions.salePriceMax}
-                    min={0}
-                    step={1000}
-                    onChange={(e) => updateConditions({ salePriceMax: Number(e.target.value) })}
-                  />
-                  <span className="mt-1 block text-[11px] text-slate-400">{fmtMoney(conditions.salePriceMax)}</span>
-                </label>
-              )}
+              <label className="block">
+                <span className="field-label">
+                  {conditions.dealType === "sale" ? "매매가 상한 (만 원)" : "보증금 상한 (만 원)"}
+                </span>
+                <input
+                  type="number"
+                  className={`input ${budgetError && parsedBudget !== null ? "border-danger" : ""}`}
+                  value={budgetInput}
+                  min={1}
+                  max={MONEY_LIMITS[budgetField]}
+                  step={conditions.dealType === "sale" ? 1000 : 500}
+                  inputMode="numeric"
+                  placeholder={conditions.dealType === "sale" ? "예: 50000" : "예: 15000"}
+                  aria-invalid={budgetError && parsedBudget !== null ? true : undefined}
+                  onChange={(e) => changeBudgetInput(e.target.value)}
+                />
+                {parsedBudget === null ? (
+                  <span className="mt-1 block text-[11px] text-slate-400">
+                    {conditions.dealType === "sale" ? "매매가 상한을" : "보증금 상한을"} 만 원 단위로 입력해 주세요.
+                  </span>
+                ) : budgetError ? (
+                  <span role="alert" className="mt-1 block text-[11px] text-danger">
+                    {budgetError}
+                  </span>
+                ) : (
+                  <span className="mt-1 block text-[11px] text-slate-400">{fmtMoney(parsedBudget)}</span>
+                )}
+              </label>
 
               {conditions.dealType === "monthly" ? (
                 <label className="block">
                   <span className="field-label">월세 상한 (만 원)</span>
                   <input
                     type="number"
-                    className="input"
-                    value={conditions.monthlyRentMax}
-                    min={0}
+                    className={`input ${rentError && parsedRent !== null ? "border-danger" : ""}`}
+                    value={rentInput}
+                    min={1}
+                    max={MONEY_LIMITS.monthlyRent}
                     step={5}
-                    onChange={(e) => updateConditions({ monthlyRentMax: Number(e.target.value) })}
+                    inputMode="numeric"
+                    placeholder="예: 70"
+                    aria-invalid={rentError && parsedRent !== null ? true : undefined}
+                    onChange={(e) => changeRentInput(e.target.value)}
                   />
+                  {parsedRent === null ? (
+                    <span className="mt-1 block text-[11px] text-slate-400">월세 상한을 만 원 단위로 입력해 주세요.</span>
+                  ) : rentError ? (
+                    <span role="alert" className="mt-1 block text-[11px] text-danger">
+                      {rentError}
+                    </span>
+                  ) : null}
                 </label>
               ) : (
                 <div>
@@ -261,13 +369,20 @@ export default function OnboardingPage() {
                 <span className="field-label">출생연도</span>
                 <input
                   type="number"
-                  className="input"
-                  placeholder="예: 1999"
-                  min={1930}
-                  max={2026}
-                  value={profile.birthYear ?? ""}
-                  onChange={(e) => updateProfile({ birthYear: e.target.value ? Number(e.target.value) : null })}
+                  className={`input ${birthYearError ? "border-danger" : ""}`}
+                  placeholder="예: 1995"
+                  min={BIRTH_YEAR_MIN}
+                  max={maxBirthYear()}
+                  inputMode="numeric"
+                  value={birthYearInput}
+                  aria-invalid={birthYearError ? true : undefined}
+                  onChange={(e) => changeBirthYearInput(e.target.value)}
                 />
+                {birthYearError ? (
+                  <span role="alert" className="mt-1 block text-[11px] text-danger">
+                    {birthYearError}
+                  </span>
+                ) : null}
               </label>
 
               <label className="block">
@@ -304,13 +419,20 @@ export default function OnboardingPage() {
                 <span className="field-label">혼인 연도(예정 포함)</span>
                 <input
                   type="number"
-                  className="input"
+                  className={`input ${marriageYearError ? "border-danger" : ""}`}
                   placeholder="예: 2027"
-                  min={1950}
-                  max={2035}
-                  value={profile.marriageYear ?? ""}
-                  onChange={(e) => updateProfile({ marriageYear: e.target.value ? Number(e.target.value) : null })}
+                  min={MARRIAGE_YEAR_MIN}
+                  max={maxMarriageYear()}
+                  inputMode="numeric"
+                  value={marriageYearInput}
+                  aria-invalid={marriageYearError ? true : undefined}
+                  onChange={(e) => changeMarriageYearInput(e.target.value)}
                 />
+                {marriageYearError ? (
+                  <span role="alert" className="mt-1 block text-[11px] text-danger">
+                    {marriageYearError}
+                  </span>
+                ) : null}
               </label>
 
               <label className="block">
@@ -552,17 +674,25 @@ export default function OnboardingPage() {
             <button
               type="button"
               className="btn btn-primary"
-              disabled={conditions.anchors.length === 0}
+              disabled={step === 1 ? !step1Valid : !step2Valid}
               onClick={() => setStep(step + 1)}
             >
               다음
             </button>
           ) : (
-            <button type="button" className="btn btn-primary" onClick={finish}>
+            <button type="button" className="btn btn-primary" onClick={finish} disabled={!step1Valid || !step2Valid}>
               내 조건으로 시작
             </button>
           )}
         </div>
+        {step === 1 && !step1Valid ? (
+          <p className="mt-2 text-right text-[11px] text-warn">
+            {conditions.anchors.length === 0 ? "기준역을 하나 이상 골라 주세요." : "예산 입력값을 확인해 주세요."}
+          </p>
+        ) : null}
+        {step === 2 && !step2Valid ? (
+          <p className="mt-2 text-right text-[11px] text-warn">출생연도와 혼인 연도 입력값을 확인해 주세요.</p>
+        ) : null}
 
         <p className="mt-4 text-center text-[11px] text-slate-400">입력 정보는 이 브라우저에만 저장됩니다.</p>
       </main>

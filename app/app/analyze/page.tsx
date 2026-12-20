@@ -81,6 +81,11 @@ export default function AnalyzePage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data]);
 
+  // 모바일에서 결과·확인 화면으로 바뀔 때 이전 스크롤 위치가 남지 않도록 맨 위로 올린다.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [step]);
+
   const fetchPreview = async () => {
     if (!url.trim()) return;
     setBusy(true);

@@ -31,13 +31,14 @@ function priceOf(item: FilteredListing): number {
   return item.listing.dealType === "sale" ? item.listing.salePrice ?? 0 : item.listing.deposit;
 }
 
-function makeIcon(score: number, label: string) {
+function makeIcon(score: number, label: string, hitSize: number, pinSize: number) {
   const ring = GRADE_RING[fitGrade(score)];
+  // 모바일(coarse pointer)에서는 보이는 핀은 36px, 누를 수 있는 영역은 44px로 키운다.
   return L.divIcon({
     className: "",
-    html: `<div class="map-pin" style="width:28px;height:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 6px rgba(15,23,42,.35),0 0 0 2px ${ring}">${label}</div>`,
-    iconSize: [28, 28],
-    iconAnchor: [14, 14],
+    html: `<div style="width:${hitSize}px;height:${hitSize}px;display:flex;align-items:center;justify-content:center"><div class="map-pin" style="width:${pinSize}px;height:${pinSize}px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 6px rgba(15,23,42,.35),0 0 0 2px ${ring}">${label}</div></div>`,
+    iconSize: [hitSize, hitSize],
+    iconAnchor: [hitSize / 2, hitSize / 2],
   });
 }
 
@@ -98,6 +99,10 @@ export default function LeafletMap({
 
   const zoom = radiusKm <= 1 ? 15 : radiusKm <= 2 ? 14 : radiusKm <= 3 ? 13 : 12;
   const anchorStations = pickMode && allStations.length > 0 ? allStations : active;
+  const touchFriendly =
+    typeof window !== "undefined" && (window.matchMedia("(pointer: coarse)").matches || window.innerWidth <= 1023);
+  const pinHitSize = touchFriendly ? 44 : 28;
+  const pinSize = touchFriendly ? 36 : 28;
 
   return (
     <MapContainer
@@ -133,7 +138,7 @@ export default function LeafletMap({
         <Marker
           key={item.listing.id}
           position={[item.listing.location.lat, item.listing.location.lng]}
-          icon={makeIcon(item.fit.score, String(item.fit.score))}
+          icon={makeIcon(item.fit.score, String(item.fit.score), pinHitSize, pinSize)}
           eventHandlers={{ click: () => onSelect(item.listing.id) }}
         >
           <Popup>

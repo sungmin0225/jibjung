@@ -3,11 +3,22 @@
 import { useState } from "react";
 import Link from "next/link";
 import { StationMultiSelect } from "@/components/explore/StationMultiSelect";
+import { ValidatedNumberField } from "@/components/common/ValidatedNumberField";
 import { ASSET_BANDS, CAR_BANDS, HOUSEHOLD_LABELS, INCOME_BANDS, MARRIAGE_LABELS, SPECIAL_FLAGS } from "@/lib/data/bands";
 import { useDerived, conditionsSummary } from "@/lib/hooks/useDerived";
 import { useAppStore, useHydrated } from "@/lib/store/useAppStore";
 import { PERSONAS } from "@/lib/demo/personas";
 import { fmtMoney } from "@/lib/format";
+import {
+  BIRTH_YEAR_MIN,
+  MARRIAGE_YEAR_MIN,
+  MONEY_LIMITS,
+  maxBirthYear,
+  maxMarriageYear,
+  validateBirthYear,
+  validateMarriageYear,
+  validateMoney,
+} from "@/lib/validation";
 import type { Profile, Sido } from "@/lib/types";
 
 const SIDOS: Sido[] = ["서울", "경기", "인천", "부산", "대전", "대구", "광주", "기타"];
@@ -104,35 +115,48 @@ export default function MePage() {
               <option value="sale">매매</option>
             </select>
           </label>
-          <label className="block">
-            <span className="field-label">보증금 또는 매매가 상한 (만 원)</span>
-            <input
-              type="number"
-              className="input"
-              value={conditions.dealType === "sale" ? conditions.salePriceMax : conditions.depositMax}
+          {conditions.dealType === "sale" ? (
+            <ValidatedNumberField
+              key="salePrice"
+              label="매매가 상한 (만 원)"
+              value={conditions.salePriceMax}
+              min={1}
+              max={MONEY_LIMITS.salePrice}
+              step={1000}
+              placeholder="예: 50000"
+              validate={(value) => validateMoney("salePrice", value)}
+              formatHint={(value) => fmtMoney(value)}
+              onCommit={(value) => {
+                if (value !== null) setConditions({ salePriceMax: value });
+              }}
+            />
+          ) : (
+            <ValidatedNumberField
+              key="deposit"
+              label="보증금 상한 (만 원)"
+              value={conditions.depositMax}
+              min={1}
+              max={MONEY_LIMITS.deposit}
               step={500}
-              onChange={(e) =>
-                setConditions(
-                  conditions.dealType === "sale"
-                    ? { salePriceMax: Number(e.target.value) }
-                    : { depositMax: Number(e.target.value) },
-                )
-              }
+              placeholder="예: 15000"
+              validate={(value) => validateMoney("deposit", value)}
+              formatHint={(value) => fmtMoney(value)}
+              onCommit={(value) => {
+                if (value !== null) setConditions({ depositMax: value });
+              }}
             />
-            <span className="mt-1 block text-[11px] text-slate-400">
-              {fmtMoney(conditions.dealType === "sale" ? conditions.salePriceMax : conditions.depositMax)}
-            </span>
-          </label>
-          <label className="block">
-            <span className="field-label">월세 상한 (만 원)</span>
-            <input
-              type="number"
-              className="input"
-              value={conditions.monthlyRentMax}
-              step={5}
-              onChange={(e) => setConditions({ monthlyRentMax: Number(e.target.value) })}
-            />
-          </label>
+          )}
+          <ValidatedNumberField
+            key={`rent-${conditions.dealType === "monthly" ? "required" : "optional"}`}
+            label="월세 상한 (만 원)"
+            value={conditions.monthlyRentMax}
+            min={1}
+            max={MONEY_LIMITS.monthlyRent}
+            step={5}
+            placeholder="예: 70"
+            validate={(value) => validateMoney("monthlyRent", value, { required: conditions.dealType === "monthly" })}
+            onCommit={(value) => setConditions({ monthlyRentMax: value ?? 0 })}
+          />
           <label className="block">
             <span className="field-label">입주 희망 시기</span>
             <input
@@ -183,15 +207,16 @@ export default function MePage() {
         ) : null}
 
         <div className="mt-3 grid gap-3 sm:grid-cols-2">
-          <label className="block">
-            <span className="field-label">출생연도</span>
-            <input
-              type="number"
-              className="input"
-              value={profile.birthYear ?? ""}
-              onChange={(e) => updateProfile({ birthYear: e.target.value ? Number(e.target.value) : null })}
-            />
-          </label>
+          <ValidatedNumberField
+            key="birthYear"
+            label="출생연도"
+            value={profile.birthYear}
+            min={BIRTH_YEAR_MIN}
+            max={maxBirthYear()}
+            placeholder="예: 1995"
+            validate={(value) => validateBirthYear(value)}
+            onCommit={(value) => updateProfile({ birthYear: value })}
+          />
           <label className="block">
             <span className="field-label">가구 유형</span>
             <select
@@ -222,15 +247,16 @@ export default function MePage() {
               ))}
             </select>
           </label>
-          <label className="block">
-            <span className="field-label">혼인 연도</span>
-            <input
-              type="number"
-              className="input"
-              value={profile.marriageYear ?? ""}
-              onChange={(e) => updateProfile({ marriageYear: e.target.value ? Number(e.target.value) : null })}
-            />
-          </label>
+          <ValidatedNumberField
+            key="marriageYear"
+            label="혼인 연도"
+            value={profile.marriageYear}
+            min={MARRIAGE_YEAR_MIN}
+            max={maxMarriageYear()}
+            placeholder="예: 2027"
+            validate={(value) => validateMarriageYear(value)}
+            onCommit={(value) => updateProfile({ marriageYear: value })}
+          />
           <label className="block">
             <span className="field-label">본인 연소득 구간</span>
             <select

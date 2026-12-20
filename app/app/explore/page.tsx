@@ -267,7 +267,7 @@ export default function ExplorePage() {
             <label className="flex items-center gap-1 text-[12px] text-slate-600">
               정렬
               <select
-                className="rounded-lg border border-line bg-white px-2 py-1 text-[12px]"
+                className="min-h-10 rounded-lg border border-line bg-white px-2.5 py-2 text-[12px]"
                 value={sort}
                 onChange={(e) => setSort(e.target.value as SortKey)}
               >

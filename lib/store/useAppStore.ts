@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import { defaultConditions, defaultProfile, PERSONAS } from "@/lib/demo/personas";
+import { defaultProfile, neutralConditions, PERSONAS } from "@/lib/demo/personas";
 import { todayISO } from "@/lib/demo/clock";
 import type { Persona } from "@/lib/types";
 import type {
@@ -74,7 +74,7 @@ export const useAppStore = create<AppState>()(
     (set, get) => ({
       hydrated: false,
       personaId: "persona-a",
-      conditions: PERSONAS[0]?.conditions ?? defaultConditions(),
+      conditions: PERSONAS[0]?.conditions ?? neutralConditions(),
       profile: PERSONAS[0]?.profile ?? defaultProfile(),
       savedListings: [],
       recentStations: [],
@@ -102,12 +102,13 @@ export const useAppStore = create<AppState>()(
           profile: { ...state.profile, ...patch },
           personaId: "custom",
         })),
-      resetConditions: () => set({ conditions: defaultConditions(), profile: defaultProfile(), personaId: "custom" }),
+      resetConditions: () => set({ conditions: neutralConditions(), profile: defaultProfile(), personaId: "custom" }),
       resetAll: () =>
         set({
-          personaId: "persona-a",
-          conditions: PERSONAS[0]?.conditions ?? defaultConditions(),
-          profile: PERSONAS[0]?.profile ?? defaultProfile(),
+          // 전체 삭제 후에는 샘플 페르소나(사회초년생)가 아니라 빈 "내 조건" 상태로 돌아간다.
+          personaId: "custom",
+          conditions: neutralConditions(),
+          profile: defaultProfile(),
           savedListings: [],
           recentStations: [],
           board: {},

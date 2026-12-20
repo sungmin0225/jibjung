@@ -42,6 +42,11 @@ export function ResultSections({
           <ModeBadge mode={result.mode} />
           <span className="badge badge-neutral">참고 정보, 계약 판단 아님</span>
         </div>
+        {result.mode === "rules" ? (
+          <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+            AI 설명을 잠시 불러오지 못해 규칙 기반으로 정리했어요. 계산 결과는 같습니다.
+          </p>
+        ) : null}
         <p className="mt-2 text-[15px] font-bold leading-relaxed text-navy-900">{result.oneLine}</p>
         <div className="mt-3 grid grid-cols-2 gap-2 text-[12px] sm:grid-cols-4">
           <div className="rounded-lg bg-panel p-2">

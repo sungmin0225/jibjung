@@ -13,6 +13,7 @@ import { buildNotifications } from "@/lib/rules/notifications";
 import { addDays, todayISO } from "@/lib/demo/clock";
 import { BUILDING_LABELS, fmtMoney, fmtMoneyShort } from "@/lib/format";
 import { DISCLAIMER_TEXT } from "@/lib/constants";
+import { briefingCacheKey, readBriefingCache, writeBriefingCache } from "@/lib/briefingCache";
 import type { BriefingAction } from "@/lib/types";
 
 export default function HomePage() {
@@ -34,6 +35,9 @@ export default function HomePage() {
   const [actions, setActions] = useState<BriefingAction[] | null>(null);
   const [mode, setMode] = useState<"llm" | "rules">("rules");
   const [greeting, setGreeting] = useState("오늘의 집중 브리핑이에요.");
+  const [briefingNotice, setBriefingNotice] = useState<string | null>(null);
+  const [briefingPending, setBriefingPending] = useState(true);
+  const [retryToken, setRetryToken] = useState(0);
 
   useEffect(() => {
     markVisited();
@@ -89,41 +93,87 @@ export default function HomePage() {
     if (!derived) return;
     let alive = true;
     const personaLabel = PERSONAS.find((p) => p.id === personaId)?.label ?? "내 조건";
+    const payload = {
+      today: derived.today,
+      personaLabel,
+      conditionsSummary: conditionsSummary(conditions, derived.data.stations),
+      candidates,
+      counts: {
+        newListings: derived.newListings.length,
+        newPrograms: candidates.filter((c) => c.type === "new_program").length,
+        hopeBoard: Object.values(board).filter((b) => b.status === "hope").length,
+        savedListings: savedListings.length,
+      },
+    };
+    const cacheKey = briefingCacheKey(payload);
+    const cached = readBriefingCache(cacheKey);
     const fallback = pickFallbackActions(candidates);
+    const defaultGreeting = greetingFor(derived.today);
+
     setActions(fallback);
     setMode("rules");
-    setGreeting(greetingFor(derived.today));
+    setGreeting(defaultGreeting);
+    setBriefingNotice(null);
 
+    if (cached) {
+      setActions(cached.actions);
+      setMode(cached.mode);
+      setGreeting(cached.greeting);
+      setBriefingPending(false);
+      return () => {
+        alive = false;
+      };
+    }
+
+    setBriefingPending(true);
     fetch("/api/briefing", {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        today: derived.today,
-        personaLabel,
-        conditionsSummary: conditionsSummary(conditions, derived.data.stations),
-        candidates,
-        counts: {
-          newListings: derived.newListings.length,
-          newPrograms: candidates.filter((c) => c.type === "new_program").length,
-          hopeBoard: Object.values(board).filter((b) => b.status === "hope").length,
-          savedListings: savedListings.length,
-        },
-      }),
+      body: JSON.stringify(payload),
     })
-      .then((response) => (response.ok ? response.json() : null))
-      .then((data: { actions?: BriefingAction[]; mode?: "llm" | "rules"; greeting?: string } | null) => {
-        if (!alive || !data?.actions) return;
-        setActions(data.actions);
-        setMode(data.mode ?? "rules");
+      .then(async (response) => {
+        if (!alive) return;
+        if (response.status === 429) {
+          setMode("rules");
+          setBriefingNotice("AI 사용량이 잠시 많아 기본 모드로 정리했어요. 잠시 후 다시 시도해 주세요.");
+          setBriefingPending(false);
+          return;
+        }
+        if (!response.ok) throw new Error(`briefing ${response.status}`);
+        const data = (await response.json()) as {
+          actions?: BriefingAction[];
+          mode?: "llm" | "rules";
+          greeting?: string;
+        };
+        if (!alive) return;
+        if (data.actions) {
+          setActions(data.actions);
+          setMode(data.mode ?? "rules");
+        }
         if (data.greeting) setGreeting(data.greeting);
+        if ((data.mode ?? "rules") === "llm" && data.actions) {
+          writeBriefingCache(cacheKey, {
+            greeting: data.greeting ?? defaultGreeting,
+            actions: data.actions,
+            mode: "llm",
+          });
+        } else {
+          setBriefingNotice("AI 설명을 잠시 불러오지 못해 규칙 기반으로 정리했어요.");
+        }
+        setBriefingPending(false);
       })
-      .catch(() => undefined);
+      .catch(() => {
+        if (!alive) return;
+        setMode("rules");
+        setBriefingNotice("AI 설명을 불러오지 못해 규칙 기반으로 정리했어요.");
+        setBriefingPending(false);
+      });
     return () => {
       alive = false;
     };
     // 후보가 바뀔 때만 다시 부른다.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [derived]);
+  }, [derived, retryToken]);
 
   if (loading || !derived) {
     return <div className="p-6 text-sm text-slate-500">브리핑 준비 중입니다.</div>;
@@ -183,11 +233,26 @@ export default function HomePage() {
       <section className="mt-4">
         <div className="flex items-center gap-2">
           <h2 className="section-title">이번 주 할 일 3가지</h2>
-          <ModeBadge mode={mode} />
+          {briefingPending ? <span className="badge badge-neutral">AI 정리 중</span> : <ModeBadge mode={mode} />}
         </div>
         <p className="mt-1 text-[11px] text-slate-500">
           규칙이 후보를 만들고, AI는 그중 골라 다듬습니다.
         </p>
+        {briefingNotice ? (
+          <div
+            role="status"
+            className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] leading-relaxed text-amber-800"
+          >
+            <span>{briefingNotice}</span>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm shrink-0"
+              onClick={() => setRetryToken((value) => value + 1)}
+            >
+              다시 시도
+            </button>
+          </div>
+        ) : null}
 
         <div className="mt-2 space-y-2">
           {(actions ?? []).map((action, index) => (
@@ -223,19 +288,19 @@ export default function HomePage() {
           <ul className="mt-2 space-y-2 text-[13px]">
             <li className="flex items-center justify-between">
               <span className="text-slate-600">새로 맞는 매물</span>
-              <Link href="/app/explore" className="font-bold text-navy-800 underline">
+              <Link href="/app/explore" className="inline-flex min-h-10 min-w-[44px] items-center justify-end px-1 py-2 font-bold text-navy-800 underline">
                 {derived.newListings.length}건
               </Link>
             </li>
             <li className="flex items-center justify-between">
               <span className="text-slate-600">새 공고</span>
-              <Link href="/app/programs" className="font-bold text-navy-800 underline">
+              <Link href="/app/programs" className="inline-flex min-h-10 min-w-[44px] items-center justify-end px-1 py-2 font-bold text-navy-800 underline">
                 {candidates.filter((c) => c.type === "new_program").length}건
               </Link>
             </li>
             <li className="flex items-center justify-between">
               <span className="text-slate-600">마감 임박 희망 공고</span>
-              <Link href="/app/programs" className="font-bold text-navy-800 underline">
+              <Link href="/app/programs" className="inline-flex min-h-10 min-w-[44px] items-center justify-end px-1 py-2 font-bold text-navy-800 underline">
                 {candidates.filter((c) => c.type === "deadline" || c.type === "deadline_docs").length}건
               </Link>
             </li>

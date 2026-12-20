@@ -154,6 +154,27 @@ export function defaultConditions(): Conditions {
   return { ...BASE_CONDITIONS, anchors: ["st-sindorim"], buildingTypes: [] };
 }
 
+/**
+ * "내 조건으로 시작" 온보딩용 중립 기본값.
+ * 샘플 페르소나(사회초년생)의 기준역·예산·프로필 가정을 미리 채우지 않는다.
+ */
+export function neutralConditions(): Conditions {
+  return {
+    dealType: "jeonse",
+    anchors: [],
+    radiusKm: 2,
+    depositMax: 0,
+    monthlyRentMax: 0,
+    salePriceMax: 0,
+    rooms: "any",
+    areaMin: null,
+    areaMax: null,
+    buildingTypes: [],
+    moveInBy: null,
+    priorities: [],
+  };
+}
+
 export function defaultProfile(): Profile {
   return {
     ...BASE_PROFILE,

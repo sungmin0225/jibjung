@@ -2,8 +2,8 @@ type Bucket = { minute: number[]; day: string; dayCount: number };
 
 const buckets = new Map<string, Bucket>();
 
-const PER_MINUTE = 5;
-const PER_DAY = 50;
+const PER_MINUTE = 15;
+const PER_DAY = 100;
 
 export type RateLimitResult = { ok: true } | { ok: false; reason: string };
 

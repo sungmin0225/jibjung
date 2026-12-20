@@ -348,7 +348,7 @@ button {
 /* 지도 위 안내 배지 */
 .map-hint {
   position: absolute;
-  left: 10px;
+  left: 64px;
   right: 10px;
   top: 10px;
   z-index: 500;
@@ -362,6 +362,35 @@ button {
   font-size: 12px;
   color: var(--color-amber-800);
   box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+}
+
+/* 모바일 터치 영역 확대: 버튼·칩·지도 컨트롤·핀 */
+@media (max-width: 1023px), (pointer: coarse) {
+  .btn {
+    min-height: 44px;
+  }
+  .btn-sm {
+    min-height: 40px;
+    padding: 8px 12px;
+  }
+  .chip-button {
+    min-height: 40px;
+    padding: 8px 12px 8px 10px;
+  }
+  /* 줌 컨트롤을 44px로 키워도 "지도에서 고르기" 배지와 겹치지 않게 왼쪽에서 비켜 둔다. */
+  .leaflet-container.leaflet-touch .leaflet-bar a,
+  .leaflet-container .leaflet-bar a {
+    width: 44px;
+    height: 44px;
+    line-height: 44px;
+    font-size: 20px;
+  }
+  .map-hint {
+    left: 64px;
+  }
+  .map-pin {
+    font-size: 11px;
+  }
 }
 
 /* Leaflet은 클라이언트에서만 그린다 */

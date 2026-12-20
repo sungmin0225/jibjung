@@ -91,19 +91,28 @@ export function conditionsSummary(conditions: {
   monthlyRentMax: number;
   salePriceMax: number;
 }, stations: Array<{ id: string; name: string; label?: string }>): string {
-  const names = conditions.anchors
-    .map((id) => {
-      const station = stations.find((s) => s.id === id);
-      if (!station) return id;
-      return station.label ?? station.name;
-    })
-    .join(", ");
+  const names =
+    conditions.anchors.length === 0
+      ? "기준역 없음"
+      : conditions.anchors
+          .map((id) => {
+            const station = stations.find((s) => s.id === id);
+            if (!station) return id;
+            return station.label ?? station.name;
+          })
+          .join(", ");
   const deal = { jeonse: "전세", monthly: "월세", sale: "매매" }[conditions.dealType] ?? conditions.dealType;
   const budget =
     conditions.dealType === "sale"
-      ? `매매 ${fmtMoney(conditions.salePriceMax)} 이하`
+      ? conditions.salePriceMax > 0
+        ? `매매 ${fmtMoney(conditions.salePriceMax)} 이하`
+        : "예산 미입력"
       : conditions.dealType === "monthly"
-        ? `보증금 ${fmtMoney(conditions.depositMax)}, 월세 ${conditions.monthlyRentMax}만 원 이하`
-        : `보증금 ${fmtMoney(conditions.depositMax)} 이하`;
+        ? conditions.depositMax > 0 || conditions.monthlyRentMax > 0
+          ? `보증금 ${fmtMoney(conditions.depositMax)}, 월세 ${conditions.monthlyRentMax}만 원 이하`
+          : "예산 미입력"
+        : conditions.depositMax > 0
+          ? `보증금 ${fmtMoney(conditions.depositMax)} 이하`
+          : "예산 미입력";
   return `${names} 반경 ${conditions.radiusKm}km, ${deal} ${budget}`;
 }
